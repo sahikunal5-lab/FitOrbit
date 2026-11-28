@@ -1,0 +1,231 @@
+/* FitOrbit | Login, signup, forgot/reset password and authentication image switching. */
+
+.auth-layout {
+  min-height: calc(100vh - 100px);
+  display: grid;
+  gap: 65px;
+  padding-block: 45px;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.auth-aside {
+  min-height: 610px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 48px;
+  border: 1px solid var(--fv-border);
+  background-color: var(--fv-surface);
+  background-image: var(--fv-card-glow);
+  transition: var(--fo-color-transition);
+}
+
+.auth-aside h1 {
+  font-size: clamp(36px, 4.3vw, 62px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  max-width: 530px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-aside h1 span {
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.auth-aside > p:not(.section-kicker) {
+  max-width: 390px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.auth-aside img {
+  display: block;
+  width: 73%;
+  max-height: 335px;
+  object-fit: cover;
+  object-position: center 19%;
+  border-radius: 34px 140px 34px 140px;
+  position: absolute;
+  right: -8px;
+  bottom: -14px;
+}
+
+.auth-panel {
+  width: min(440px,100%);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.auth-panel__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+  transition: var(--fo-color-transition);
+}
+
+.auth-panel h2 {
+  font-size: 33px;
+  margin: 18px 0 6px;
+}
+
+.auth-panel__subtitle {
+  margin: 0 0 23px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.auth-ui-notice {
+  font-size: 12px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  color: var(--fv-muted);
+  background: var(--fv-surface-raised);
+  transition: var(--fo-color-transition);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 23px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.auth-form input {
+  width: 100%;
+  border: 1px solid var(--fv-border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  outline: none;
+  background: var(--fv-surface-deep);
+  color: var(--fv-text);
+  min-width: 0;
+  transition: var(--fo-color-transition);
+}
+
+.auth-form input:focus {
+  border-color: var(--fv-accent);
+  box-shadow: 0 0 0 3px var(--fv-focus-ring);
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--fv-border);
+  border-radius: 12px;
+  background: var(--fv-surface-deep);
+  color: var(--fv-text);
+  transition: var(--fo-color-transition);
+}
+
+.password-field:focus-within {
+  border-color: var(--fv-accent);
+  box-shadow: 0 0 0 3px var(--fv-focus-ring);
+}
+
+.password-field input {
+  border: none;
+  background: transparent;
+  min-width: 0;
+  outline: none;
+  box-shadow: none;
+  transition: var(--fo-color-transition);
+}
+
+.password-field button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  color: var(--fv-muted);
+  min-width: 40px;
+  transition: var(--fo-color-transition);
+}
+
+.auth-submit {
+  width: 100%;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 24px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.auth-switch a {
+  font-weight: 800;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.form-message {
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--fv-success-bg);
+  color: var(--fv-success);
+  transition: var(--fo-color-transition);
+}
+
+.auth-aside img.fo-auth-image {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  animation: fo-theme-image-enter var(--fo-image-duration) ease-out;
+}
+
+.auth-aside img.fo-auth-image--light {
+  display: none;
+}
+
+.auth-aside img.fo-auth-image--dark,
+:root[data-theme="light"] .auth-aside img.fo-auth-image--light {
+  display: block;
+}
+
+:root[data-theme="light"] .auth-aside img.fo-auth-image--dark {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-block: 25px;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .auth-panel h2 {
+    font-size: 28px;
+  }
+
+}

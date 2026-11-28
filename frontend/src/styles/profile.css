@@ -1,0 +1,230 @@
+/* FitOrbit | Standalone compact user profile. */
+
+.fv-mini-profile-page {
+  box-sizing: border-box;
+  min-height: calc(100vh - 96px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 42px 16px 70px;
+  background: var(--fv-bg);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 28px;
+  border: 1px solid var(--fv-border);
+  border-radius: 24px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-popup-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-header {
+  text-align: center;
+  padding-bottom: 25px;
+}
+
+.fv-mini-profile-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-header h1 {
+  margin: 0 0 12px;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--fv-text);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-header h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fv-mini-profile-header p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--fv-success-bg);
+  color: var(--fv-success);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--fv-border);
+}
+
+.fv-mini-profile-section-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-section-body {
+  min-width: 0;
+}
+
+.fv-mini-profile-section-body h3 {
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.35;
+  margin: 0 0 7px;
+  color: var(--fv-text);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-section-body p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-upcoming {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 20px;
+  color: var(--fv-warning);
+  background: var(--fv-warning-bg);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-secure {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-workout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-workout:hover {
+  color: var(--fv-accent);
+}
+
+.fv-mini-profile-logout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 13px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: var(--fo-color-transition);
+  background: var(--fv-button);
+  color: var(--fv-on-accent);
+  border-color: var(--fv-button-border);
+  box-shadow: var(--fv-button-shadow);
+}
+
+.fv-mini-profile-logout:hover:not(:disabled) {
+  background: var(--fv-button-hover);
+  box-shadow: var(--fv-button-hover-shadow);
+}
+
+.fv-mini-profile-logout:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.fv-mini-profile-error {
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: var(--fv-danger-bg);
+  color: var(--fv-danger);
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 7px 10px;
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  color: inherit;
+  transition: var(--fo-color-transition);
+}
+
+.fv-mini-profile-page a:focus-visible,
+.fv-mini-profile-page button:focus-visible {
+  outline: 3px solid var(--fv-accent-text);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .fv-mini-profile-page {
+    padding: 24px 12px 50px;
+  }
+
+  .fv-mini-profile-card {
+    padding: 25px 20px;
+    border-radius: 19px;
+  }
+
+}

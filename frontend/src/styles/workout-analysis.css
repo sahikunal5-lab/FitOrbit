@@ -1,0 +1,1027 @@
+/* FitOrbit | Sticky repetition counter, side metrics, pose status, AI coach and legacy analysis UI. */
+
+.workout-page .pose-status-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.workout-page .pose-status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--fv-border);
+  border-radius: 12px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workout-page .pose-status-item span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fv-muted);
+}
+
+.workout-page .pose-status-item strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fv-text);
+}
+
+.workout-page .pose-status-value.ready {
+  color: var(--fv-success);
+}
+
+.workout-page .pose-status-value.loading {
+  color: var(--fv-warning);
+}
+
+.workout-page .pose-status-value.waiting,
+.workout-page .pose-status-value.idle {
+  color: var(--fv-muted);
+}
+
+.workout-page .pose-status-value.error {
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-analysis {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--fv-border);
+  border-radius: 22px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.workout-page .fv-analysis-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.workout-page .fv-analysis-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-title h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -.5px;
+}
+
+.workout-page .fv-analysis-title p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-status.active {
+  background: var(--fv-success-bg);
+  color: var(--fv-success);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px;
+  border-radius: 19px;
+  box-shadow: var(--fv-shadow);
+  color: var(--fv-text);
+  background-color: var(--fv-surface-deep);
+  background-image: var(--fv-card-glow);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-kicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-number {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workout-page .fv-rep-number strong {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.workout-page .fv-rep-number span {
+  font-size: 16px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-note {
+  margin: 12px 0 5px;
+  font-size: 14px;
+  color: var(--fv-text);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-hero small {
+  font-size: 12px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-ring {
+  width: 120px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--fv-accent) var(--progress), var(--fv-surface-raised) 0);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-ring > div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: var(--fv-surface);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-ring strong {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.workout-page .fv-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.workout-page .fv-analysis-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--fv-border);
+  border-radius: 15px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-label svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-card > strong {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.workout-page .fv-analysis-card > small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-feedback-row small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fv-muted);
+}
+
+.workout-page .fv-feedback {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--fv-border);
+  border-radius: 16px;
+  background: var(--fv-surface-deep);
+}
+
+.workout-page .fv-feedback h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.workout-page .fv-feedback h3 svg {
+  color: var(--fv-accent-text);
+}
+
+.workout-page .fv-feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--fv-border);
+}
+
+.workout-page .fv-feedback-row > svg {
+  flex-shrink: 0;
+  color: var(--fv-muted);
+}
+
+.workout-page .fv-feedback-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.workout-page .fv-feedback-row strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.workout-page .fv-feedback-row > span {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  max-width: 45%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.workout-page .fv-feedback-row.good > svg {
+  color: var(--fv-success);
+}
+
+.workout-page .fv-feedback-row.good > span {
+  color: var(--fv-success);
+  background: var(--fv-success-bg);
+}
+
+.workout-page .fv-feedback-row.warn > svg {
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-feedback-row.warn > span {
+  color: var(--fv-danger);
+  background: var(--fv-danger-bg);
+}
+
+.workout-page .fv-analysis-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-analysis-footer svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-coach-message {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--fv-border);
+  border-left: 4px solid var(--fv-muted);
+  background: var(--fv-surface-deep);
+  color: var(--fv-muted);
+}
+
+.workout-page .fv-coach-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.workout-page .fv-coach-message h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  color: inherit;
+}
+
+.workout-page .fv-coach-message p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: inherit;
+}
+
+.workout-page .fv-coach-status {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.workout-page .fv-coach-message.success {
+  background: var(--fv-success-bg);
+  border-color: var(--fv-success-border);
+  border-left-color: var(--fv-success);
+  color: var(--fv-success);
+}
+
+.workout-page .fv-coach-message.error {
+  background: var(--fv-danger-bg);
+  border-color: var(--fv-danger-border);
+  border-left-color: var(--fv-danger);
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-rep-bar {
+  position: sticky;
+  top: calc(var(--fv-header-offset, 0px) + 8px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 30px);
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 12px 18px;
+  border: 1px solid var(--fv-accent-border);
+  border-radius: 16px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  flex-wrap: wrap;
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.workout-page .fv-rep-bar-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-copy {
+  min-width: 0;
+}
+
+.workout-page .fv-rep-bar-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-number {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.workout-page .fv-rep-bar-number strong {
+  font-size: clamp(29px, 3vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-number > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-progress {
+  flex: 1 1 260px;
+  max-width: 460px;
+  min-width: 0;
+}
+
+.workout-page .fv-rep-bar-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: var(--fv-muted);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-progress-label strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-progress progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--fv-surface-raised);
+  color: var(--fv-accent);
+  accent-color: var(--fv-accent);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-progress progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--fv-surface-raised);
+}
+
+.workout-page .fv-rep-bar-progress progress::-webkit-progress-value,
+.workout-page .fv-rep-bar-progress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--fv-accent);
+}
+
+.workout-page .fv-rep-bar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-status > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-status.good {
+  background: var(--fv-success-bg);
+  color: var(--fv-success);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-status.bad {
+  background: var(--fv-danger-bg);
+  color: var(--fv-danger);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-camera-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.workout-page .fv-camera-layout--biceps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "camera camera" "left right";
+  gap: 16px;
+  align-items: start;
+}
+
+.workout-page .fv-camera-center {
+  min-width: 0;
+  width: 100%;
+}
+
+.workout-page .fv-camera-layout--biceps .fv-camera-center {
+  grid-area: camera;
+}
+
+.workout-page .fv-camera-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+  align-self: stretch;
+}
+
+.workout-page .fv-camera-metrics--left {
+  grid-area: left;
+}
+
+.workout-page .fv-camera-metrics--right {
+  grid-area: right;
+}
+
+.workout-page .fv-camera-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 145px;
+  padding: 14px;
+  border: 1px solid var(--fv-border);
+  border-radius: 16px;
+  transition: border-color 160ms, background-color 160ms, color 160ms;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+}
+
+.workout-page .fv-camera-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fv-muted);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.workout-page .fv-camera-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+}
+
+.workout-page .fv-camera-metric-value {
+  font-size: 23px;
+  line-height: 1.14;
+  letter-spacing: -.6px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  color: var(--fv-text);
+}
+
+.workout-page .fv-camera-metric small {
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--fv-muted);
+}
+
+.workout-page .fv-camera-metric.good {
+  background: var(--fv-success-bg);
+  border-color: var(--fv-success-border);
+}
+
+.workout-page .fv-camera-metric.good .fv-camera-metric-value {
+  color: var(--fv-success);
+}
+
+.workout-page .fv-camera-metric.good .fv-camera-metric-icon {
+  background: var(--fv-success-bg);
+  color: var(--fv-success);
+}
+
+.workout-page .fv-camera-metric.bad {
+  background: var(--fv-danger-bg);
+  border-color: var(--fv-danger-border);
+}
+
+.workout-page .fv-camera-metric.bad .fv-camera-metric-value {
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-camera-metric.bad .fv-camera-metric-icon {
+  background: var(--fv-danger-bg);
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-camera-metric.neutral .fv-camera-metric-value {
+  color: var(--fv-muted);
+}
+
+.workout-page.fv-live-redesign .fv-camera-layout--biceps .camera-preview.pose-preview {
+  max-height: 78svh;
+}
+
+.workout-page.fv-live-redesign .fv-camera-layout--biceps .camera-preview.pose-preview > video.camera-video,
+.workout-page.fv-live-redesign .fv-camera-layout--biceps .camera-preview.pose-preview > canvas.pose-overlay {
+  object-fit: contain;
+}
+
+.workout-page .fv-coach-panel {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--fv-border);
+  border-radius: 18px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-coach-panel .fv-coach-message {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.workout-page .fv-coach-panel .fv-coach-message.success {
+  background: var(--fv-success-bg);
+  border-color: var(--fv-success-border);
+  border-left-color: var(--fv-success);
+  color: var(--fv-success);
+}
+
+.workout-page .fv-coach-panel .fv-coach-message.error {
+  background: var(--fv-danger-bg);
+  border-color: var(--fv-danger-border);
+  border-left-color: var(--fv-danger);
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-coach-panel .fv-coach-heading {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.workout-page .fv-coach-panel .fv-coach-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  color: inherit;
+}
+
+.workout-page .fv-coach-panel .fv-coach-status {
+  padding: 5px 9px;
+}
+
+.workout-page .fv-coach-panel .fv-coach-message p {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.workout-page .fv-coach-panel .fv-feedback {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.workout-page .fv-coach-panel .fv-feedback h3 {
+  gap: 8px;
+  font-size: 15px;
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row {
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row small {
+  line-height: 1.45;
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row > span {
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row.good > svg {
+  color: var(--fv-success);
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row.good > span {
+  color: var(--fv-success);
+  background: var(--fv-success-bg);
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row.warn > svg {
+  color: var(--fv-danger);
+}
+
+.workout-page .fv-coach-panel .fv-feedback-row.warn > span {
+  color: var(--fv-danger);
+  background: var(--fv-danger-bg);
+}
+
+.workout-page .fv-coach-panel .fv-analysis-footer {
+  margin: 12px 0 0;
+}
+
+.workout-page .fv-camera-metric-label > span:last-child {
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .workout-page .fv-analysis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+  .workout-page .pose-status-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workout-page .pose-status-item {
+    padding: 14px;
+  }
+
+  .workout-page .pose-status-item strong {
+    font-size: 14px;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .workout-page .fv-coach-message {
+    padding: 14px;
+  }
+
+  .workout-page .fv-coach-status {
+    margin-left: 0;
+  }
+
+  .workout-page .fv-analysis {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .workout-page .fv-analysis-title h2 {
+    font-size: 19px;
+  }
+
+  .workout-page .fv-rep-hero {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .workout-page .fv-rep-ring {
+    width: 88px;
+    padding: 6px;
+  }
+
+  .workout-page .fv-rep-ring strong {
+    font-size: 20px;
+  }
+
+  .workout-page .fv-rep-ring small {
+    font-size: 10px;
+  }
+
+  .workout-page .fv-analysis-card {
+    padding: 12px;
+  }
+
+  .workout-page .fv-analysis-card > strong {
+    font-size: 20px;
+  }
+
+  .workout-page .fv-feedback {
+    padding: 12px;
+  }
+
+  .workout-page .fv-camera-layout--biceps,
+  .workout-page .fv-camera-metrics {
+    gap: 10px;
+  }
+
+  .workout-page .fv-camera-metric {
+    min-height: 112px;
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .workout-page .fv-rep-bar {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 12px;
+    top: calc(var(--fv-header-offset, 0px) + 4px);
+    border-radius: 12px;
+  }
+
+  .workout-page .fv-rep-bar-main {
+    flex: 1 1 auto;
+  }
+
+  .workout-page .fv-rep-bar-icon {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+  }
+
+  .workout-page .fv-rep-bar-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .workout-page .fv-rep-bar-progress {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .workout-page .fv-rep-bar-status {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .workout-page .fv-camera-metric-label {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .workout-page .fv-camera-metric-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
+  .workout-page .fv-camera-metric-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .workout-page .fv-camera-metric-value {
+    font-size: 19px;
+  }
+
+  .workout-page .fv-camera-metric small {
+    font-size: 11px;
+  }
+
+  .workout-page .fv-coach-panel {
+    padding: 12px;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .workout-page .pose-status-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 360px) {
+  .workout-page .fv-rep-hero {
+    flex-wrap: wrap;
+  }
+
+  .workout-page .fv-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-page .fv-camera-layout--biceps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "camera" "left" "right";
+  }
+
+  .workout-page .fv-camera-metric {
+    min-height: 92px;
+  }
+
+}
+
+@container fv-workout (min-width: 1400px) {
+  .workout-page .fv-camera-layout--biceps {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+    grid-template-areas: "left camera right";
+    gap: 0;
+    align-items: center;
+  }
+
+  .workout-page .fv-camera-layout--biceps .fv-camera-metrics {
+    width: 180px;
+    align-self: center;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .workout-page .fv-camera-metrics--left {
+    justify-self: end;
+    margin-inline-end: 32px;
+  }
+
+  .workout-page .fv-camera-metrics--right {
+    justify-self: start;
+    margin-inline-start: 32px;
+  }
+
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workout-page .fv-camera-metric {
+    transition: none;
+  }
+
+}
+

@@ -1,0 +1,23 @@
+/* FitOrbit | Theme keyframes and reduced-motion accessibility. */
+@keyframes fo-theme-icon-enter {
+  from { opacity: 0; transform: rotate(-90deg) scale(.6); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes fo-theme-image-enter {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fo-theme-duration: 0ms;
+    --fo-motion-duration: 0ms;
+    --fo-icon-duration: 0ms;
+    --fo-image-duration: 0ms;
+  }
+  html { scroll-behavior: auto; }
+  .fo-theme-toggle:hover, .fo-theme-toggle:active,
+  .button:hover, .feature-card:hover,
+  .fv-profile-nav-link:hover { transform: none; }
+}
