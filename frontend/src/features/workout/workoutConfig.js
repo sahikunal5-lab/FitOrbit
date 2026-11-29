@@ -20,7 +20,7 @@ export const EXERCISES = [
       "backAngle",
       "depthStatus",
     ],
-  },
+  }, 
   {
     id: "pushup",
     name: "Push-ups",

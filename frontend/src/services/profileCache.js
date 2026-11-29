@@ -6,6 +6,11 @@ import {
 } from "./authenticatedApi";
 
 
+
+// ==========================================
+// CACHE CONFIGURATION
+// ==========================================
+
 const CACHE_DURATION = 5 * 60 * 1000;
 
 const accountCache = new Map();
@@ -35,25 +40,37 @@ function getCachedData(
     );
   }
 
+
+  // 1. Return fresh cached data
+
   const entry = cache.get(userId);
 
-  // Return saved data if it is still fresh
   if (entry && entry.expiresAt > Date.now()) {
     return Promise.resolve(entry.data);
   }
 
-  // Reuse an existing pending request
+
+  // 2. Reuse an existing pending request
+
   if (pendingRequests.has(userId)) {
     return pendingRequests.get(userId);
   }
 
+
+  // 3. Store current cache version
+
   const version = cacheVersion;
+
+
+  // 4. Fetch fresh data
 
   const request = (async () => {
 
     const data = await fetcher();
 
-    // Prevent displaying another user's information
+
+    // Prevent cross-user data exposure
+
     if (
       data &&
       String(data[identityField]) !== String(userId)
@@ -61,24 +78,58 @@ function getCachedData(
       throw new Error("Profile identity mismatch.");
     }
 
-    // Do not restore cleared cache entries
-    if (version === cacheVersion) {
-      cache.set(userId, {
-        data,
-        expiresAt: Date.now() + CACHE_DURATION,
-      });
+
+    // Reject results from an old session
+
+    if (version !== cacheVersion) {
+      throw new Error(
+        "Session changed. Please try again."
+      );
     }
+
+
+    // Prevent old GET requests from
+    // overwriting newly saved preferences
+
+    if (pendingRequests.get(userId) !== request) {
+
+      const latest = cache.get(userId);
+
+      if (latest) {
+        return latest.data;
+      }
+
+      throw new Error(
+        "Profile request superseded."
+      );
+    }
+
+
+    // Store fresh data
+
+    cache.set(userId, {
+      data,
+      expiresAt: Date.now() + CACHE_DURATION,
+    });
 
     return data;
 
   })();
 
+
+  // 5. Register pending request
+
   pendingRequests.set(userId, request);
 
+
+  // 6. Cleanup completed request
+
   request.finally(() => {
+
     if (pendingRequests.get(userId) === request) {
       pendingRequests.delete(userId);
     }
+
   }).catch(() => {});
 
   return request;
@@ -120,7 +171,7 @@ export function getCachedFitnessProfile(userId) {
 
 
 // ==========================================
-// SAVE FITNESS PREFERENCES AND UPDATE CACHE
+// SAVE FITNESS PREFERENCES
 // ==========================================
 
 export async function saveCachedFitnessProfile(
@@ -134,25 +185,46 @@ export async function saveCachedFitnessProfile(
 
   const version = cacheVersion;
 
+
+  // Save updated preferences to backend
+
   const saved = await saveFitnessProfile(payload);
 
-  if (String(saved.user_id) !== String(userId)) {
+
+  // Validate profile ownership
+
+  if (String(saved?.user_id) !== String(userId)) {
     throw new Error("Profile identity mismatch.");
   }
 
-  if (version === cacheVersion) {
-    fitnessCache.set(userId, {
-      data: saved,
-      expiresAt: Date.now() + CACHE_DURATION,
-    });
+
+  // Reject results from an old session
+
+  if (version !== cacheVersion) {
+    throw new Error(
+      "Session changed. Please try again."
+    );
   }
+
+
+  // Invalidate any older pending GET request
+
+  fitnessRequests.delete(userId);
+
+
+  // Update cache with latest saved data
+
+  fitnessCache.set(userId, {
+    data: saved,
+    expiresAt: Date.now() + CACHE_DURATION,
+  });
 
   return saved;
 }
 
 
 // ==========================================
-// CLEAR CACHE AFTER LOGOUT
+// CLEAR PROFILE CACHES
 // ==========================================
 
 export function clearProfileCaches() {

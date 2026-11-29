@@ -1,6 +1,12 @@
 
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+import {
+  Link,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
+
 import { useSelector } from "react-redux";
 
 import {
@@ -36,18 +42,40 @@ const anchorLinks = [
 
 export default function Navbar() {
 
-  // Redux authentication state
-
   const user = useSelector(selectUser);
-
   const status = useSelector(selectAuthStatus);
-
-
-  // Mobile navigation state
 
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const { pathname, hash, key } = useLocation();
+
+
+  // ==========================================
+  // HOMEPAGE SECTION SCROLLING
+  // ==========================================
+
+  useEffect(() => {
+
+    if (pathname !== "/" || !hash) return;
+
+    const frameId = requestAnimationFrame(() => {
+
+      const section = document.getElementById(
+        hash.slice(1)
+      );
+
+      section?.scrollIntoView({
+        behavior: "auto",
+        block: "start",
+      });
+
+    });
+
+    return () => cancelAnimationFrame(frameId);
+
+  }, [pathname, hash, key]);
 
 
   return (
@@ -56,9 +84,7 @@ export default function Navbar() {
       <div className="container navbar">
 
 
-        {/* =================================
-            FITORBIT LOGO
-        ================================= */}
+        {/* FITORBIT LOGO */}
 
         <Link
           className="brand"
@@ -80,9 +106,7 @@ export default function Navbar() {
         </Link>
 
 
-        {/* =================================
-            NAVIGATION CONTENT
-        ================================= */}
+        {/* NAVIGATION CONTENT */}
 
         <div
           id="primary-navigation"
@@ -90,9 +114,6 @@ export default function Navbar() {
             menuOpen ? "nav-content--open" : ""
           }`}
         >
-
-
-          {/* NAVIGATION LINKS */}
 
           <nav
             className="nav-links"
@@ -107,24 +128,25 @@ export default function Navbar() {
               Home
             </NavLink>
 
+
+            {/* SPA SECTION NAVIGATION */}
+
             {anchorLinks.map((item) => (
 
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 onClick={closeMenu}
               >
                 {item.label}
-              </a>
+              </Link>
 
             ))}
 
           </nav>
 
 
-          {/* =================================
-              GUEST AUTHENTICATION ACTIONS
-          ================================= */}
+          {/* GUEST AUTHENTICATION ACTIONS */}
 
           {status === "unauthenticated" && (
 
@@ -153,9 +175,7 @@ export default function Navbar() {
         </div>
 
 
-        {/* =================================
-            PERMANENT NAVBAR CONTROLS
-        ================================= */}
+        {/* PERMANENT NAVBAR CONTROLS */}
 
         <div className="fo-navbar-controls">
 

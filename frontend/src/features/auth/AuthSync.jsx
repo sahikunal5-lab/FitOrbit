@@ -5,6 +5,10 @@ import { useDispatch } from "react-redux";
 import { supabase } from "../../lib/supabaseClient";
 
 import {
+  clearProfileCaches,
+} from "../../services/profileCache";
+
+import {
   authChanged,
   recoveryStarted,
   recoveryFinished,
@@ -24,6 +28,7 @@ export default function AuthSync() {
   useEffect(() => {
 
     let active = true;
+    let previousUserId = null;
 
     const {
       data: { subscription },
@@ -37,12 +42,27 @@ export default function AuthSync() {
         // ==================================
 
         const user = session?.user;
+        const nextUserId = user?.id ?? null;
+        
+        // Clear cache on logout or account switching
 
+        if (
+          event === "SIGNED_OUT" ||
+          !nextUserId ||
+          (
+            previousUserId !== null &&
+            previousUserId !== nextUserId
+          )
+        ) {
+          clearProfileCaches();
+        }
+
+        previousUserId = nextUserId;
         const currentUser = user
           ? {
-              id: user.id,
-              email: user.email ?? null,
-            }
+            id: user.id,
+            email: user.email ?? null,
+          }
           : null;
 
         dispatch(authChanged(currentUser));

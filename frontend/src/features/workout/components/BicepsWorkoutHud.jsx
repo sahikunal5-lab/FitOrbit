@@ -52,16 +52,17 @@ function useHeaderOffset(barRef) {
 
 export const BicepsRepBar = memo(function BicepsRepBar({
   reps, plan, tracking, correctForm, cancelled, formUnavailable,
+  trackingOnly = false, ariaLabel,
 }) {
   const barRef = useRef(null);
   useHeaderOffset(barRef);
   const progress = getRepProgress(reps, plan);
-  const state = !tracking || formUnavailable ? "neutral" : correctForm ? "good" : "bad";
-  const status = !tracking ? "Waiting for pose" : correctForm
+  const state = !tracking || formUnavailable ? "neutral" : trackingOnly || correctForm ? "good" : "bad";
+  const status = !tracking ? "Waiting for pose" : trackingOnly || correctForm
     ? "Tracking" : cancelled ? "Movement rejected" : "Counting paused";
 
   return (
-    <section ref={barRef} className="fv-rep-bar" aria-label="Biceps curl repetition counter">
+    <section ref={barRef} className="fv-rep-bar" aria-label={ariaLabel ?? (trackingOnly ? "Squat repetition counter" : "Biceps curl repetition counter")}>
       <div className="fv-rep-bar-main">
         <div className="fv-rep-bar-icon"><Dumbbell size={25} aria-hidden="true" /></div>
         <div className="fv-rep-bar-copy">
@@ -88,7 +89,7 @@ export const BicepsRepBar = memo(function BicepsRepBar({
   );
 });
 
-const MetricCard = memo(function MetricCard({ icon: Icon, label, value, hint, state = "neutral" }) {
+export const MetricCard = memo(function MetricCard({ icon: Icon, label, value, hint, state = "neutral" }) {
   return (
     <div className={`fv-camera-metric ${state}`}>
       <div className="fv-camera-metric-label">

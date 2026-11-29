@@ -23,6 +23,12 @@ import {
   BicepsLeftMetrics,
   BicepsRightMetrics,
 } from "../features/workout/components/BicepsWorkoutHud.jsx";
+import {
+  SquatRepBar,
+  SquatLeftMetrics,
+  SquatRightMetrics,
+} from "../features/workout/components/SquatWorkoutHud.jsx";
+import { PushupRepBar, PushupLeftMetrics, PushupRightMetrics } from "../features/workout/components/PushupWorkoutHud.jsx";
 import { BICEPS_CURL_LIMITS } from "../features/workout/detectors/BicepsCurlDetector.js";
 
 
@@ -62,6 +68,9 @@ export default function LiveWorkoutPage() {
   const [sourceVersion, setSourceVersion] = useState(0);
   const [videoAspectRatio, setVideoAspectRatio] = useState(null);
   const isBicepsCurl = workoutPlan.exerciseId === "biceps_curl";
+  const isSquat = workoutPlan.exerciseId === "squat";
+  const isPushup = workoutPlan.exerciseId === "pushup";
+  const hasExerciseHud = isBicepsCurl || isSquat || isPushup;
 
   // Only updates when the intrinsic video dimensions change, not every frame.
   useEffect(() => {
@@ -106,7 +115,7 @@ export default function LiveWorkoutPage() {
   // ==========================================
 
   const releaseMedia = useCallback(() => {
-
+    
     // Invalidate pending camera requests
     requestIdRef.current += 1;
 
@@ -241,7 +250,7 @@ export default function LiveWorkoutPage() {
       setCameraOn(true);
 
     } catch (err) {
-
+      console.error("Camera startup failed:", err);
       if (requestId !== requestIdRef.current) {
         return;
       }
@@ -428,7 +437,7 @@ export default function LiveWorkoutPage() {
       />
       {/* Workout Panel */}
 
-      <div className={`workout-panel${isBicepsCurl ? " fv-workout-panel--biceps" : ""}`}>
+      <div className={`workout-panel${hasExerciseHud ? " fv-workout-panel--biceps" : ""}`}>
 
 
         {/* Workout Mode Selection */}
@@ -483,8 +492,14 @@ export default function LiveWorkoutPage() {
           />
         )}
 
+        {isSquat && (
+          <SquatRepBar metrics={exerciseMetrics} plan={workoutPlan} />
+        )}
+
+        {isPushup && <PushupRepBar metrics={exerciseMetrics} plan={workoutPlan} />}
+
         {/* Keep the video and canvas mounted in the same shared preview. */}
-        <div className={`fv-camera-layout${isBicepsCurl ? " fv-camera-layout--biceps" : ""}`}>
+        <div className={`fv-camera-layout${hasExerciseHud ? " fv-camera-layout--biceps" : ""}`}>
           {isBicepsCurl && (
             <BicepsLeftMetrics
               tracking={Boolean(exerciseMetrics?.tracking)}
@@ -492,10 +507,12 @@ export default function LiveWorkoutPage() {
               shoulderStatus={exerciseMetrics?.shoulderStatus}
             />
           )}
+          {isSquat && <SquatLeftMetrics metrics={exerciseMetrics} />}
+          {isPushup && <PushupLeftMetrics metrics={exerciseMetrics} />}
           <div className="fv-camera-center">
             <div
               className={`camera-preview pose-preview ${mode === "upload" ? "upload-preview" : ""}`}
-              style={isBicepsCurl && videoAspectRatio ? { aspectRatio: videoAspectRatio } : undefined}
+              style={hasExerciseHud && videoAspectRatio ? { aspectRatio: videoAspectRatio } : undefined}
             >
 
               <video
@@ -568,6 +585,8 @@ export default function LiveWorkoutPage() {
               side={exerciseMetrics?.side}
             />
           )}
+          {isSquat && <SquatRightMetrics metrics={exerciseMetrics} />}
+          {isPushup && <PushupRightMetrics metrics={exerciseMetrics} />}
         </div>
 
         {/* AI Pose Detection Status */}
@@ -795,8 +814,8 @@ export default function LiveWorkoutPage() {
               <h3>Intelligent Movement Tracking</h3>
 
               <p>
-                Real-time pose detection, automatic rep counting
-                and form feedback for dumbbell biceps curls.
+                Real-time pose detection and automatic rep counting for
+                dumbbell biceps curls, squats and push-ups, with exercise-specific coaching.
               </p>
 
             </div>

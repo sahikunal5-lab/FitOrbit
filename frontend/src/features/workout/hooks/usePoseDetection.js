@@ -9,7 +9,11 @@ import {
 import BicepsCurlDetector from
   "../detectors/BicepsCurlDetector.js";
 
-
+import SquatDetector from
+  "../detectors/SquatDetector.js";
+  
+import PushupDetector from
+  "../detectors/PushupDetector.js";
 // ==========================================
 // PERFORMANCE CONFIGURATION
 // ==========================================
@@ -24,11 +28,15 @@ const UI_UPDATE_INTERVAL = 250;
 // ==========================================
 
 function createExerciseDetector(exerciseId) {
-
   switch (exerciseId) {
-
     case "biceps_curl":
       return new BicepsCurlDetector();
+
+    case "squat":
+      return new SquatDetector();
+
+    case "pushup":
+      return new PushupDetector();
 
     default:
       return null;
