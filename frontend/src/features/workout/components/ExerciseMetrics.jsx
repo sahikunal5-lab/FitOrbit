@@ -3,6 +3,8 @@ import { BICEPS_CURL_LIMITS } from "../detectors/BicepsCurlDetector.js";
 import { getRepProgress } from "./BicepsWorkoutHud.jsx";
 import { isPushupRejected } from "./PushupWorkoutHud.jsx";
 
+import { isShoulderPressRejected } from "./ShoulderPressWorkoutHud.jsx";
+
 function FeedbackRow({ label, state, hint }) {
   const Icon = state === "good" ? CircleCheck : state === "warn" ? TriangleAlert : Minus;
   return (
@@ -124,8 +126,39 @@ function PushupFeedback({ metrics, plan }) {
   );
 }
 
+function ShoulderPressFeedback({ metrics, plan }) {
+  const tracking = Boolean(metrics?.tracking);
+  const rejected = isShoulderPressRejected(metrics);
+  const reached = getRepProgress(metrics?.reps, plan).reached;
+  const messages = { FACE_CAMERA: "Face the camera.", STAND_UPRIGHT: "Keep your body straight.", SYNC_ARMS: "Move both hands together.", ARMS_IN_POSITION: "Bring hands to shoulder level.", ELBOWS_OUT: "Move your elbows wider.", START_POSITION: "Move your elbows wider.", PRESS_HIGHER: "Raise both hands higher." };
+  const movement = metrics?.movementStatus;
+  const waiting = !tracking || ["START_POSITION", "PRESS_HIGHER"].includes(movement);
+  const message = !tracking ? "Keep both arms and hips visible." : messages[movement] ?? (reached ? "Target reached!" : metrics?.stage === "up" ? "Lower both hands slowly." : "Raise both hands.");
+  const type = rejected ? "error" : waiting ? "waiting" : "success";
+  const status = !tracking ? "Waiting" : rejected ? "Rep not counted" : movement === "PRESS_HIGHER" ? "Raise hands higher" : waiting ? "Counting paused" : reached ? "Target reached" : "Counting enabled";
+  const sync = !tracking ? "unknown" : metrics.syncStatus === "SYNCED" ? "good" : "warn";
+  const torso = !tracking ? "unknown" : metrics.torsoStatus === "UPRIGHT" ? "good" : "warn";
+  const Icon = rejected ? TriangleAlert : waiting ? Scan : CircleCheck;
+  return <section className="fv-analysis fv-coach-panel" aria-label="Shoulder press form feedback">
+    <div className={`fv-coach-message ${type}`}>
+      <div className="fv-coach-heading"><Icon size={20} aria-hidden="true" /><h3>AI Personal Coach</h3><span className="fv-coach-status">{status}</span></div>
+      <p>{message}</p>
+    </div>
+    <div className="fv-feedback"><h3><ShieldCheck size={19} aria-hidden="true" /> AI Form Feedback</h3>
+      <FeedbackRow label="Both hands" state={sync} hint={sync === "good" ? "Good hand movement." : sync === "warn" ? "Move both hands together." : "Show both arms."} />
+      <FeedbackRow label="Body position" state={torso} hint={torso === "good" ? "Body is straight." : torso === "warn" ? "Keep your body straight." : "Keep hips visible."} />
+      <FeedbackRow label="Hand height" state={movement === "PRESS_HIGHER" ? "warn" : metrics?.stage === "up" ? "good" : "unknown"} hint={movement === "PRESS_HIGHER" ? "Raise both hands higher." : metrics?.stage === "up" ? "Good hand height." : "Raise both hands up."} />
+    </div>
+    <p className="fv-analysis-footer"><ShieldCheck size={15} aria-hidden="true" /> Private, on-device AI processing</p>
+  </section>;
+}
+
 // Coach remains below the camera. Rep and joint cards moved to the HUD.
 export default function ExerciseMetrics({ exerciseId, metrics, plan }) {
+  if (exerciseId === "shoulder_press") {
+    return <ShoulderPressFeedback metrics={metrics} plan={plan} />;
+  }
+
   if (exerciseId === "pushup") {
     return <PushupFeedback metrics={metrics} plan={plan} />;
   }
