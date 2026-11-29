@@ -779,6 +779,9 @@ export default function LiveWorkoutPage() {
           exerciseId={workoutPlan.exerciseId}
           metrics={exerciseMetrics}
           plan={workoutPlan}
+          active={poseStatus === "ready" && (mode === "live" ? cameraOn : Boolean(videoName))}
+          videoRef={videoRef}
+          sourceVersion={sourceVersion}
         />
 
         {/* Privacy Note */}

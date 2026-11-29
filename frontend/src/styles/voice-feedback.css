@@ -1,0 +1,23 @@
+/* Local voice controls, scoped to the workout coach. */
+.fv-coach-heading--voice { flex-wrap: wrap; }
+.fv-voice-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fv-voice-toggle.active { color: var(--fv-success, #15803d); border-color: currentColor; background: rgba(34, 197, 94, 0.12); }
+.fv-voice-toggle:hover:not(:disabled) { background: rgba(128, 128, 128, 0.12); }
+.fv-voice-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.fv-voice-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.fv-voice-notice { display: block; margin-top: 8px; font-size: 12px; opacity: 0.85; }
+@media (max-width: 600px) { .fv-voice-toggle { padding: 6px 9px; font-size: 11px; } }

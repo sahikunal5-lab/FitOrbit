@@ -1,4 +1,5 @@
-import { CircleCheck, Minus, Scan, ShieldCheck, TriangleAlert } from "lucide-react";
+import { CircleCheck, Minus, ShieldCheck, TriangleAlert } from "lucide-react";
+import WorkoutCoach from "./WorkoutCoach.jsx";
 import { BICEPS_CURL_LIMITS } from "../detectors/BicepsCurlDetector.js";
 import { getRepProgress } from "./BicepsWorkoutHud.jsx";
 import { isPushupRejected } from "./PushupWorkoutHud.jsx";
@@ -16,7 +17,7 @@ function FeedbackRow({ label, state, hint }) {
   );
 }
 
-function SquatFeedback({ metrics, plan }) {
+function SquatFeedback({ metrics, plan, active, videoRef, sourceVersion }) {
   const tracking = Boolean(metrics?.tracking);
   const movement = metrics?.movementStatus;
   const invalid = movement === "FOOT_LIFT" || movement === "LOWER_HIPS";
@@ -25,7 +26,7 @@ function SquatFeedback({ metrics, plan }) {
   const footState = metrics?.footStatus === "MOVED" ? "warn"
     : metrics?.footStatus === "STEADY" ? "good" : "unknown";
 
-  let message = "Keep legs visible.";
+  let message = "Show both legs.";
   let status = "Waiting";
   let type = "waiting";
 
@@ -33,71 +34,62 @@ function SquatFeedback({ metrics, plan }) {
     status = "Tracking";
     if (movement === "FOOT_LIFT") {
       type = "error";
-      message = "Keep feet down.";
+      message = "Keep both feet on the floor.";
       status = "Rep rejected";
     } else if (movement === "LOWER_HIPS") {
       type = "error";
-      message = "Lower your hips.";
+      message = "Bend your knees more.";
       status = "Rep rejected";
     } else if (movement === "STAND_TALL") {
-      message = "Stand tall.";
+      message = "Stand up straight.";
     } else if (reached) {
       type = "success";
-      message = "Target reached!";
+      message = "Great job! Workout target reached.";
       status = "Target reached";
     } else if (metrics?.stage === "waiting") {
       message = "Stand up first.";
       status = "Waiting";
     } else if (metrics?.stage === "down") {
       type = "success";
-      message = "Rise slowly.";
+      message = "Stand up slowly.";
     } else {
-      message = "Squat down slowly.";
+      message = "Bend your knees slowly.";
     }
   }
 
   return (
     <section className="fv-analysis fv-coach-panel" aria-label="Squat movement feedback">
-      <div className={`fv-coach-message ${type}`}>
-        <div className="fv-coach-heading">
-          {type === "error" ? <TriangleAlert size={20} aria-hidden="true" />
-            : type === "success" ? <CircleCheck size={20} aria-hidden="true" />
-            : <Scan size={20} aria-hidden="true" />}
-          <h3>AI Personal Coach</h3>
-          <span className="fv-coach-status">{status}</span>
-        </div>
-        <p>{message}</p>
-      </div>
+      <WorkoutCoach message={message} type={type} status={status} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />
       <div className="fv-feedback">
         <h3><ShieldCheck size={19} aria-hidden="true" /> AI Movement Feedback</h3>
         <FeedbackRow label="Squat depth" state={invalid ? "warn" : atDepth ? "good" : "unknown"}
-          hint={invalid ? "Reset and stand up." : atDepth ? "Depth reached." : "Lower hips and bend knees."} />
-        <FeedbackRow label="Foot stability" state={footState}
-          hint={footState === "warn" ? "Keep feet down." : footState === "good" ? "Ankle position steady." : "Keep ankles visible."} />
+          hint={invalid ? "Stand up and try again." : atDepth ? "Good squat depth." : "Bend your knees and lower your hips."} />
+        <FeedbackRow label="Foot position" state={footState}
+          hint={footState === "warn" ? "Keep both feet on the floor." : footState === "good" ? "Your feet are steady." : "Show both feet."} />
       </div>
       <p className="fv-analysis-footer"><ShieldCheck size={15} aria-hidden="true" /> Private, on-device AI processing</p>
     </section>
   );
 }
 
-function PushupFeedback({ metrics, plan }) {
+function PushupFeedback({ metrics, plan, active, videoRef, sourceVersion }) {
   const tracking = Boolean(metrics?.tracking);
   const movement = metrics?.movementStatus;
   const rejected = isPushupRejected(metrics);
   const reached = getRepProgress(metrics?.reps, plan).reached;
   const messages = {
-    GET_IN_PLANK: "Get into plank.", HIP_SAG: "Lift your hips.",
-    HIP_PIKE: "Lower your hips.", STRAIGHTEN_LEGS: "Straighten your legs.",
-    ALIGN_BODY: "Keep your body straight.", ANCHOR_MOVED: "Keep hands and feet steady.",
-    LOWER_CHEST: "Lower your chest.", START_AT_TOP: "Start at the top.",
-    RETURN_TO_TOP: "Extend your arms.",
+    GET_IN_PLANK: "Start in push-up position.", HIP_SAG: "Lift your hips a little.",
+    HIP_PIKE: "Lower your hips a little.", STRAIGHTEN_LEGS: "Straighten your legs.",
+    ALIGN_BODY: "Keep your body straight.", ANCHOR_MOVED: "Do not move your hands or feet.",
+    LOWER_CHEST: "Bring your chest closer to the floor.", START_AT_TOP: "Start with straight arms.",
+    RETURN_TO_TOP: "Straighten both arms.",
   };
   const missing = metrics?.missingJoints ?? [];
   const trackingMessage = missing.some(joint => ["hip", "knee", "ankle"].includes(joint))
-    ? "Show hips and legs." : missing.some(joint => ["shoulder", "elbow", "wrist"].includes(joint))
-      ? "Show your arms." : "Keep your body visible.";
-  const message = !tracking ? (metrics?.partialTracking ? trackingMessage : "Keep your body visible.") : messages[movement]
-    ?? (reached ? "Target reached!" : metrics?.stage === "down" ? "Push up slowly." : "Lower slowly.");
+    ? "Show your hips and legs." : missing.some(joint => ["shoulder", "elbow", "wrist"].includes(joint))
+      ? "Show your arms." : "Show your full body.";
+  const message = !tracking ? (metrics?.partialTracking ? trackingMessage : "Show your full body.") : messages[movement]
+    ?? (reached ? "Great job! Workout target reached." : metrics?.stage === "down" ? "Push up slowly." : "Go down slowly.");
   const type = rejected ? "error" : tracking && !messages[movement] ? "success" : "waiting";
   const status = !tracking ? (metrics?.partialTracking ? "Counting paused" : "Waiting") : rejected ? "Rep rejected" : messages[movement]
     ? "Counting paused" : reached ? "Target reached" : "Counting enabled";
@@ -106,65 +98,54 @@ function PushupFeedback({ metrics, plan }) {
   const hipState = !tracking ? "unknown" : metrics?.hipStatus === "LEVEL" ? "good" : "warn";
   return (
     <section className="fv-analysis fv-coach-panel" aria-label="Push-up form feedback">
-      <div className={`fv-coach-message ${type}`}>
-        <div className="fv-coach-heading">
-          {type === "error" ? <TriangleAlert size={20} aria-hidden="true" />
-            : type === "success" ? <CircleCheck size={20} aria-hidden="true" />
-            : <Scan size={20} aria-hidden="true" />}
-          <h3>AI Personal Coach</h3><span className="fv-coach-status">{status}</span>
-        </div><p>{message}</p>
-      </div>
+      <WorkoutCoach message={message} type={type} status={status} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />
       <div className="fv-feedback">
         <h3><ShieldCheck size={19} aria-hidden="true" /> AI Form Feedback</h3>
-        <FeedbackRow label="Body alignment" state={bodyState}
-          hint={bodyState === "good" ? "Body aligned." : bodyState === "warn" ? "Keep your body straight." : "Keep your body visible."} />
-        <FeedbackRow label="Hip stability" state={hipState}
-          hint={metrics?.hipStatus === "SAGGING" ? "Lift your hips." : metrics?.hipStatus === "PIKED UP" ? "Lower your hips." : hipState === "good" ? "Hips aligned." : "Keep hips visible."} />
+        <FeedbackRow label="Body position" state={bodyState}
+          hint={bodyState === "good" ? "Your body is straight." : bodyState === "warn" ? "Keep your body straight." : "Show your full body."} />
+        <FeedbackRow label="Hip position" state={hipState}
+          hint={metrics?.hipStatus === "SAGGING" ? "Lift your hips a little." : metrics?.hipStatus === "PIKED UP" ? "Lower your hips a little." : hipState === "good" ? "Good hip position." : "Show your hips."} />
       </div>
       <p className="fv-analysis-footer"><ShieldCheck size={15} aria-hidden="true" /> Private, on-device AI processing</p>
     </section>
   );
 }
 
-function ShoulderPressFeedback({ metrics, plan }) {
+function ShoulderPressFeedback({ metrics, plan, active, videoRef, sourceVersion }) {
   const tracking = Boolean(metrics?.tracking);
   const rejected = isShoulderPressRejected(metrics);
   const reached = getRepProgress(metrics?.reps, plan).reached;
-  const messages = { FACE_CAMERA: "Face the camera.", STAND_UPRIGHT: "Keep your body straight.", SYNC_ARMS: "Move both hands together.", ARMS_IN_POSITION: "Bring hands to shoulder level.", ELBOWS_OUT: "Move your elbows wider.", START_POSITION: "Move your elbows wider.", PRESS_HIGHER: "Raise both hands higher." };
+  const messages = { FACE_CAMERA: "Face the camera.", STAND_UPRIGHT: "Keep your body straight.", SYNC_ARMS: "Move both hands at the same time.", ARMS_IN_POSITION: "Keep your hands near your shoulders.", ELBOWS_OUT: "Move your elbows out.", START_POSITION: "Move your elbows out.", PRESS_HIGHER: "Raise both hands a little higher." };
   const movement = metrics?.movementStatus;
   const waiting = !tracking || ["START_POSITION", "PRESS_HIGHER"].includes(movement);
-  const message = !tracking ? "Keep both arms and hips visible." : messages[movement] ?? (reached ? "Target reached!" : metrics?.stage === "up" ? "Lower both hands slowly." : "Raise both hands.");
+  const message = !tracking ? "Show your arms and upper body." : messages[movement] ?? (reached ? "Great job! Workout target reached." : metrics?.stage === "up" ? "Bring both hands down slowly." : "Raise both hands up.");
   const type = rejected ? "error" : waiting ? "waiting" : "success";
   const status = !tracking ? "Waiting" : rejected ? "Rep not counted" : movement === "PRESS_HIGHER" ? "Raise hands higher" : waiting ? "Counting paused" : reached ? "Target reached" : "Counting enabled";
   const sync = !tracking ? "unknown" : metrics.syncStatus === "SYNCED" ? "good" : "warn";
   const torso = !tracking ? "unknown" : metrics.torsoStatus === "UPRIGHT" ? "good" : "warn";
-  const Icon = rejected ? TriangleAlert : waiting ? Scan : CircleCheck;
   return <section className="fv-analysis fv-coach-panel" aria-label="Shoulder press form feedback">
-    <div className={`fv-coach-message ${type}`}>
-      <div className="fv-coach-heading"><Icon size={20} aria-hidden="true" /><h3>AI Personal Coach</h3><span className="fv-coach-status">{status}</span></div>
-      <p>{message}</p>
-    </div>
+    <WorkoutCoach message={message} type={type} status={status} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />
     <div className="fv-feedback"><h3><ShieldCheck size={19} aria-hidden="true" /> AI Form Feedback</h3>
-      <FeedbackRow label="Both hands" state={sync} hint={sync === "good" ? "Good hand movement." : sync === "warn" ? "Move both hands together." : "Show both arms."} />
-      <FeedbackRow label="Body position" state={torso} hint={torso === "good" ? "Body is straight." : torso === "warn" ? "Keep your body straight." : "Keep hips visible."} />
-      <FeedbackRow label="Hand height" state={movement === "PRESS_HIGHER" ? "warn" : metrics?.stage === "up" ? "good" : "unknown"} hint={movement === "PRESS_HIGHER" ? "Raise both hands higher." : metrics?.stage === "up" ? "Good hand height." : "Raise both hands up."} />
+      <FeedbackRow label="Both hands" state={sync} hint={sync === "good" ? "Both hands are moving together." : sync === "warn" ? "Move both hands at the same time." : "Show both arms."} />
+      <FeedbackRow label="Body position" state={torso} hint={torso === "good" ? "Your body is straight." : torso === "warn" ? "Keep your body straight." : "Show your hips."} />
+      <FeedbackRow label="Hand height" state={movement === "PRESS_HIGHER" ? "warn" : metrics?.stage === "up" ? "good" : "unknown"} hint={movement === "PRESS_HIGHER" ? "Raise both hands a little higher." : metrics?.stage === "up" ? "Good hand height." : "Raise both hands up."} />
     </div>
     <p className="fv-analysis-footer"><ShieldCheck size={15} aria-hidden="true" /> Private, on-device AI processing</p>
   </section>;
 }
 
 // Coach remains below the camera. Rep and joint cards moved to the HUD.
-export default function ExerciseMetrics({ exerciseId, metrics, plan }) {
+export default function ExerciseMetrics({ exerciseId, metrics, plan, active, videoRef, sourceVersion }) {
   if (exerciseId === "shoulder_press") {
-    return <ShoulderPressFeedback metrics={metrics} plan={plan} />;
+    return <ShoulderPressFeedback metrics={metrics} plan={plan} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />;
   }
 
   if (exerciseId === "pushup") {
-    return <PushupFeedback metrics={metrics} plan={plan} />;
+    return <PushupFeedback metrics={metrics} plan={plan} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />;
   }
 
   if (exerciseId === "squat") {
-    return <SquatFeedback metrics={metrics} plan={plan} />;
+    return <SquatFeedback metrics={metrics} plan={plan} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />;
   }
 
   if (exerciseId !== "biceps_curl") {
@@ -184,37 +165,37 @@ export default function ExerciseMetrics({ exerciseId, metrics, plan }) {
 
   // Keep the short coach messages; form warnings take priority over celebration.
   let formType = "waiting";
-  let formMessage = "Keep your arm visible.";
+  let formMessage = "Show your arm.";
   if (tracking && elbow === "warn" && torso === "warn") {
     formType = "error";
-    formMessage = "Stand upright. Keep elbows still.";
+    formMessage = "Keep your body straight and elbow still.";
   } else if (tracking && elbow === "warn") {
     formType = "error";
-    formMessage = "Keep your elbows still.";
+    formMessage = "Do not move your elbow.";
   } else if (tracking && torso === "warn") {
     formType = "error";
-    formMessage = "Stand upright.";
+    formMessage = "Keep your body straight.";
   } else if (targetReached) {
     formType = "success";
-    formMessage = "Great job! Target reached.";
+    formMessage = "Great job! Workout target reached.";
   } else if (!tracking) {
-    formMessage = "Keep your arm visible.";
+    formMessage = "Show your arm.";
   } else if (torso === "unknown") {
-    formMessage = "Keep your torso visible.";
+    formMessage = "Show your upper body.";
   } else if (!countingEnabled) {
-    formMessage = "Correct your position.";
+    formMessage = "Keep your body and elbow still.";
   } else if (metrics?.stage === "waiting") {
-    formMessage = "Extend your arm.";
+    formMessage = "Straighten your arm.";
   } else if (metrics?.stage === "down") {
     formType = "success";
-    formMessage = "Curl up slowly.";
+    formMessage = "Raise your hand slowly.";
     if (Number.isFinite(rawAngle) && rawAngle < limits.minUpAngle) {
       formType = "waiting";
-      formMessage = "Relax your curl slightly.";
+      formMessage = "Lower your hand a little.";
     }
   } else if (metrics?.stage === "up") {
     formType = "success";
-    formMessage = "Lower your arm slowly.";
+    formMessage = "Lower your hand slowly.";
   }
 
   const status = formType === "error" ? (cancelled ? "Movement rejected" : "Counting paused")
@@ -223,22 +204,13 @@ export default function ExerciseMetrics({ exerciseId, metrics, plan }) {
 
   return (
     <section className="fv-analysis fv-coach-panel" aria-label="Biceps curl form feedback">
-      <div className={`fv-coach-message ${formType}`}>
-        <div className="fv-coach-heading">
-          {formType === "error" ? <TriangleAlert size={20} aria-hidden="true" />
-            : formType === "success" ? <CircleCheck size={20} aria-hidden="true" />
-            : <Scan size={20} aria-hidden="true" />}
-          <h3>AI Personal Coach</h3>
-          <span className="fv-coach-status">{status}</span>
-        </div>
-        <p>{formMessage}</p>
-      </div>
+      <WorkoutCoach message={formMessage} type={formType} status={status} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />
       <div className="fv-feedback">
         <h3><ShieldCheck size={19} aria-hidden="true" /> AI Form Feedback</h3>
-        <FeedbackRow label="Elbow alignment" state={elbow}
-          hint={elbow === "warn" ? "Keep your elbows still." : elbow === "good" ? "Good elbow position." : "Keep your arm visible."} />
-        <FeedbackRow label="Torso posture" state={torso}
-          hint={torso === "warn" ? "Stand upright." : torso === "good" ? "Good torso posture." : "Keep your torso visible."} />
+        <FeedbackRow label="Elbow position" state={elbow}
+          hint={elbow === "warn" ? "Do not move your elbow." : elbow === "good" ? "Good elbow position." : "Show your arm."} />
+        <FeedbackRow label="Body position" state={torso}
+          hint={torso === "warn" ? "Keep your body straight." : torso === "good" ? "Your body is straight." : "Show your upper body."} />
       </div>
       <p className="fv-analysis-footer"><ShieldCheck size={15} aria-hidden="true" /> Private, on-device AI processing</p>
     </section>

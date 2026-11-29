@@ -43,17 +43,7 @@ export const EXERCISES = [
       "backArchStatus",
     ],
   },
-  {
-    id: "lunges",
-    name: "Lunges",
-    muscleGroup: "Lower Body",
-    cameraPosition: "Side view",
-    metrics: [
-      "frontKneeAngle",
-      "torsoAngle",
-      "balanceStatus",
-    ],
-  },
+  
 ];
 
 export const DEFAULT_WORKOUT_PLAN = {
