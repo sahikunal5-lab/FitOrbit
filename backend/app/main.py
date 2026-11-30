@@ -14,6 +14,8 @@ from app.api.routes.fitness_profile import (
     router as fitness_profile_router,
 )
 
+from app.api.routes.workout_session import router as workout_session_router
+
 from app.core.http_client import lifespan
 
 class Settings(BaseSettings):
@@ -46,6 +48,11 @@ app.include_router(
 
 app.include_router(
     auth_test_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    workout_session_router,
     prefix="/api/v1",
 )
 
