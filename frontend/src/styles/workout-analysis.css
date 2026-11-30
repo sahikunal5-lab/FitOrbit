@@ -1,4 +1,11 @@
-/* FitOrbit | Sticky repetition counter, side metrics, pose status, AI coach and legacy analysis UI. */
+
+/* FitOrbit | Sticky repetition counter, workout timer,
+   side metrics, pose status, AI coach and legacy analysis UI. */
+
+
+/* ==========================================
+   POSE DETECTION STATUS
+========================================== */
 
 .workout-page .pose-status-panel {
   display: grid;
@@ -49,6 +56,11 @@
 .workout-page .pose-status-value.error {
   color: var(--fv-danger);
 }
+
+
+/* ==========================================
+   WORKOUT ANALYSIS PANEL
+========================================== */
 
 .workout-page .fv-analysis {
   margin-top: 24px;
@@ -128,6 +140,11 @@
   transition: var(--fo-color-transition);
 }
 
+
+/* ==========================================
+   LEGACY REPETITION HERO
+========================================== */
+
 .workout-page .fv-rep-hero {
   display: flex;
   align-items: center;
@@ -184,6 +201,11 @@
   transition: var(--fo-color-transition);
 }
 
+
+/* ==========================================
+   CIRCULAR REPETITION PROGRESS
+========================================== */
+
 .workout-page .fv-rep-ring {
   width: 120px;
   aspect-ratio: 1;
@@ -192,7 +214,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: conic-gradient(var(--fv-accent) var(--progress), var(--fv-surface-raised) 0);
+  background: conic-gradient(
+    var(--fv-accent) var(--progress),
+    var(--fv-surface-raised) 0
+  );
   transition: var(--fo-color-transition);
 }
 
@@ -213,6 +238,11 @@
   font-size: 26px;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* ==========================================
+   ANALYSIS METRIC CARDS
+========================================== */
 
 .workout-page .fv-analysis-grid {
   display: grid;
@@ -266,6 +296,11 @@
   color: var(--fv-muted);
   transition: var(--fo-color-transition);
 }
+
+
+/* ==========================================
+   EXERCISE FEEDBACK
+========================================== */
 
 .workout-page .fv-feedback-row small {
   display: block;
@@ -366,6 +401,11 @@
   transition: var(--fo-color-transition);
 }
 
+
+/* ==========================================
+   AI COACH MESSAGE
+========================================== */
+
 .workout-page .fv-coach-message {
   margin: 20px 0;
   padding: 18px;
@@ -420,6 +460,11 @@
   border-left-color: var(--fv-danger);
   color: var(--fv-danger);
 }
+
+
+/* ==========================================
+   STICKY REPETITION COUNTER
+========================================== */
 
 .workout-page .fv-rep-bar {
   position: sticky;
@@ -496,8 +541,13 @@
   transition: var(--fo-color-transition);
 }
 
+
+/* ==========================================
+   STICKY REPETITION PROGRESS BAR
+========================================== */
+
 .workout-page .fv-rep-bar-progress {
-  flex: 1 1 260px;
+  flex: 1 1 180px;
   max-width: 460px;
   min-width: 0;
 }
@@ -543,6 +593,56 @@
   background: var(--fv-accent);
 }
 
+
+/* ==========================================
+   STICKY WORKOUT TIMER — NEW
+========================================== */
+
+.workout-page .fv-rep-bar-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  min-width: 90px;
+  padding: 4px 12px;
+}
+
+.workout-page .fv-rep-bar-timer-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  color: var(--fv-muted);
+  white-space: nowrap;
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-timer-label svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+.workout-page .fv-rep-bar-timer-value {
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--fv-accent-text);
+  transition: var(--fo-color-transition);
+}
+
+
+/* ==========================================
+   REPETITION MOVEMENT STATUS
+========================================== */
+
 .workout-page .fv-rep-bar-status {
   display: inline-flex;
   align-items: center;
@@ -578,6 +678,11 @@
   color: var(--fv-danger);
   transition: var(--fo-color-transition);
 }
+
+
+/* ==========================================
+   CAMERA LAYOUT
+========================================== */
 
 .workout-page .fv-camera-layout {
   display: grid;
@@ -618,6 +723,11 @@
 .workout-page .fv-camera-metrics--right {
   grid-area: right;
 }
+
+
+/* ==========================================
+   SIDE METRIC CARDS
+========================================== */
 
 .workout-page .fv-camera-metric {
   display: flex;
@@ -674,6 +784,11 @@
   color: var(--fv-muted);
 }
 
+
+/* ==========================================
+   SIDE METRIC STATES
+========================================== */
+
 .workout-page .fv-camera-metric.good {
   background: var(--fv-success-bg);
   border-color: var(--fv-success-border);
@@ -706,14 +821,31 @@
   color: var(--fv-muted);
 }
 
-.workout-page.fv-live-redesign .fv-camera-layout--biceps .camera-preview.pose-preview {
+
+/* ==========================================
+   CAMERA AND CANVAS SIZING
+========================================== */
+
+.workout-page.fv-live-redesign
+.fv-camera-layout--biceps
+.camera-preview.pose-preview {
   max-height: 78svh;
 }
 
-.workout-page.fv-live-redesign .fv-camera-layout--biceps .camera-preview.pose-preview > video.camera-video,
-.workout-page.fv-live-redesign .fv-camera-layout--biceps .camera-preview.pose-preview > canvas.pose-overlay {
+.workout-page.fv-live-redesign
+.fv-camera-layout--biceps
+.camera-preview.pose-preview > video.camera-video,
+
+.workout-page.fv-live-redesign
+.fv-camera-layout--biceps
+.camera-preview.pose-preview > canvas.pose-overlay {
   object-fit: contain;
 }
+
+
+/* ==========================================
+   AI PERSONAL COACH PANEL
+========================================== */
 
 .workout-page .fv-coach-panel {
   margin-top: 20px;
@@ -818,7 +950,13 @@
   min-width: 0;
 }
 
+
+/* ==========================================
+   TABLET RESPONSIVE LAYOUT
+========================================== */
+
 @media (max-width: 850px) {
+
   .workout-page .fv-analysis-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -826,6 +964,7 @@
 }
 
 @media (max-width: 700px) {
+
   .workout-page .pose-status-panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -840,7 +979,13 @@
 
 }
 
+
+/* ==========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================== */
+
 @media (max-width: 600px) {
+
   .workout-page .fv-coach-message {
     padding: 14px;
   }
@@ -899,6 +1044,9 @@
     padding: 10px;
   }
 
+
+  /* Mobile Sticky Repetition Bar */
+
   .workout-page .fv-rep-bar {
     flex-wrap: wrap;
     gap: 8px 12px;
@@ -933,6 +1081,32 @@
     padding: 6px 8px;
   }
 
+
+  /* Mobile Workout Timer — New */
+
+  .workout-page .fv-rep-bar-timer {
+    min-width: 70px;
+    padding: 4px 0;
+    gap: 4px;
+  }
+
+  .workout-page .fv-rep-bar-timer-label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .workout-page .fv-rep-bar-timer-label svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .workout-page .fv-rep-bar-timer-value {
+    font-size: 22px;
+  }
+
+
+  /* Mobile Side Metrics */
+
   .workout-page .fv-camera-metric-label {
     gap: 6px;
     font-size: 11px;
@@ -963,7 +1137,13 @@
 
 }
 
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
 @media (max-width: 380px) {
+
   .workout-page .pose-status-panel {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -971,6 +1151,7 @@
 }
 
 @media (max-width: 360px) {
+
   .workout-page .fv-rep-hero {
     flex-wrap: wrap;
   }
@@ -990,7 +1171,13 @@
 
 }
 
+
+/* ==========================================
+   LARGE SCREEN CAMERA SIDE METRICS
+========================================== */
+
 @container fv-workout (min-width: 1400px) {
+
   .workout-page .fv-camera-layout--biceps {
     grid-template-columns: 0 minmax(0, 1fr) 0;
     grid-template-areas: "left camera right";
@@ -998,7 +1185,9 @@
     align-items: center;
   }
 
-  .workout-page .fv-camera-layout--biceps .fv-camera-metrics {
+  .workout-page
+  .fv-camera-layout--biceps
+  .fv-camera-metrics {
     width: 180px;
     align-self: center;
     grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -1015,13 +1204,17 @@
     margin-inline-start: 32px;
   }
 
-
 }
 
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
   .workout-page .fv-camera-metric {
     transition: none;
   }
 
 }
-

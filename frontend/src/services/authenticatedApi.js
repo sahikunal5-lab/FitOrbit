@@ -1,26 +1,21 @@
-
 import {
   getAccessToken,
 } from "../features/auth/authService";
 
-
-// Existing FastAPI base URL from Vite environment
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL;
 
 
 // ==========================================
-// CALL PROTECTED BACKEND ENDPOINT
+// AUTHENTICATED USER
 // ==========================================
 
 export async function fetchAuthenticatedUser() {
 
-  // 1. Verify API configuration
   if (!API_BASE_URL) {
     throw new Error("Backend API URL is not configured.");
   }
 
-  // 2. Get current Supabase access token
   const token = await getAccessToken();
 
   if (!token) {
@@ -29,7 +24,6 @@ export async function fetchAuthenticatedUser() {
     );
   }
 
-  // 3. Send authenticated request to FastAPI
   let response;
 
   try {
@@ -52,29 +46,29 @@ export async function fetchAuthenticatedUser() {
     throw new Error(
       "Cannot connect to FitVerse API. Check that the backend is running."
     );
-
   }
 
-  // 4. Handle authentication failure
   if (response.status === 401) {
     throw new Error(
       "Authentication failed. Please sign in again."
     );
   }
 
-  // 5. Handle other backend errors
   if (!response.ok) {
     throw new Error(
       `Backend verification failed (HTTP ${response.status}).`
     );
   }
 
-  // 6. Return verified user information
   const data = await response.json();
 
   return data;
 }
 
+
+// ==========================================
+// GET USER PROFILE
+// ==========================================
 
 export async function fetchMyProfile() {
 
@@ -111,9 +105,12 @@ export async function fetchMyProfile() {
 }
 
 
-
+// ==========================================
+// FITNESS PROFILE REQUEST
+// ==========================================
 
 async function requestFitnessProfile(method, payload = null) {
+
   if (!API_BASE_URL) {
     throw new Error("Backend API URL is not configured.");
   }
@@ -124,31 +121,39 @@ async function requestFitnessProfile(method, payload = null) {
     throw new Error("Please log in again.");
   }
 
-  const url = `${API_BASE_URL.replace(/\/+$/, "")}/api/v1/fitness-profile`;
+  const url =
+    `${API_BASE_URL.replace(/\/+$/, "")}/api/v1/fitness-profile`;
 
   let response;
 
   try {
+
     response = await fetch(url, {
+
       method,
+
       headers: {
         Authorization: `Bearer ${token}`,
+
         ...(method === "PUT"
           ? { "Content-Type": "application/json" }
           : {}),
       },
+
       ...(method === "PUT"
         ? { body: JSON.stringify(payload) }
         : {}),
+
       cache: "no-store",
     });
+
   } catch {
+
     throw new Error(
       "Cannot connect to FitVerse API. Check your backend."
     );
   }
 
-  // First-time users have no fitness profile yet.
   if (method === "GET" && response.status === 404) {
     return null;
   }
@@ -160,11 +165,15 @@ async function requestFitnessProfile(method, payload = null) {
   }
 
   if (response.status === 403) {
-    throw new Error("You do not have access to this profile.");
+    throw new Error(
+      "You do not have access to this profile."
+    );
   }
 
   if (response.status === 422) {
-    throw new Error("Please check your fitness information.");
+    throw new Error(
+      "Please check your fitness information."
+    );
   }
 
   if (!response.ok) {
@@ -174,18 +183,188 @@ async function requestFitnessProfile(method, payload = null) {
   }
 
   try {
+
     return await response.json();
+
   } catch {
+
     throw new Error("Invalid response from FitVerse API.");
   }
 }
 
 
+// ==========================================
+// GET FITNESS PROFILE
+// ==========================================
+
 export async function fetchFitnessProfile() {
+
   return await requestFitnessProfile("GET");
 }
 
 
+// ==========================================
+// SAVE FITNESS PROFILE
+// ==========================================
+
 export async function saveFitnessProfile(data) {
+
   return await requestFitnessProfile("PUT", data);
+}
+
+
+// ==========================================
+// WORKOUT SESSION REQUEST — NEW
+// ==========================================
+
+async function requestWorkoutSession(
+  method,
+  payload = null,
+  limit = 20,
+  offset = 0
+) {
+
+  if (!API_BASE_URL) {
+    throw new Error(
+      "Backend API URL is not configured."
+    );
+  }
+
+  const token = await getAccessToken();
+
+  if (!token) {
+    throw new Error("Please log in again.");
+  }
+
+  let url =
+    `${API_BASE_URL.replace(/\/+$/, "")}/api/v1/workout-sessions`;
+
+  if (method === "GET") {
+
+    url += `?limit=${limit}&offset=${offset}`;
+  }
+
+  const headers = {
+    Authorization: `Bearer ${token}`,
+  };
+
+  if (method === "POST") {
+
+    headers["Content-Type"] = "application/json";
+  }
+
+  const options = {
+    method: method,
+    headers: headers,
+    cache: "no-store",
+  };
+
+  if (method === "POST") {
+
+    options.body = JSON.stringify(payload);
+  }
+
+  let response;
+
+  try {
+
+    response = await fetch(url, options);
+
+  } catch {
+
+    if (method === "POST") {
+
+      throw new Error(
+        "Could not confirm workout was saved. Check your workout history before retrying."
+      );
+    }
+
+    throw new Error(
+      "Cannot connect to FitOrbit API. Check your backend."
+    );
+  }
+
+  if (response.status === 401) {
+
+    throw new Error(
+      "Your session is invalid. Please sign in again."
+    );
+  }
+
+  if (response.status === 403) {
+
+    throw new Error(
+      "You do not have permission to access this workout."
+    );
+  }
+
+  if (response.status === 422) {
+
+    throw new Error(
+      "Please check your workout information."
+    );
+  }
+
+  if (!response.ok) {
+
+    if (method === "POST" && response.status >= 500) {
+
+      throw new Error(
+        "Could not confirm workout was saved. Check your workout history before retrying."
+      );
+    }
+
+    throw new Error(
+      `Workout request failed (HTTP ${response.status}).`
+    );
+  }
+
+  try {
+
+    return await response.json();
+
+  } catch {
+
+    if (method === "POST") {
+
+      throw new Error(
+        "Could not confirm the saved workout. Check your workout history before retrying."
+      );
+    }
+
+    throw new Error(
+      "Invalid response from FitOrbit API."
+    );
+  }
+}
+
+
+// ==========================================
+// SAVE WORKOUT SESSION — NEW
+// ==========================================
+
+export async function saveWorkoutSession(workout) {
+
+  return await requestWorkoutSession(
+    "POST",
+    workout
+  );
+}
+
+
+// ==========================================
+// FETCH WORKOUT HISTORY — NEW
+// ==========================================
+
+export async function fetchWorkoutSessions(
+  limit = 20,
+  offset = 0
+) {
+
+  return await requestWorkoutSession(
+    "GET",
+    null,
+    limit,
+    offset
+  );
 }
