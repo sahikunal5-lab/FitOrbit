@@ -1,0 +1,646 @@
+/* ==========================================
+   WORKOUT ANALYTICS PAGE
+========================================== */
+
+.fo-analytics-page {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+  box-sizing: border-box;
+  color: var(--fv-text);
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.fo-analytics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.fo-analytics-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fo-analytics-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-analytics-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.fo-analytics-heading p {
+  margin: 8px 0 0;
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   FILTER PANEL
+========================================== */
+
+.fo-analytics-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 26px;
+  padding: 22px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+
+/* ==========================================
+   DATE RANGE BUTTONS
+========================================== */
+
+.fo-analytics-periods {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fo-analytics-periods button {
+  padding: 11px 20px;
+  border: 1px solid var(--fv-border);
+  border-radius: 10px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: var(--fo-color-transition);
+}
+
+.fo-analytics-periods button:hover {
+  border-color: var(--fv-accent);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-analytics-periods button.active {
+  background: var(--fv-accent);
+  border-color: var(--fv-accent);
+  color: #ffffff;
+}
+
+
+/* ==========================================
+   WORKOUT MODE AND EXERCISE FILTERS
+========================================== */
+
+.fo-analytics-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fo-analytics-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fo-analytics-field label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--fv-muted);
+}
+
+.fo-analytics-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--fv-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--fv-surface-deep, var(--fv-surface));
+  color: var(--fv-text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--fo-color-transition);
+}
+
+.fo-analytics-field select:focus {
+  border-color: var(--fv-accent);
+}
+
+.fo-analytics-field select option {
+  background: var(--fv-surface);
+  color: var(--fv-text);
+}
+
+
+/* ==========================================
+   SELECTED DATE RANGE
+========================================== */
+
+.fo-analytics-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 15px;
+  border-top: 1px solid var(--fv-border);
+  color: var(--fv-muted);
+  font-size: 13px;
+}
+
+.fo-analytics-date svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   STATISTICS GRID
+========================================== */
+
+.fo-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+
+/* ==========================================
+   STATISTICS CARD
+========================================== */
+
+.fo-analytics-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 180px;
+  padding: 22px;
+  border: 1px solid var(--fv-border);
+  border-radius: 18px;
+  background: var(--fv-surface);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.fo-analytics-card:hover {
+  border-color: var(--fv-accent-border, var(--fv-accent));
+}
+
+.fo-analytics-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 4px;
+  border-radius: 13px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-analytics-card > span {
+  color: var(--fv-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fo-analytics-card > strong {
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.8px;
+}
+
+.fo-analytics-card > small {
+  margin-top: auto;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   ANALYTICS PANEL
+========================================== */
+
+.fo-analytics-panel {
+  margin-bottom: 26px;
+  padding: 26px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.fo-analytics-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.fo-analytics-panel-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.fo-analytics-panel-header p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fv-muted);
+}
+
+.fo-analytics-panel-header > svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   EXERCISE PERFORMANCE
+========================================== */
+
+.fo-analytics-exercise {
+  padding: 20px 0;
+  border-top: 1px solid var(--fv-border);
+}
+
+.fo-analytics-exercise:last-child {
+  padding-bottom: 0;
+}
+
+.fo-analytics-exercise-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.fo-analytics-exercise-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-analytics-exercise-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.fo-analytics-exercise-copy h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fo-analytics-exercise-copy p {
+  margin: 6px 0 0;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fo-analytics-percentage {
+  color: var(--fv-accent-text, var(--fv-accent));
+  font-size: 23px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   EXERCISE PROGRESS BAR
+========================================== */
+
+.fo-analytics-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--fv-surface-raised, var(--fv-border));
+  accent-color: var(--fv-accent);
+}
+
+.fo-analytics-progress::-webkit-progress-bar {
+  background: var(--fv-surface-raised, var(--fv-border));
+  border-radius: 999px;
+}
+
+.fo-analytics-progress::-webkit-progress-value {
+  background: var(--fv-accent);
+  border-radius: 999px;
+}
+
+.fo-analytics-progress::-moz-progress-bar {
+  background: var(--fv-accent);
+  border-radius: 999px;
+}
+
+.fo-analytics-exercise-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--fv-muted);
+  font-size: 12px;
+}
+
+
+/* ==========================================
+   LOADING AND ERROR STATES
+========================================== */
+
+.fo-analytics-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 300px;
+  padding: 26px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.fo-analytics-state > svg {
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-analytics-state h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.fo-analytics-state p {
+  margin: 0;
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fo-analytics-state.error > svg {
+  color: var(--fv-danger, #dc2626);
+}
+
+.fo-analytics-retry {
+  margin-top: 8px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fv-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   NO WORKOUTS FOUND
+========================================== */
+
+.fo-analytics-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 35px 16px;
+  text-align: center;
+}
+
+.fo-analytics-empty > svg {
+  color: var(--fv-muted);
+}
+
+.fo-analytics-empty h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.fo-analytics-empty p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+.fo-analytics-spinner {
+  animation: fo-analytics-spin 0.9s linear infinite;
+}
+
+@keyframes fo-analytics-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.fo-analytics-page button:focus-visible,
+.fo-analytics-page select:focus-visible {
+  outline: 2px solid var(--fv-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .fo-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 600px) {
+
+  .fo-analytics-page {
+    padding: 24px 14px 40px;
+  }
+
+  .fo-analytics-header {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .fo-analytics-heading {
+    gap: 11px;
+  }
+
+  .fo-analytics-heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+
+  .fo-analytics-heading-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .fo-analytics-heading p {
+    font-size: 12px;
+  }
+
+  .fo-analytics-filters {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .fo-analytics-periods {
+    gap: 6px;
+  }
+
+  .fo-analytics-periods button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .fo-analytics-selects {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .fo-analytics-grid {
+    gap: 10px;
+  }
+
+  .fo-analytics-card {
+    padding: 14px;
+    min-height: 150px;
+    gap: 9px;
+  }
+
+  .fo-analytics-card-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .fo-analytics-card > span {
+    font-size: 12px;
+  }
+
+  .fo-analytics-card > strong {
+    font-size: 26px;
+  }
+
+  .fo-analytics-card > small {
+    font-size: 11px;
+  }
+
+  .fo-analytics-panel {
+    padding: 16px;
+  }
+
+  .fo-analytics-panel-header h2 {
+    font-size: 19px;
+  }
+
+  .fo-analytics-exercise-copy h3 {
+    font-size: 14px;
+  }
+
+  .fo-analytics-percentage {
+    font-size: 20px;
+  }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 360px) {
+
+  .fo-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fo-analytics-spinner {
+    animation: none;
+  }
+
+}

@@ -1,0 +1,371 @@
+/* ==========================================
+   WORKOUT CHARTS GRID
+========================================== */
+
+.fo-workout-charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 26px;
+}
+
+
+/* ==========================================
+   CHART PANEL
+========================================== */
+
+.fo-chart-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+
+/* ==========================================
+   CHART HEADER
+========================================== */
+
+.fo-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.fo-chart-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.fo-chart-header p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fv-muted);
+}
+
+.fo-chart-header > svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   ACTIVITY CHART FILTERS
+========================================== */
+
+.fo-chart-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.fo-chart-filters button {
+  padding: 9px 15px;
+  border: 1px solid var(--fv-border);
+  border-radius: 9px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: var(--fo-color-transition);
+}
+
+.fo-chart-filters button:hover {
+  color: var(--fv-accent-text, var(--fv-accent));
+  border-color: var(--fv-accent);
+}
+
+.fo-chart-filters button.active {
+  background: var(--fv-accent-soft);
+  border-color: var(--fv-accent-border, var(--fv-accent));
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   WORKOUT ACTIVITY BAR CHART
+========================================== */
+
+.fo-activity-chart {
+  width: 100%;
+  height: 310px;
+  min-width: 0;
+}
+
+
+/* ==========================================
+   CHART CAPTION
+========================================== */
+
+.fo-chart-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--fv-muted);
+}
+
+.fo-chart-indicator {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--fv-accent);
+}
+
+
+/* ==========================================
+   CUSTOM CHART TOOLTIP
+========================================== */
+
+.fo-chart-tooltip {
+  min-width: 120px;
+  padding: 12px 16px;
+  border: 1px solid var(--fv-border);
+  border-radius: 12px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.fo-chart-tooltip > strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.fo-chart-tooltip p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fv-muted);
+}
+
+
+/* ==========================================
+   EXERCISE DISTRIBUTION DONUT
+========================================== */
+
+.fo-distribution-chart {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  min-width: 0;
+}
+
+
+/* ==========================================
+   DONUT CENTER LABEL
+========================================== */
+
+.fo-donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  pointer-events: none;
+}
+
+.fo-donut-center > strong {
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--fv-text);
+}
+
+.fo-donut-center > span {
+  font-size: 12px;
+  color: var(--fv-muted);
+}
+
+
+/* ==========================================
+   DONUT CHART LEGEND
+========================================== */
+
+.fo-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 10px;
+}
+
+.fo-chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--fv-border);
+}
+
+.fo-chart-legend-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.fo-chart-legend-dot {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.fo-chart-legend-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.fo-chart-legend-copy > strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--fv-text);
+}
+
+.fo-chart-legend-copy > small {
+  font-size: 11px;
+  color: var(--fv-muted);
+}
+
+.fo-chart-share {
+  font-size: 14px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--fv-text);
+}
+
+
+/* ==========================================
+   EMPTY CHART STATE
+========================================== */
+
+.fo-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 250px;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.fo-chart-empty > svg {
+  color: var(--fv-muted);
+}
+
+.fo-chart-empty > h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.fo-chart-empty > p {
+  margin: 0;
+  max-width: 300px;
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .fo-workout-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fo-distribution-chart {
+    height: 270px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .fo-workout-charts-grid {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .fo-chart-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .fo-chart-header {
+    margin-bottom: 18px;
+  }
+
+  .fo-chart-header h2 {
+    font-size: 19px;
+  }
+
+  .fo-chart-header p {
+    font-size: 12px;
+  }
+
+  .fo-chart-filters {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .fo-chart-filters button {
+    flex: 1;
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .fo-activity-chart {
+    height: 250px;
+  }
+
+  .fo-distribution-chart {
+    height: 230px;
+  }
+
+  .fo-donut-center > strong {
+    font-size: 30px;
+  }
+
+  .fo-chart-caption {
+    font-size: 11px;
+  }
+
+}

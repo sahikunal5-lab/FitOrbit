@@ -1,0 +1,430 @@
+/* ==========================================
+   WORKOUT HISTORY PANEL
+========================================== */
+
+.fo-history-panel {
+  min-width: 0;
+  margin-bottom: 26px;
+  padding: 26px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+
+/* ==========================================
+   HISTORY HEADER
+========================================== */
+
+.fo-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.fo-history-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.fo-history-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-history-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.fo-history-heading p {
+  margin: 6px 0 0;
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fo-history-page-label {
+  padding: 8px 12px;
+  border: 1px solid var(--fv-border);
+  border-radius: 9px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   TABLE WRAPPER
+========================================== */
+
+.fo-history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--fv-border);
+  border-radius: 14px;
+}
+
+.fo-history-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   TABLE HEADER
+========================================== */
+
+.fo-history-table thead {
+  background: var(--fv-surface-raised);
+}
+
+.fo-history-table th {
+  padding: 16px 14px;
+  color: var(--fv-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   TABLE ROWS
+========================================== */
+
+.fo-history-table td {
+  padding: 18px 14px;
+  border-top: 1px solid var(--fv-border);
+  color: var(--fv-text);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.fo-history-table tbody tr:hover {
+  background: var(--fv-surface-raised);
+}
+
+.fo-history-table td strong {
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   EXERCISE COLUMN
+========================================== */
+
+.fo-history-exercise {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fo-history-exercise-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   DATE COLUMN
+========================================== */
+
+.fo-history-date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fo-history-date small {
+  color: var(--fv-muted);
+  font-size: 11px;
+}
+
+
+/* ==========================================
+   WORKOUT MODE
+========================================== */
+
+.fo-history-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--fv-border);
+  border-radius: 8px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  font-size: 11px;
+}
+
+.fo-history-mode svg {
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   REPETITIONS AND DURATION
+========================================== */
+
+.fo-history-muted {
+  color: var(--fv-muted);
+}
+
+.fo-history-duration {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   TARGET COMPLETION
+========================================== */
+
+.fo-history-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 100px;
+}
+
+.fo-history-progress strong {
+  color: var(--fv-accent-text, var(--fv-accent));
+  font-variant-numeric: tabular-nums;
+}
+
+.fo-history-progress progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--fv-surface-raised);
+  accent-color: var(--fv-accent);
+}
+
+.fo-history-progress progress::-webkit-progress-bar {
+  background: var(--fv-surface-raised);
+  border-radius: 999px;
+}
+
+.fo-history-progress progress::-webkit-progress-value {
+  background: var(--fv-accent);
+  border-radius: 999px;
+}
+
+.fo-history-progress progress::-moz-progress-bar {
+  background: var(--fv-accent);
+  border-radius: 999px;
+}
+
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.fo-history-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.fo-history-record-count {
+  color: var(--fv-muted);
+  font-size: 12px;
+}
+
+.fo-history-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fo-history-pagination-buttons > span {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 1px solid var(--fv-accent-border);
+  border-radius: 8px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   PAGINATION BUTTONS
+========================================== */
+
+.fo-history-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--fv-border);
+  border-radius: 8px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-text);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: var(--fo-color-transition);
+}
+
+.fo-history-button:hover:not(:disabled) {
+  border-color: var(--fv-accent);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-history-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fo-history-button:focus-visible,
+.fo-history-table-wrapper:focus-visible {
+  outline: 2px solid var(--fv-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   LOADING, ERROR AND EMPTY STATES
+========================================== */
+
+.fo-history-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 20px;
+  text-align: center;
+}
+
+.fo-history-state > svg {
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-history-state.error > svg {
+  color: var(--fv-danger, #dc2626);
+}
+
+.fo-history-state h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.fo-history-state p {
+  max-width: 400px;
+  margin: 0;
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+.fo-history-spinner {
+  animation: fo-history-spin 0.9s linear infinite;
+}
+
+@keyframes fo-history-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .fo-history-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .fo-history-heading {
+    gap: 10px;
+  }
+
+  .fo-history-heading h2 {
+    font-size: 19px;
+  }
+
+  .fo-history-heading p {
+    font-size: 12px;
+  }
+
+  .fo-history-heading-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .fo-history-table td,
+  .fo-history-table th {
+    padding: 12px;
+  }
+
+  .fo-history-pagination {
+    flex-direction: column;
+    align-items: center;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fo-history-spinner {
+    animation: none;
+  }
+
+}

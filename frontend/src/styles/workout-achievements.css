@@ -1,0 +1,473 @@
+/* ==========================================
+   ACHIEVEMENTS PANEL
+========================================== */
+
+.fo-achievements-panel {
+  min-width: 0;
+  padding: 26px;
+  margin-bottom: 26px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.fo-achievements-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.fo-achievements-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fo-achievements-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-achievements-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.fo-achievements-heading p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--fv-muted);
+  line-height: 1.5;
+}
+
+.fo-achievements-period {
+  padding: 8px 13px;
+  border: 1px solid var(--fv-border);
+  border-radius: 9px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   ACHIEVEMENTS GRID
+========================================== */
+
+.fo-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+
+/* ==========================================
+   ACHIEVEMENT CARD
+========================================== */
+
+.fo-achievement-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 165px;
+  padding: 20px;
+  border: 1px solid var(--fv-border);
+  border-radius: 16px;
+  background: var(--fv-surface-raised);
+  transition: var(--fo-color-transition);
+}
+
+.fo-achievement-card:hover {
+  border-color: var(--fv-accent-border, var(--fv-accent));
+}
+
+.fo-achievement-card > span {
+  color: var(--fv-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fo-achievement-card > strong {
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.fo-achievement-card > small {
+  margin-top: auto;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   ACHIEVEMENT ICONS
+========================================== */
+
+.fo-achievement-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  margin-bottom: 3px;
+}
+
+.fo-achievement-icon.streak {
+  background: rgba(249, 115, 22, 0.15);
+  color: #ea580c;
+}
+
+.fo-achievement-icon.trophy {
+  background: rgba(234, 179, 8, 0.15);
+  color: #b88a10;
+}
+
+.fo-achievement-icon.calendar {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+.fo-achievement-icon.medal {
+  background: rgba(139, 92, 246, 0.15);
+  color: #8b5cf6;
+}
+
+
+/* ==========================================
+   LAST WORKOUT DATE
+========================================== */
+
+.fo-achievements-last-workout {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  padding: 13px 16px;
+  border: 1px solid var(--fv-border);
+  border-radius: 11px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fo-achievements-last-workout svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+
+/* ==========================================
+   PERSONAL RECORDS PANEL
+========================================== */
+
+.fo-records-panel {
+  padding: 22px;
+  border: 1px solid var(--fv-border);
+  border-radius: 16px;
+  background: var(--fv-surface-raised);
+}
+
+.fo-records-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fo-records-header > svg {
+  flex-shrink: 0;
+  color: #b88a10;
+}
+
+.fo-records-header h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.fo-records-header p {
+  margin: 5px 0 0;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   PERSONAL RECORD LIST
+========================================== */
+
+.fo-records-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+
+/* ==========================================
+   PERSONAL RECORD ITEM
+========================================== */
+
+.fo-record-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--fv-border);
+  border-radius: 13px;
+  background: var(--fv-surface);
+}
+
+.fo-record-item.achieved {
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+
+/* ==========================================
+   PERSONAL RECORD ICON
+========================================== */
+
+.fo-record-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-muted);
+}
+
+.fo-record-item.achieved .fo-record-icon {
+  background: rgba(234, 179, 8, 0.15);
+  color: #b88a10;
+}
+
+
+/* ==========================================
+   RECORD INFORMATION
+========================================== */
+
+.fo-record-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.fo-record-copy h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fo-record-copy p {
+  margin: 6px 0 0;
+  color: var(--fv-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   PERSONAL BEST REPETITIONS
+========================================== */
+
+.fo-record-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--fv-muted);
+  white-space: nowrap;
+}
+
+.fo-record-value strong {
+  font-size: 27px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.fo-record-value small {
+  font-size: 11px;
+}
+
+.fo-record-item.achieved .fo-record-value {
+  color: var(--fv-text);
+}
+
+
+/* ==========================================
+   ACHIEVEMENTS NOTE
+========================================== */
+
+.fo-achievements-note {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--fv-muted);
+}
+
+
+/* ==========================================
+   LOADING AND ERROR STATES
+========================================== */
+
+.fo-achievements-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 230px;
+  padding: 20px;
+  text-align: center;
+}
+
+.fo-achievements-state > svg {
+  color: var(--fv-accent-text, var(--fv-accent));
+}
+
+.fo-achievements-state.error > svg {
+  color: var(--fv-danger, #dc2626);
+}
+
+.fo-achievements-state h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.fo-achievements-state p {
+  max-width: 400px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fv-muted);
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .fo-achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fo-records-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 600px) {
+
+  .fo-achievements-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .fo-achievements-heading {
+    gap: 10px;
+  }
+
+  .fo-achievements-heading-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .fo-achievements-heading h2 {
+    font-size: 19px;
+  }
+
+  .fo-achievements-heading p {
+    font-size: 12px;
+  }
+
+  .fo-achievements-grid {
+    gap: 10px;
+  }
+
+  .fo-achievement-card {
+    min-height: 145px;
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .fo-achievement-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .fo-achievement-card > span {
+    font-size: 12px;
+  }
+
+  .fo-achievement-card > strong {
+    font-size: 25px;
+  }
+
+  .fo-achievement-card > small {
+    font-size: 11px;
+  }
+
+  .fo-records-panel {
+    padding: 14px;
+  }
+
+  .fo-record-item {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .fo-record-copy h4 {
+    font-size: 13px;
+  }
+
+  .fo-record-value strong {
+    font-size: 22px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .fo-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

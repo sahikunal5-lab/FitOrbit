@@ -1,4 +1,3 @@
-
 import {
   Navigate,
   Route,
@@ -6,12 +5,16 @@ import {
 } from "react-router-dom";
 
 
-// Layout
+// ==========================================
+// LAYOUT
+// ==========================================
 
 import Navbar from "./components/layout/Navbar";
 
 
-// Pages
+// ==========================================
+// PAGES
+// ==========================================
 
 import HomePage from "./pages/HomePage";
 import LiveWorkoutPage from "./pages/LiveWorkoutPage";
@@ -20,11 +23,15 @@ import SignupPage from "./pages/SignupPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
-
 import AuthCheckPage from "./pages/AuthCheckPage";
 
+// New Workout Analytics Page
+import WorkoutAnalyticsPage from "./pages/WorkoutAnalyticsPage";
 
-// Route Protection
+
+// ==========================================
+// ROUTE PROTECTION
+// ==========================================
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
@@ -40,7 +47,6 @@ export default function App() {
 
       <Routes>
 
-
         {/* =====================================
             1. PUBLIC ROUTES
         ====================================== */}
@@ -50,11 +56,13 @@ export default function App() {
           element={<HomePage />}
         />
 
-        {/* PASSWORD RESET */}
+        {/* Password Reset */}
+
         <Route
           path="/reset-password"
           element={<ResetPasswordPage />}
         />
+
 
         {/* =====================================
             2. GUEST ROUTES
@@ -86,18 +94,31 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
 
-
-          
+          {/* Live Workout */}
 
           <Route
             path="/workout"
             element={<LiveWorkoutPage />}
           />
 
+
+          {/* Workout Analytics — NEW */}
+
+          <Route
+            path="/features/workout-analytics"
+            element={<WorkoutAnalyticsPage />}
+          />
+
+
+          {/* Upcoming Features */}
+
           <Route
             path="/features/:slug"
             element={<ComingSoonPage />}
           />
+
+
+          {/* Authentication Check */}
 
           <Route
             path="/auth-check"
@@ -116,9 +137,9 @@ export default function App() {
           element={<Navigate to="/" replace />}
         />
 
-
       </Routes>
 
     </div>
+
   );
 }
