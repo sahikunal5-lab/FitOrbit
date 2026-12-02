@@ -621,3 +621,130 @@ export async function fetchWorkoutAchievements(
 
   return await response.json();
 }
+
+
+// ==========================================
+// GENERATE AI WORKOUT PLAN
+// ==========================================
+
+export async function generateWorkoutPlan(
+    preferences,
+    signal,
+    isCurrentRequest
+) {
+
+    if (!API_BASE_URL) {
+        throw new Error("API URL is not configured.");
+    }
+
+    const token = await getAccessToken();
+
+    if (!token) {
+        throw new Error("Please login again.");
+    }
+
+    // Do not send a request if the user has
+    // logged out or the cache was invalidated.
+
+    if (signal.aborted || !isCurrentRequest()) {
+        throw new Error("Workout request cancelled.");
+    }
+
+    const url = (
+        `${API_BASE_URL}/api/v1/workout-generator/generate`
+    );
+
+    let response;
+
+    try {
+
+        response = await fetch(url, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+
+            body: JSON.stringify(preferences),
+
+            cache: "no-store",
+
+            signal,
+        });
+
+    } catch (error) {
+
+        if (signal.aborted) {
+            throw error;
+        }
+
+        throw new Error(
+            "Unable to connect to the backend."
+        );
+    }
+
+
+    // ======================================
+    // HANDLE API ERRORS
+    // ======================================
+
+    if (response.status === 401) {
+
+        throw new Error(
+            "Your session has expired. Please login again."
+        );
+    }
+
+    if (response.status === 403) {
+
+        throw new Error(
+            "You are not authorized to perform this action."
+        );
+    }
+
+    if (response.status === 404) {
+
+        throw new Error(
+            "Please complete your fitness profile first."
+        );
+    }
+
+    if (response.status === 429) {
+
+        throw new Error(
+            "Too many requests. Please try again later."
+        );
+    }
+
+    if (!response.ok) {
+
+        const data = await response.json().catch(
+            () => null
+        );
+
+        if (typeof data?.detail === "string") {
+
+            throw new Error(data.detail);
+        }
+
+        if (response.status === 422) {
+
+            throw new Error(
+                "Please check your workout preferences."
+            );
+        }
+
+        throw new Error(
+            "Unable to generate workout plan."
+        );
+    }
+
+
+    // ======================================
+    // RETURN VALIDATED BACKEND RESPONSE
+    // ======================================
+
+    return await response.json();
+}

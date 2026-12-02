@@ -1,0 +1,434 @@
+/* ==========================================
+   WORKOUT GENERATOR PAGE
+========================================== */
+
+.fo-generator-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--fv-text);
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.fo-generator-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.fo-generator-header-icon {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+  border: 1px solid var(--fv-accent-border);
+}
+
+.fo-generator-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 750;
+}
+
+.fo-generator-header p {
+  margin: 0;
+  color: var(--fv-muted);
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   SHARED PANELS
+========================================== */
+
+.fo-generator-panel {
+  padding: 26px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  box-shadow: var(--fv-shadow);
+  transition: var(--fo-color-transition);
+}
+
+.fo-generator-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.fo-generator-panel-heading svg {
+  color: var(--fv-accent-text);
+  flex-shrink: 0;
+}
+
+.fo-generator-panel-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.fo-generator-description {
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0 20px;
+}
+
+
+/* ==========================================
+   FITNESS PROFILE CARDS
+========================================== */
+
+.fo-generator-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fo-generator-profile-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid var(--fv-border);
+  border-radius: 14px;
+  background: var(--fv-surface-raised);
+}
+
+.fo-generator-profile-item svg {
+  color: var(--fv-accent-text);
+}
+
+.fo-generator-profile-item span {
+  color: var(--fv-muted);
+  font-size: 13px;
+}
+
+.fo-generator-profile-item strong {
+  font-size: 20px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   WORKOUT PREFERENCES
+========================================== */
+
+.fo-generator-fields {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.fo-generator-field {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--fv-border);
+}
+
+.fo-generator-field h3 {
+  margin: 0 0 13px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.fo-generator-field p {
+  margin: 10px 0;
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.fo-generator-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fo-generator-option {
+  padding: 12px 18px;
+  background: var(--fv-surface-raised);
+  border: 1px solid var(--fv-border);
+  border-radius: 10px;
+  color: var(--fv-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.fo-generator-option:hover:not(:disabled) {
+  border-color: var(--fv-accent);
+}
+
+.fo-generator-option.selected {
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+  border-color: var(--fv-accent);
+  font-weight: 600;
+}
+
+.fo-generator-option:focus-visible,
+.fo-generator-submit:focus-visible,
+.fo-generator-retry:focus-visible,
+.fo-generator-link:focus-visible {
+  outline: 2px solid var(--fv-accent);
+  outline-offset: 3px;
+}
+
+.fo-generator-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.fo-generator-days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 520px;
+}
+
+.fo-generator-days .fo-generator-option {
+  padding: 13px 8px;
+}
+
+
+/* ==========================================
+   USER CONSENT
+========================================== */
+
+.fo-generator-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.fo-generator-consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--fv-accent);
+}
+
+
+/* ==========================================
+   GENERATE BUTTON
+========================================== */
+
+.fo-generator-submit {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 12px;
+  background: var(--fv-accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.fo-generator-submit:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.fo-generator-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fo-generator-privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fo-generator-privacy svg {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   LOADING AND ERROR STATES
+========================================== */
+
+.fo-generator-status {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  gap: 12px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  text-align: center;
+}
+
+.fo-generator-status > svg {
+  color: var(--fv-accent-text);
+}
+
+.fo-generator-status h3,
+.fo-generator-status p {
+  margin: 0;
+}
+
+.fo-generator-status p {
+  color: var(--fv-muted);
+  line-height: 1.6;
+}
+
+.fo-generator-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin-top: 14px;
+  border: 1px solid var(--fv-danger);
+  border-radius: 12px;
+  color: var(--fv-danger);
+  background: var(--fv-surface);
+}
+
+.fo-generator-warning svg {
+  flex-shrink: 0;
+}
+
+.fo-generator-warning p {
+  color: inherit;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.fo-generator-retry,
+.fo-generator-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border: 1px solid var(--fv-accent-border);
+  border-radius: 10px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+.fo-generator-spinner {
+  animation: fo-generator-spin 0.9s linear infinite;
+}
+
+@keyframes fo-generator-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+  .fo-generator-page {
+    padding: 24px 16px 48px;
+  }
+
+  .fo-generator-panel {
+    padding: 20px;
+  }
+
+  .fo-generator-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fo-generator-profile-item {
+    padding: 15px;
+  }
+
+  .fo-generator-profile-item strong {
+    font-size: 17px;
+  }
+
+  .fo-generator-header-icon {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .fo-generator-header {
+    align-items: flex-start;
+  }
+
+  .fo-generator-panel {
+    padding: 16px;
+  }
+
+  .fo-generator-option {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .fo-generator-privacy {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fo-generator-spinner {
+    animation: none;
+  }
+
+  .fo-generator-option,
+  .fo-generator-submit {
+    transition: none;
+  }
+}

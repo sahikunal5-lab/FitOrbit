@@ -9,11 +9,7 @@ import {
   Video,
   CalendarCheck,
   Apple,
-  ChefHat,
-  Droplets,
-  BadgeCheck,
   BarChart3,
-  Bot,
 } from "lucide-react";
 
 import FeatureCard from "../components/ui/FeatureCard";
@@ -28,7 +24,7 @@ import { fetchHealth } from "../services/api";
 const features = [
 
   // ========================================
-  // FIRST ROW — CORE FEATURES
+  // CORE FEATURES
   // ========================================
 
   {
@@ -67,47 +63,6 @@ const features = [
     to: "/features/workout-analytics",
   },
 
-
-  // ========================================
-  // SECOND ROW — UPCOMING FEATURES
-  // ========================================
-
-  {
-    title: "Smart Kitchen",
-    description: "Healthy recipes & meal planning",
-    image: "/images/smart-kitchen.png",
-    icon: ChefHat,
-    theme: "lavender",
-    to: "/features/smart-kitchen",
-  },
-
-  {
-    title: "Water Tracker",
-    description: "Track your daily hydration",
-    image: "/images/water-tracker.png",
-    icon: Droplets,
-    theme: "sky",
-    to: "/features/water-tracker",
-  },
-
-  {
-    title: "Freshness Detector",
-    description: "Check if your food is fresh",
-    image: "/images/freshness-detector.png",
-    icon: BadgeCheck,
-    theme: "leaf",
-    to: "/features/freshness-detector",
-  },
-
-  {
-    title: "AI Fitness Chatbot",
-    description: "Ask fitness & nutrition questions",
-    image: "/images/fitness-chatbot.png",
-    icon: Bot,
-    theme: "aqua",
-    to: "/features/fitness-chatbot",
-  },
-
 ];
 
 
@@ -144,7 +99,7 @@ export default function HomePage() {
           setApiIsOnline(true);
         }
 
-      } catch (error) {
+      } catch {
 
         if (active) {
 
@@ -363,7 +318,7 @@ export default function HomePage() {
         </div>
 
 
-        {/* Display All Eight Feature Cards */}
+        {/* Display Four Core Feature Cards */}
 
         <div className="feature-grid">
 
@@ -474,7 +429,7 @@ export default function HomePage() {
 
               <br />
 
-              Future plans will adapt to your fitness needs.
+              AI workout plans adapt to your fitness preferences.
 
             </span>
 
@@ -491,7 +446,7 @@ export default function HomePage() {
 
               <br />
 
-              Nutrition, hydration and coaching in one place.
+              Workout guidance, nutrition tools and progress tracking.
 
             </span>
 
@@ -520,8 +475,8 @@ export default function HomePage() {
 
         <p>
 
-          Try the camera preview now or explore
-          our upcoming features.
+          Try live workouts or explore
+          our fitness tools.
 
         </p>
 

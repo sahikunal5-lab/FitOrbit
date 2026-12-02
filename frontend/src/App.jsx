@@ -27,7 +27,8 @@ import AuthCheckPage from "./pages/AuthCheckPage";
 
 // New Workout Analytics Page
 import WorkoutAnalyticsPage from "./pages/WorkoutAnalyticsPage";
-
+import WorkoutGeneratorPage from
+  "./pages/WorkoutGeneratorPage";
 
 // ==========================================
 // ROUTE PROTECTION
@@ -108,7 +109,11 @@ export default function App() {
             path="/features/workout-analytics"
             element={<WorkoutAnalyticsPage />}
           />
-
+          
+          <Route
+            path="/features/workout-generator"
+            element={<WorkoutGeneratorPage />}
+          />
 
           {/* Upcoming Features */}
 

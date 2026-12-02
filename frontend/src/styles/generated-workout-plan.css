@@ -1,0 +1,635 @@
+/* ==========================================
+   GENERATED WORKOUT PLAN
+========================================== */
+
+.fo-generated-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 26px;
+  border: 1px solid var(--fv-border);
+  border-radius: 20px;
+  background: var(--fv-surface);
+  color: var(--fv-text);
+  box-shadow: var(--fv-shadow);
+}
+
+
+/* ==========================================
+   PLAN HEADER
+========================================== */
+
+.fo-plan-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.fo-plan-header-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fv-accent-border);
+  border-radius: 15px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text);
+}
+
+.fo-plan-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+}
+
+.fo-plan-header p {
+  margin: 0;
+  color: var(--fv-muted);
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   PLAN OVERVIEW
+========================================== */
+
+.fo-plan-overview h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.fo-plan-overview p {
+  margin: 0;
+  color: var(--fv-muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.fo-plan-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fo-plan-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--fv-border);
+  border-radius: 14px;
+  background: var(--fv-surface-raised);
+}
+
+.fo-plan-summary-card svg {
+  color: var(--fv-accent-text);
+}
+
+.fo-plan-summary-card span {
+  color: var(--fv-muted);
+  font-size: 13px;
+}
+
+.fo-plan-summary-card strong {
+  color: var(--fv-accent-text);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.fo-plan-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.fo-plan-section-heading svg {
+  color: var(--fv-accent-text);
+  flex-shrink: 0;
+}
+
+.fo-plan-section-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.fo-plan-description {
+  margin: 0 0 16px;
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   WEEKLY SCHEDULE
+========================================== */
+
+.fo-plan-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fo-plan-day-button {
+  min-width: 0;
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--fv-border);
+  border-radius: 12px;
+  background: var(--fv-surface-raised);
+  color: var(--fv-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.fo-plan-day-button span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fo-plan-day-button small {
+  font-size: 12px;
+  color: var(--fv-muted);
+}
+
+.fo-plan-day-button.training-day svg {
+  color: var(--fv-accent-text);
+}
+
+.fo-plan-day-button.rest-day svg {
+  color: var(--fv-muted);
+}
+
+.fo-plan-day-button:hover {
+  border-color: var(--fv-accent);
+}
+
+.fo-plan-day-button.selected {
+  border-color: var(--fv-accent);
+  background: var(--fv-accent-soft);
+}
+
+.fo-plan-day-button.selected span,
+.fo-plan-day-button.selected small,
+.fo-plan-day-button.selected svg {
+  color: var(--fv-accent-text);
+}
+
+.fo-plan-day-button:focus-visible {
+  outline: 2px solid var(--fv-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   SELECTED TRAINING DAY
+========================================== */
+
+.fo-plan-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 22px;
+  border: 1px solid var(--fv-border);
+  border-radius: 16px;
+  background: var(--fv-surface-deep);
+}
+
+.fo-plan-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--fv-border);
+}
+
+.fo-plan-day-label {
+  color: var(--fv-accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fo-plan-day-header h2 {
+  margin: 8px 0 0;
+  font-size: 23px;
+}
+
+.fo-plan-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--fv-accent-border);
+  border-radius: 10px;
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   WARM-UP AND COOLDOWN
+========================================== */
+
+.fo-plan-movement-list {
+  margin: 0;
+  padding: 16px 20px 16px 36px;
+  border: 1px solid var(--fv-border);
+  border-radius: 12px;
+  background: var(--fv-surface-raised);
+}
+
+.fo-plan-movement-list li {
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 5px 0;
+}
+
+.fo-plan-movement-list li::marker {
+  color: var(--fv-accent-text);
+}
+
+
+/* ==========================================
+   EXERCISE GRID
+========================================== */
+
+.fo-plan-exercise-count {
+  margin-left: auto;
+  color: var(--fv-muted);
+  font-size: 12px;
+}
+
+.fo-plan-exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+
+/* ==========================================
+   EXERCISE CARD
+========================================== */
+
+.fo-plan-exercise {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--fv-border);
+  border-radius: 14px;
+  background: var(--fv-surface-raised);
+}
+
+.fo-plan-exercise-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fo-plan-exercise-number {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--fv-accent-soft);
+  color: var(--fv-accent-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fo-plan-exercise-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.fo-plan-exercise-title h4 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.fo-plan-exercise-title p {
+  margin: 0;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fo-plan-exercise-icon {
+  flex-shrink: 0;
+  color: var(--fv-accent-text);
+}
+
+
+/* ==========================================
+   EXERCISE STATISTICS
+========================================== */
+
+.fo-plan-exercise-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fo-plan-exercise-stats > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 12px 6px;
+  border: 1px solid var(--fv-border);
+  border-radius: 9px;
+  background: var(--fv-surface-deep);
+}
+
+.fo-plan-exercise-stats span {
+  color: var(--fv-muted);
+  font-size: 12px;
+}
+
+.fo-plan-exercise-stats strong {
+  color: var(--fv-accent-text);
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fo-plan-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.fo-plan-instruction svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text);
+  margin-top: 2px;
+}
+
+.fo-plan-instruction p {
+  margin: 0;
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   REST AND RECOVERY DAY
+========================================== */
+
+.fo-plan-rest-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 24px;
+  border: 1px solid var(--fv-border);
+  border-radius: 16px;
+  background: var(--fv-surface-deep);
+  text-align: center;
+}
+
+.fo-plan-rest-icon {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  color: var(--fv-accent-text);
+  background: var(--fv-accent-soft);
+}
+
+.fo-plan-rest-day > span {
+  color: var(--fv-muted);
+  font-size: 14px;
+}
+
+.fo-plan-rest-day h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.fo-plan-rest-day > p {
+  margin: 0;
+  color: var(--fv-muted);
+  line-height: 1.7;
+}
+
+.fo-plan-recovery {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--fv-accent-border);
+  border-radius: 12px;
+  background: var(--fv-accent-soft);
+  text-align: left;
+}
+
+.fo-plan-recovery svg {
+  flex-shrink: 0;
+  color: var(--fv-accent-text);
+}
+
+.fo-plan-recovery h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.fo-plan-recovery p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fv-muted);
+}
+
+
+/* ==========================================
+   SAFETY GUIDELINES
+========================================== */
+
+.fo-plan-safety {
+  padding: 20px;
+  border: 1px solid var(--fv-border);
+  border-radius: 14px;
+  background: var(--fv-surface-raised);
+}
+
+.fo-plan-safety ul {
+  padding-left: 22px;
+  margin: 0 0 16px;
+}
+
+.fo-plan-safety li {
+  padding: 6px 0;
+  color: var(--fv-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.fo-plan-safety li::marker {
+  color: var(--fv-accent-text);
+}
+
+.fo-plan-safety p {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--fv-border);
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================
+   CACHE INFORMATION
+========================================== */
+
+.fo-plan-cache-note {
+  color: var(--fv-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.fo-plan-cache {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--fv-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fo-plan-cache svg {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+  .fo-plan-exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fo-plan-week-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .fo-generated-plan {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .fo-plan-summary {
+    gap: 8px;
+  }
+
+  .fo-plan-summary-card {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .fo-plan-summary-card strong {
+    font-size: 20px;
+  }
+
+  .fo-plan-summary-card span {
+    font-size: 11px;
+  }
+
+  .fo-plan-day-card {
+    padding: 14px;
+  }
+
+  .fo-plan-exercise {
+    padding: 14px;
+  }
+
+  .fo-plan-day-button {
+    padding: 12px 6px;
+    gap: 8px;
+  }
+
+  .fo-plan-day-button small {
+    font-size: 10px;
+  }
+
+  .fo-plan-day-header h2 {
+    font-size: 19px;
+  }
+
+  .fo-plan-section-heading h3 {
+    font-size: 16px;
+  }
+
+  .fo-plan-cache {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .fo-plan-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .fo-plan-week-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fo-plan-day-button {
+    transition: none;
+  }
+}
