@@ -1,3 +1,4 @@
+
 import logging
 
 from typing import TypeVar
@@ -39,6 +40,8 @@ async def generate_structured_response(
     user_prompt: str,
     response_model: type[ResponseModel],
     max_tokens: int = 4096,
+    *,
+    image_url: str | None = None,
 ) -> ResponseModel:
 
     # ======================================
@@ -90,12 +93,54 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 5. PREPARE REQUEST BODY
+    # 5. SELECT MODEL AND MESSAGE TYPE
+    # ======================================
+
+    if image_url is None:
+
+        # Text-only request: Workout Generator
+
+        model = settings.groq_model
+
+        reasoning_effort = "low"
+
+        temperature = 0.3
+
+        user_content = user_prompt
+
+    else:
+
+        # Multimodal request: Nutrition Scanner
+
+        model = settings.groq_vision_model
+
+        reasoning_effort = "none"
+
+        temperature = 0.2
+
+        user_content = [
+
+            {
+                "type": "text",
+                "text": user_prompt,
+            },
+
+            {
+                "type": "image_url",
+                "image_url": {
+                    "url": image_url,
+                },
+            },
+        ]
+
+
+    # ======================================
+    # 6. PREPARE REQUEST BODY
     # ======================================
 
     payload = {
 
-        "model": settings.groq_model,
+        "model": model,
 
         "messages": [
 
@@ -106,15 +151,15 @@ async def generate_structured_response(
 
             {
                 "role": "user",
-                "content": user_prompt,
+                "content": user_content,
             },
         ],
 
-        "temperature": 0.3,
+        "temperature": temperature,
 
         "max_completion_tokens": max_tokens,
 
-        "reasoning_effort": "low",
+        "reasoning_effort": reasoning_effort,
 
         "response_format": {
 
@@ -133,14 +178,14 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 6. GET SHARED HTTP CLIENT
+    # 7. GET SHARED HTTP CLIENT
     # ======================================
 
     client = get_http_client()
 
 
     # ======================================
-    # 7. SEND ASYNCHRONOUS REQUEST
+    # 8. SEND ASYNCHRONOUS REQUEST
     # ======================================
 
     try:
@@ -174,7 +219,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 8. HANDLE RATE LIMIT
+    # 9. HANDLE RATE LIMIT
     # ======================================
 
     if response.status_code == 429:
@@ -189,7 +234,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 9. HANDLE API AUTHENTICATION ERRORS
+    # 10. HANDLE API AUTHENTICATION ERRORS
     # ======================================
 
     if response.status_code in (401, 403):
@@ -206,7 +251,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 10. HANDLE OTHER API ERRORS
+    # 11. HANDLE OTHER API ERRORS
     # ======================================
 
     if not response.is_success:
@@ -223,7 +268,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 11. EXTRACT LLM RESPONSE
+    # 12. EXTRACT LLM RESPONSE
     # ======================================
 
     try:
@@ -251,7 +296,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 12. CHECK INCOMPLETE RESPONSE
+    # 13. CHECK INCOMPLETE RESPONSE
     # ======================================
 
     if finish_reason == "length":
@@ -280,7 +325,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 13. VALIDATE GENERATED JSON
+    # 14. VALIDATE GENERATED JSON
     # ======================================
 
     try:
@@ -304,7 +349,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 14. LOG TOKEN USAGE
+    # 15. LOG TOKEN USAGE
     # ======================================
 
     usage = data.get("usage")
@@ -320,7 +365,7 @@ async def generate_structured_response(
 
 
     # ======================================
-    # 15. RETURN VALIDATED RESPONSE
+    # 16. RETURN VALIDATED RESPONSE
     # ======================================
 
     return result

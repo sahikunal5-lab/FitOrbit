@@ -748,3 +748,248 @@ export async function generateWorkoutPlan(
 
     return await response.json();
 }
+
+
+export async function analyzeNutrition(
+    image,
+    weightGrams,
+    signal,
+    isCurrentRequest
+) {
+
+    // ======================================
+    // 1. VALIDATE API CONFIGURATION
+    // ======================================
+
+    if (!API_BASE_URL) {
+
+        throw new Error(
+            "API base URL is not configured."
+        );
+
+    }
+
+
+    // ======================================
+    // 2. VALIDATE IMAGE
+    // ======================================
+
+    if (!(image instanceof File) || image.size === 0) {
+
+        throw new Error(
+            "Please upload a valid food image."
+        );
+
+    }
+
+    if (image.size > 3 * 1024 * 1024) {
+
+        throw new Error(
+            "Image size must not exceed 3 MB."
+        );
+
+    }
+
+
+    // ======================================
+    // 3. VALIDATE FOOD WEIGHT
+    // ======================================
+
+    if (
+        !Number.isInteger(weightGrams) ||
+        weightGrams < 1 ||
+        weightGrams > 5000
+    ) {
+
+        throw new Error(
+            "Enter a weight between 1 and 5000 grams."
+        );
+
+    }
+
+
+    // ======================================
+    // 4. GET SUPABASE ACCESS TOKEN
+    // ======================================
+
+    const token = await getAccessToken();
+
+    if (!token) {
+
+        throw new Error(
+            "Please log in to analyze food nutrition."
+        );
+
+    }
+
+
+    // ======================================
+    // 5. CHECK REQUEST STATUS
+    // ======================================
+
+    if (signal.aborted || !isCurrentRequest()) {
+
+        throw new Error(
+            "Nutrition request cancelled."
+        );
+
+    }
+
+
+    // ======================================
+    // 6. PREPARE FORM DATA
+    // ======================================
+
+    const formData = new FormData();
+
+    formData.append("image", image);
+
+    formData.append(
+        "weight_grams",
+        String(weightGrams)
+    );
+
+
+    // ======================================
+    // 7. SEND API REQUEST
+    // ======================================
+
+    let response;
+
+    try {
+
+        response = await fetch(
+            `${API_BASE_URL}/api/v1/nutrition-scanner/analyze`,
+            {
+                method: "POST",
+
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+
+                body: formData,
+
+                cache: "no-store",
+
+                signal,
+            }
+        );
+
+    } catch (error) {
+
+        if (
+            signal.aborted ||
+            error.name === "AbortError"
+        ) {
+
+            throw new Error(
+                "Nutrition request cancelled."
+            );
+
+        }
+
+        throw new Error(
+            "Unable to connect to the server."
+        );
+
+    }
+
+
+    // ======================================
+    // 8. HANDLE AUTHENTICATION ERRORS
+    // ======================================
+
+    if (response.status === 401) {
+
+        throw new Error(
+            "Your session has expired. Please log in again."
+        );
+
+    }
+
+    if (response.status === 403) {
+
+        throw new Error(
+            "You are not authorized to analyze nutrition."
+        );
+
+    }
+
+
+    // ======================================
+    // 9. HANDLE IMAGE SIZE ERROR
+    // ======================================
+
+    if (response.status === 413) {
+
+        throw new Error(
+            "Image size must not exceed 3 MB."
+        );
+
+    }
+
+
+    // ======================================
+    // 10. HANDLE RATE LIMIT
+    // ======================================
+
+    if (response.status === 429) {
+
+        throw new Error(
+            "Too many requests. Please try again later."
+        );
+
+    }
+
+
+    // ======================================
+    // 11. HANDLE OTHER API ERRORS
+    // ======================================
+
+    if (!response.ok) {
+
+        const errorData = await response
+            .json()
+            .catch(() => null);
+
+        if (typeof errorData?.detail === "string") {
+
+            throw new Error(errorData.detail);
+
+        }
+
+        if (response.status === 422) {
+
+            throw new Error(
+                "Please check the uploaded image and food weight."
+            );
+
+        }
+
+        throw new Error(
+            "Unable to analyze nutrition. Please try again."
+        );
+
+    }
+
+
+    // ======================================
+    // 12. CHECK REQUEST IS STILL VALID
+    // ======================================
+
+    if (signal.aborted || !isCurrentRequest()) {
+
+        throw new Error(
+            "Nutrition request cancelled."
+        );
+
+    }
+
+
+    // ======================================
+    // 13. RETURN NUTRITION RESPONSE
+    // ======================================
+
+    return response.json();
+
+}

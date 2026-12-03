@@ -20,3 +20,6 @@
 .DS_Store
 Thumbs.db
 /public/wasm/
+
+# Local nutrition scanner test image
+backend/tests/food.jpg

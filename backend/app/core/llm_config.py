@@ -21,7 +21,9 @@ class LLMSettings(BaseSettings):
     )
 
     groq_model: str = "openai/gpt-oss-20b"
-
+    
+    groq_vision_model: str = "qwen/qwen3.8-27b"
+    
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",

@@ -20,7 +20,7 @@ import HomePage from "./pages/HomePage";
 import LiveWorkoutPage from "./pages/LiveWorkoutPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
-import ComingSoonPage from "./pages/ComingSoonPage";
+
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AuthCheckPage from "./pages/AuthCheckPage";
@@ -29,7 +29,7 @@ import AuthCheckPage from "./pages/AuthCheckPage";
 import WorkoutAnalyticsPage from "./pages/WorkoutAnalyticsPage";
 import WorkoutGeneratorPage from
   "./pages/WorkoutGeneratorPage";
-
+import NutritionScannerPage from "./pages/NutritionScannerPage";
 // ==========================================
 // ROUTE PROTECTION
 // ==========================================
@@ -109,17 +109,17 @@ export default function App() {
             path="/features/workout-analytics"
             element={<WorkoutAnalyticsPage />}
           />
-          
+
           <Route
             path="/features/workout-generator"
             element={<WorkoutGeneratorPage />}
           />
 
-          {/* Upcoming Features */}
+          
 
           <Route
-            path="/features/:slug"
-            element={<ComingSoonPage />}
+            path="/features/nutrition-scanner"
+            element={<NutritionScannerPage />}
           />
 
 

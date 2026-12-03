@@ -1,23 +1,32 @@
+
 import { configureStore } from "@reduxjs/toolkit";
 
-import authReducer from "../features/auth/authSlice";
+import authReducer from
+    "../features/auth/authSlice";
 
 import workoutGeneratorReducer from
-  "../features/workoutGenerator/workoutGeneratorSlice";
+    "../features/workoutGenerator/workoutGeneratorSlice";
+
+import nutritionScannerReducer from
+    "../features/nutritionScanner/nutritionScannerSlice";
 
 
 // ==========================================
-// REDUX STORE
+// CONFIGURE REDUX STORE
 // ==========================================
 
 export const store = configureStore({
 
-  reducer: {
+    reducer: {
 
-    auth: authReducer,
+        auth: authReducer,
 
-    workoutGenerator: workoutGeneratorReducer,
-  },
+        workoutGenerator: workoutGeneratorReducer,
 
-  devTools: false,
+        nutritionScanner: nutritionScannerReducer,
+
+    },
+
+    devTools: false,
+
 });

@@ -149,7 +149,7 @@ export default function ExerciseMetrics({ exerciseId, metrics, plan, active, vid
   }
 
   if (exerciseId !== "biceps_curl") {
-    return <p className="phase-note">Automatic tracking for this exercise is coming soon.</p>;
+    return <p className="phase-note">Automatic tracking is not available for this exercise.</p>;
   }
 
   const tracking = Boolean(metrics?.tracking);

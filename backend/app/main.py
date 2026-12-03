@@ -41,7 +41,9 @@ from app.api.routes.workout_generator import (
     router as workout_generator_router,
 )
 
-
+from app.api.routes.nutrition_scanner import (
+    router as nutrition_scanner_router,
+)
 # ==========================================
 # HTTP CLIENT
 # ==========================================
@@ -117,6 +119,11 @@ app.include_router(
 
 app.include_router(
     workout_generator_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    nutrition_scanner_router,
     prefix="/api/v1",
 )
 
