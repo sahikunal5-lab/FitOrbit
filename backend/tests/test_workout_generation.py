@@ -1,5 +1,5 @@
 import asyncio
-
+import pytest
 from fastapi import HTTPException
 
 from app.main import app
@@ -22,7 +22,7 @@ from app.services.llm_service import (
 # ==========================================
 # TEST COMPLETE AI WORKOUT GENERATION
 # ==========================================
-
+@pytest.mark.anyio
 async def test_workout_generation():
 
     profile = {

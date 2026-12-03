@@ -1,6 +1,6 @@
 import asyncio
 import logging
-
+import pytest
 from fastapi import HTTPException
 
 from pydantic import BaseModel, ConfigDict
@@ -25,7 +25,7 @@ logging.basicConfig(
 # TEST RESPONSE SCHEMA
 # ==========================================
 
-class TestResponse(BaseModel):
+class SampleResponse(BaseModel):
 
     model_config = ConfigDict(
         extra="forbid",
@@ -41,7 +41,7 @@ class TestResponse(BaseModel):
 # ==========================================
 # TEST LLM SERVICE
 # ==========================================
-
+@pytest.mark.anyio
 async def test_llm_service():
 
     # Initialize the existing FastAPI lifespan
@@ -61,7 +61,7 @@ async def test_llm_service():
                 "short sentence and identify its category."
             ),
 
-            response_model=TestResponse,
+            response_model=SampleResponse,
 
             max_tokens=512,
         )

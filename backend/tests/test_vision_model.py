@@ -2,13 +2,13 @@ import asyncio
 import json
 from pathlib import Path
 from time import perf_counter
-
+import pytest
 import httpx
 
 from app.core.llm_config import get_llm_settings
 from app.utils.image_processor import process_image
 
-
+@pytest.mark.anyio
 async def test_vision_model():
 
     # 1. Load Groq configuration

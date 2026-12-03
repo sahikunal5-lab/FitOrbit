@@ -30,7 +30,7 @@ const features = [
   {
     title: "Live Workout",
     description: "Follow real-time workout sessions",
-    image: "/images/live-workout.png",
+    image: "/images/live-workout.webp",
     icon: Video,
     theme: "rose",
     to: "/workout",
@@ -39,7 +39,7 @@ const features = [
   {
     title: "AI Workout Generator",
     description: "Get personalized workout plans",
-    image: "/images/workout-generator.png",
+    image: "/images/workout-generator.webp",
     icon: CalendarCheck,
     theme: "mint",
     to: "/features/workout-generator",
@@ -48,7 +48,7 @@ const features = [
   {
     title: "AI Nutrition Scanner",
     description: "Scan food & view nutrition details",
-    image: "/images/nutrition-scanner.png",
+    image: "/images/nutrition-scanner.webp",
     icon: Apple,
     theme: "peach",
     to: "/features/nutrition-scanner",
@@ -57,7 +57,7 @@ const features = [
   {
     title: "Workout Analytics",
     description: "See your progress with insights",
-    image: "/images/workout-analytics.png",
+    image: "/images/workout-analytics.webp",
     icon: BarChart3,
     theme: "violet",
     to: "/features/workout-analytics",
@@ -230,7 +230,7 @@ export default function HomePage() {
           {/* Light Mode Hero Image */}
 
           <img
-            src="/images/hero-light.png"
+            src="/images/hero-light.webp"
             alt="Athlete holding a fitness shaker"
             className="fo-hero-image fo-hero-image--light"
           />
@@ -239,7 +239,7 @@ export default function HomePage() {
           {/* Dark Mode Hero Image */}
 
           <img
-            src="/images/hero-athlete.png"
+            src="/images/hero-athlete.webp"
             alt="Athlete holding a fitness shaker"
             className="fo-hero-image fo-hero-image--dark"
           />

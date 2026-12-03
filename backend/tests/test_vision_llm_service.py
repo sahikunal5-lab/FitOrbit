@@ -1,7 +1,7 @@
 import asyncio
 from pathlib import Path
 from time import perf_counter
-
+import pytest
 from app.main import app
 
 from app.utils.image_processor import (
@@ -27,7 +27,7 @@ from app.services.llm_service import (
 # ==========================================
 # TEST MULTIMODAL LLM SERVICE
 # ==========================================
-
+@pytest.mark.anyio
 async def test_vision_llm_service():
 
     # 1. Read food image

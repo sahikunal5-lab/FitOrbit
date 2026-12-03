@@ -59,6 +59,8 @@ class Settings(BaseSettings):
 
     frontend_origin: str = "http://localhost:5173"
 
+    frontend_preview_origin: str = "http://localhost:4173"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"
@@ -133,12 +135,18 @@ app.include_router(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+
+    allow_origins=[
+        settings.frontend_origin,
+        settings.frontend_preview_origin,
+    ],
+
     allow_credentials=False,
+
     allow_methods=["*"],
+
     allow_headers=["*"]
 )
-
 
 # ==========================================
 # HEALTH RESPONSE SCHEMA

@@ -303,7 +303,7 @@ export default function AuthForm({ mode }) {
         {/* Light mode image */}
 
         <img
-          src="/images/hero-light.png"
+          src="/images/hero-light.webp"
           alt="FitOrbit fitness companion"
           className="fo-auth-image fo-auth-image--light"
         />
@@ -311,7 +311,7 @@ export default function AuthForm({ mode }) {
         {/* Dark mode image */}
 
         <img
-          src="/images/hero-athlete.png"
+          src="/images/hero-athlete.webp"
           alt="FitOrbit fitness companion"
           className="fo-auth-image fo-auth-image--dark"
         />

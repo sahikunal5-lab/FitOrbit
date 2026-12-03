@@ -119,7 +119,7 @@ export default function ForgotPasswordPage() {
         
 
         <img
-          src="/images/hero-athlete.png"
+          src="/images/hero-athlete.webp"
           alt="Fitness athlete"
         />
 
