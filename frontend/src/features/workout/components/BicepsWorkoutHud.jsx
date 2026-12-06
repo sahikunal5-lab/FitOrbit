@@ -16,10 +16,6 @@ import {
 import { BICEPS_CURL_LIMITS } from "../detectors/BicepsCurlDetector.js";
 
 
-// ==========================================
-// REPETITION PROGRESS
-// ==========================================
-
 export function getRepProgress(repsValue, plan) {
 
   const reps = Number.isFinite(Number(repsValue))
@@ -51,10 +47,6 @@ export function getRepProgress(repsValue, plan) {
 }
 
 
-// ==========================================
-// FORMAT WORKOUT DURATION
-// ==========================================
-
 function formatDuration(durationSeconds) {
 
   const minutes = Math.floor(durationSeconds / 60);
@@ -68,10 +60,6 @@ function formatDuration(durationSeconds) {
   );
 }
 
-
-// ==========================================
-// STICKY HEADER OFFSET
-// ==========================================
 
 function useHeaderOffset(barRef) {
 
@@ -132,10 +120,6 @@ function useHeaderOffset(barRef) {
 }
 
 
-// ==========================================
-// SHARED STICKY REPETITION BAR
-// ==========================================
-
 export const BicepsRepBar = memo(function BicepsRepBar({
 
   reps,
@@ -190,8 +174,6 @@ export const BicepsRepBar = memo(function BicepsRepBar({
       }
     >
 
-      {/* Repetition Counter */}
-
       <div className="fv-rep-bar-main">
 
         <div className="fv-rep-bar-icon">
@@ -223,8 +205,6 @@ export const BicepsRepBar = memo(function BicepsRepBar({
       </div>
 
 
-      {/* Repetition Progress */}
-
       {progress.target > 0 && (
 
         <div className="fv-rep-bar-progress">
@@ -252,8 +232,6 @@ export const BicepsRepBar = memo(function BicepsRepBar({
       )}
 
 
-      {/* Workout Duration */}
-
       <div className="fv-rep-bar-timer">
 
         <div className="fv-rep-bar-timer-label">
@@ -271,8 +249,6 @@ export const BicepsRepBar = memo(function BicepsRepBar({
       </div>
 
 
-      {/* Movement Status */}
-
       <span className={`fv-rep-bar-status ${state}`}>
 
         <span aria-hidden="true" />
@@ -286,10 +262,6 @@ export const BicepsRepBar = memo(function BicepsRepBar({
   );
 });
 
-
-// ==========================================
-// REUSABLE METRIC CARD
-// ==========================================
 
 export const MetricCard = memo(function MetricCard({
 
@@ -326,10 +298,6 @@ export const MetricCard = memo(function MetricCard({
   );
 });
 
-
-// ==========================================
-// LEFT SIDE METRICS
-// ==========================================
 
 export const BicepsLeftMetrics = memo(function BicepsLeftMetrics({
 
@@ -413,10 +381,6 @@ export const BicepsLeftMetrics = memo(function BicepsLeftMetrics({
   );
 });
 
-
-// ==========================================
-// RIGHT SIDE METRICS
-// ==========================================
 
 export const BicepsRightMetrics = memo(function BicepsRightMetrics({
 

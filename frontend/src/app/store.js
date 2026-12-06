@@ -11,9 +11,6 @@ import nutritionScannerReducer from
     "../features/nutritionScanner/nutritionScannerSlice";
 
 
-// ==========================================
-// CONFIGURE REDUX STORE
-// ==========================================
 
 export const store = configureStore({
 

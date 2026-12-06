@@ -58,10 +58,6 @@ import useWorkoutSession from "../features/workout/hooks/useWorkoutSession.js";
 
 export default function LiveWorkoutPage() {
 
-  // ==========================================
-  // REFERENCES
-  // ==========================================
-
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -69,10 +65,6 @@ export default function LiveWorkoutPage() {
   const videoUrlRef = useRef(null);
   const requestIdRef = useRef(0);
 
-
-  // ==========================================
-  // STATE
-  // ==========================================
 
   const [mode, setMode] = useState("live");
   const [cameraOn, setCameraOn] = useState(false);
@@ -88,10 +80,6 @@ export default function LiveWorkoutPage() {
 
   const [videoAspectRatio, setVideoAspectRatio] = useState(null);
 
-
-  // ==========================================
-  // SELECTED EXERCISE
-  // ==========================================
 
   const isBicepsCurl =
     workoutPlan.exerciseId === "biceps_curl";
@@ -111,10 +99,6 @@ export default function LiveWorkoutPage() {
     isPushup ||
     isShoulderPress;
 
-
-  // ==========================================
-  // VIDEO ASPECT RATIO
-  // ==========================================
 
   useEffect(() => {
 
@@ -160,10 +144,6 @@ export default function LiveWorkoutPage() {
   }, []);
 
 
-  // ==========================================
-  // AI POSE DETECTION
-  // ==========================================
-
   const {
     status: poseStatus,
     poseDetected,
@@ -188,10 +168,6 @@ export default function LiveWorkoutPage() {
   });
 
 
-  // ==========================================
-  // WORKOUT SESSION TRACKING
-  // ==========================================
-
   const {
     workoutSummary,
     isSessionActive,
@@ -209,17 +185,9 @@ export default function LiveWorkoutPage() {
     : 0;
 
 
-  // ==========================================
-  // RELEASE CAMERA AND VIDEO RESOURCES
-  // ==========================================
-
   const releaseMedia = useCallback(() => {
 
-    // Invalidate pending camera requests.
-
     requestIdRef.current += 1;
-
-    // Stop webcam tracks.
 
     if (streamRef.current) {
 
@@ -229,8 +197,6 @@ export default function LiveWorkoutPage() {
 
       streamRef.current = null;
     }
-
-    // Clear video element.
 
     if (videoRef.current) {
 
@@ -243,8 +209,6 @@ export default function LiveWorkoutPage() {
       videoRef.current.load();
     }
 
-    // Release uploaded video URL.
-
     if (videoUrlRef.current) {
 
       URL.revokeObjectURL(videoUrlRef.current);
@@ -254,10 +218,6 @@ export default function LiveWorkoutPage() {
 
   }, []);
 
-
-  // ==========================================
-  // CLEANUP WHEN LEAVING WORKOUT PAGE
-  // ==========================================
 
   useEffect(() => {
 
@@ -269,14 +229,7 @@ export default function LiveWorkoutPage() {
   }, [releaseMedia]);
 
 
-  // ==========================================
-  // RESET MEDIA STATE
-  // ==========================================
-
   function resetMedia() {
-
-    // Preserve workout details before resetting
-    // the camera and repetition counter.
 
     finishSession(exerciseMetrics?.reps ?? 0);
 
@@ -294,10 +247,6 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // SWITCH WORKOUT MODE
-  // ==========================================
-
   function changeMode(nextMode) {
 
     if (nextMode === mode) {
@@ -309,10 +258,6 @@ export default function LiveWorkoutPage() {
     setMode(nextMode);
   }
 
-
-  // ==========================================
-  // START LIVE CAMERA
-  // ==========================================
 
   async function startCamera() {
 
@@ -339,8 +284,6 @@ export default function LiveWorkoutPage() {
           audio: false,
 
         });
-
-      // Stop stale camera requests.
 
       if (requestId !== requestIdRef.current) {
 
@@ -386,33 +329,21 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // STOP LIVE CAMERA
-  // ==========================================
-
   function stopCamera() {
 
     resetMedia();
   }
 
 
-  // ==========================================
-  // SELECT WORKOUT VIDEO
-  // ==========================================
-
   function handleVideoUpload(event) {
 
     const file = event.target.files?.[0];
-
-    // Allow the same file to be selected again.
 
     event.target.value = "";
 
     if (!file) {
       return;
     }
-
-    // Basic video file validation.
 
     const isVideo =
       file.type.startsWith("video/") ||
@@ -434,8 +365,6 @@ export default function LiveWorkoutPage() {
 
       return;
     }
-
-    // Release previous video or camera.
 
     resetMedia();
 
@@ -463,10 +392,6 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // HANDLE UNSUPPORTED VIDEO FORMATS
-  // ==========================================
-
   function handleVideoError() {
 
     if (
@@ -483,19 +408,11 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // REMOVE UPLOADED VIDEO
-  // ==========================================
-
   function removeVideo() {
 
     resetMedia();
   }
 
-
-  // ==========================================
-  // START OR RESUME WORKOUT SESSION
-  // ==========================================
 
   function handleWorkoutPlaying(event) {
 
@@ -521,10 +438,6 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // PAUSE UPLOADED VIDEO TIMER
-  // ==========================================
-
   function handleWorkoutPaused() {
 
     if (mode === "upload") {
@@ -534,19 +447,11 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // FINISH WORKOUT SESSION
-  // ==========================================
-
   function handleWorkoutEnded() {
 
     finishSession(exerciseMetrics?.reps ?? 0);
   }
 
-
-  // ==========================================
-  // HANDLE VIDEO SEEKING
-  // ==========================================
 
   function handleWorkoutSeeking() {
 
@@ -557,15 +462,9 @@ export default function LiveWorkoutPage() {
   }
 
 
-  // ==========================================
-  // USER INTERFACE
-  // ==========================================
-
   return (
 
     <section className="workout-page fv-live-redesign">
-
-      {/* Hero Heading */}
 
       <div className="hero-content">
 
@@ -600,8 +499,6 @@ export default function LiveWorkoutPage() {
       </div>
 
 
-      {/* Workout Configuration */}
-
       <WorkoutPlan
 
         plan={workoutPlan}
@@ -617,8 +514,6 @@ export default function LiveWorkoutPage() {
       />
 
 
-      {/* Workout Panel */}
-
       <div
         className={`workout-panel${
           hasExerciseHud
@@ -626,8 +521,6 @@ export default function LiveWorkoutPage() {
             : ""
         }`}
       >
-
-        {/* Workout Mode Selection */}
 
         <div
 
@@ -682,10 +575,6 @@ export default function LiveWorkoutPage() {
 
         </div>
 
-
-        {/* =====================================
-            STICKY REP COUNTERS AND TIMER
-        ===================================== */}
 
         {isBicepsCurl && (
 
@@ -763,10 +652,6 @@ export default function LiveWorkoutPage() {
         )}
 
 
-        {/* =====================================
-            CAMERA AND EXERCISE METRICS
-        ===================================== */}
-
         <div
           className={`fv-camera-layout${
             hasExerciseHud
@@ -774,8 +659,6 @@ export default function LiveWorkoutPage() {
               : ""
           }`}
         >
-
-          {/* Left Side Metrics */}
 
           {isBicepsCurl && (
 
@@ -824,8 +707,6 @@ export default function LiveWorkoutPage() {
 
           )}
 
-
-          {/* Camera Center */}
 
           <div className="fv-camera-center">
 
@@ -890,8 +771,6 @@ export default function LiveWorkoutPage() {
               />
 
 
-              {/* Live Camera Placeholder */}
-
               {mode === "live" && !cameraOn && (
 
                 <div className="camera-placeholder">
@@ -911,8 +790,6 @@ export default function LiveWorkoutPage() {
 
               )}
 
-
-              {/* Upload Video Placeholder */}
 
               {mode === "upload" && !videoName && (
 
@@ -937,8 +814,6 @@ export default function LiveWorkoutPage() {
 
           </div>
 
-
-          {/* Right Side Metrics */}
 
           {isBicepsCurl && (
 
@@ -989,10 +864,6 @@ export default function LiveWorkoutPage() {
 
         </div>
 
-
-        {/* =====================================
-            AI POSE DETECTION STATUS
-        ===================================== */}
 
         <div className="pose-status-panel">
 
@@ -1073,10 +944,6 @@ export default function LiveWorkoutPage() {
         )}
 
 
-        {/* =====================================
-            LIVE CAMERA ACTIONS
-        ===================================== */}
-
         {mode === "live" && (
 
           <div className="camera-actions">
@@ -1127,10 +994,6 @@ export default function LiveWorkoutPage() {
 
         )}
 
-
-        {/* =====================================
-            UPLOAD VIDEO ACTIONS
-        ===================================== */}
 
         {mode === "upload" && (
 
@@ -1222,8 +1085,6 @@ export default function LiveWorkoutPage() {
         )}
 
 
-        {/* Error Message */}
-
         {error && (
 
           <p className="error-message" role="alert">
@@ -1234,10 +1095,6 @@ export default function LiveWorkoutPage() {
 
         )}
 
-
-        {/* =====================================
-            AI TEXT AND VOICE FEEDBACK
-        ===================================== */}
 
         <ExerciseMetrics
 
@@ -1263,10 +1120,6 @@ export default function LiveWorkoutPage() {
         />
 
 
-        {/* =====================================
-            PROFESSIONAL WORKOUT SUMMARY — NEW
-        ===================================== */}
-
         {workoutSummary && (
 
           <WorkoutSummary
@@ -1282,13 +1135,7 @@ export default function LiveWorkoutPage() {
         )}
 
 
-        {/* =====================================
-            PRIVACY AND INFORMATION
-        ===================================== */}
-
         <div className="fo-workout-information">
-
-          {/* Privacy Protection */}
 
           <div className="fo-info-card">
 
@@ -1316,8 +1163,6 @@ export default function LiveWorkoutPage() {
 
           </div>
 
-
-          {/* Intelligent Movement Tracking */}
 
           <div className="fo-info-card">
 

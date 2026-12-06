@@ -16,22 +16,16 @@ const destination = resolve(
 );
 
 
-// Remove previously generated runtime files
-
 rmSync(destination, {
   recursive: true,
   force: true,
 });
 
 
-// Create destination directory
-
 mkdirSync(destination, {
   recursive: true,
 });
 
-
-// Copy MediaPipe runtime files
 
 cpSync(source, destination, {
   recursive: true,

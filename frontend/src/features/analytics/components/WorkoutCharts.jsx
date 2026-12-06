@@ -13,18 +13,12 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import {
-  ChartNoAxesColumn,
-  ChartPie,
-  ClipboardList,
-} from "lucide-react";
+import { Icon } from "../../../components/ui/Icons";
 
 import "../../../styles/workout-charts.css";
 
 
-// ==========================================
-// EXERCISE CONFIGURATION
-// ==========================================
+
 
 const exerciseNames = {
   biceps_curl: "Biceps Curl",
@@ -40,10 +34,6 @@ const exerciseColors = {
   shoulder_press: "#9b87f5",
 };
 
-
-// ==========================================
-// FORMAT CHART DATE
-// ==========================================
 
 function formatChartDate(value, period) {
 
@@ -66,9 +56,6 @@ function formatChartDate(value, period) {
 }
 
 
-// ==========================================
-// FORMAT DURATION
-// ==========================================
 
 function formatDuration(totalSeconds) {
 
@@ -88,9 +75,6 @@ function formatDuration(totalSeconds) {
 }
 
 
-// ==========================================
-// CUSTOM ACTIVITY TOOLTIP
-// ==========================================
 
 function ActivityTooltip({
   active,
@@ -141,9 +125,7 @@ function ActivityTooltip({
 }
 
 
-// ==========================================
-// WORKOUT ACTIVITY BAR CHART
-// ==========================================
+
 
 function WorkoutActivityChart({
   activity,
@@ -164,9 +146,6 @@ function WorkoutActivityChart({
   }
 
 
-  // Convert duration from seconds to minutes
-  // for displaying the chart.
-
   const chartData = activity.map(item => ({
 
     ...item,
@@ -180,8 +159,6 @@ function WorkoutActivityChart({
   return (
 
     <section className="fo-chart-panel">
-
-      {/* Chart Header */}
 
       <div className="fo-chart-header">
 
@@ -197,12 +174,10 @@ function WorkoutActivityChart({
 
         </div>
 
-        <ChartNoAxesColumn size={24} />
+        <Icon name="analytics" className="fo-icon--workout-detail" />
 
       </div>
 
-
-      {/* Activity Metric Filters */}
 
       <div
         className="fo-chart-filters"
@@ -240,13 +215,11 @@ function WorkoutActivityChart({
       </div>
 
 
-      {/* Empty Chart State */}
-
       {chartData.length === 0 ? (
 
         <div className="fo-chart-empty">
 
-          <ClipboardList size={36} />
+          <Icon name="clipboard-list" className="fo-icon--workout-state" />
 
           <h3>No Activity Yet</h3>
 
@@ -378,9 +351,6 @@ function WorkoutActivityChart({
 }
 
 
-// ==========================================
-// CUSTOM DISTRIBUTION TOOLTIP
-// ==========================================
 
 function DistributionTooltip({
   active,
@@ -411,9 +381,7 @@ function DistributionTooltip({
 }
 
 
-// ==========================================
-// EXERCISE DISTRIBUTION DONUT CHART
-// ==========================================
+
 
 function ExerciseDistributionChart({
   exerciseStats,
@@ -445,11 +413,11 @@ function ExerciseDistributionChart({
     percentage: totalSessions > 0
 
       ? Number(
-          (
-            exercise.total_workouts /
-            totalSessions * 100
-          ).toFixed(1)
-        )
+        (
+          exercise.total_workouts /
+          totalSessions * 100
+        ).toFixed(1)
+      )
 
       : 0,
 
@@ -464,8 +432,6 @@ function ExerciseDistributionChart({
 
     <section className="fo-chart-panel">
 
-      {/* Chart Header */}
-
       <div className="fo-chart-header">
 
         <div>
@@ -476,7 +442,7 @@ function ExerciseDistributionChart({
 
         </div>
 
-        <ChartPie size={24} />
+        <Icon name="pie-chart" className="fo-icon--workout-detail" />
 
       </div>
 
@@ -485,7 +451,7 @@ function ExerciseDistributionChart({
 
         <div className="fo-chart-empty">
 
-          <ClipboardList size={36} />
+          <Icon name="clipboard-list" className="fo-icon--workout-state" />
 
           <h3>No Exercise Data</h3>
 
@@ -498,8 +464,6 @@ function ExerciseDistributionChart({
       ) : (
 
         <>
-
-          {/* Donut Chart */}
 
           <div className="fo-distribution-chart">
 
@@ -561,8 +525,6 @@ function ExerciseDistributionChart({
             </ResponsiveContainer>
 
 
-            {/* Donut Center */}
-
             <div className="fo-donut-center">
 
               <strong>{totalSessions}</strong>
@@ -577,8 +539,6 @@ function ExerciseDistributionChart({
 
           </div>
 
-
-          {/* Distribution Legend */}
 
           <div className="fo-chart-legend">
 
@@ -640,9 +600,6 @@ function ExerciseDistributionChart({
 }
 
 
-// ==========================================
-// MAIN WORKOUT CHARTS COMPONENT
-// ==========================================
 
 export default function WorkoutCharts({
   activity,

@@ -13,23 +13,15 @@ const MODEL_PATH =
   `${BASE_URL}models/pose_landmarker_full.task`;
 
 
-// ==========================================
-// INITIALIZE POSE LANDMARKER
-// ==========================================
-
 export async function createPoseLandmarker() {
 
   const startTime = performance.now();
 
 
-  // Load MediaPipe WASM runtime
-
   const vision = await FilesetResolver.forVisionTasks(
     WASM_PATH
   );
 
-
-  // Initialize pretrained pose model
 
   const poseLandmarker =
     await PoseLandmarker.createFromOptions(

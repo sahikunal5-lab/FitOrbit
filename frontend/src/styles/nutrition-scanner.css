@@ -1,4 +1,3 @@
-/* FitOrbit nutrition scanner — scoped, responsive, inherits the app theme. */
 .fo-ns-page {
   --ns-protein: #22b98a;
   --ns-carbs: #e6ab42;
@@ -17,7 +16,6 @@
 .fo-ns-page button:focus-visible, .fo-ns-page a:focus-visible, .fo-ns-page input:focus-visible { outline: 2px solid var(--fv-accent, #ff7048); outline-offset: 3px; }
 .fo-ns-back { width: fit-content; display: inline-flex; align-items: center; gap: 8px; color: var(--fv-muted); font-size: 13px; font-weight: 600; text-decoration: none; }
 .fo-ns-back:hover { color: var(--fv-accent-text); }
-/* Hero */
 .fo-ns-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: space-between; align-items: center; min-height: 192px; padding: 32px 38px; border: 1px solid var(--fv-accent-border, #713425); border-radius: 26px; background: radial-gradient(ellipse at 100% 50%, var(--fv-accent-soft), transparent 65%), var(--fv-surface-deep); }
 .fo-ns-hero-copy { position: relative; z-index: 1; max-width: 670px; }
 .fo-ns-eyebrow { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 750; letter-spacing: .17em; color: var(--fv-accent-text); margin-bottom: 14px; }
@@ -27,7 +25,6 @@
 .fo-ns-hero-art { flex: 0 0 190px; height: 146px; display: grid; place-items: center; position: relative; color: var(--fv-accent-text); }
 .fo-ns-hero-ring { position: absolute; width: 138px; aspect-ratio: 1; border: 1px solid var(--fv-accent-border); border-radius: 50%; box-shadow: 0 0 0 15px color-mix(in srgb, var(--fv-accent) 5%, transparent), 0 0 0 30px color-mix(in srgb, var(--fv-accent) 3%, transparent); }
 .fo-ns-hero-utensils { position: absolute; }
-/* Three steps */
 .fo-ns-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .fo-ns-steps > div { display: flex; align-items: center; gap: 12px; padding: 15px 16px; border: 1px solid var(--fv-border); border-radius: 14px; background: var(--fv-surface); min-width: 0; }
 .fo-ns-steps > div > svg { color: var(--fv-accent-text); flex-shrink: 0; }
@@ -35,7 +32,6 @@
 .fo-ns-steps strong, .fo-ns-steps small { display: block; }
 .fo-ns-steps strong { font-size: 13px; font-weight: 700; }
 .fo-ns-steps small { margin-top: 4px; color: var(--fv-muted); font-size: 11px; line-height: 1.4; }
-/* Workspace */
 .fo-ns-layout { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
 .fo-ns-input-column { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
 .fo-ns-panel { border: 1px solid var(--fv-border); border-radius: var(--ns-radius); background: var(--fv-surface); box-shadow: var(--fv-shadow); padding: 24px; min-width: 0; transition: var(--fo-color-transition, background-color .2s, border-color .2s); }
@@ -49,7 +45,6 @@
 .fo-ns-field { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .fo-ns-field-label { font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 .fo-ns-field-label > span { color: var(--fv-muted); font-size: 11px; font-weight: 600; }
-/* Upload */
 .fo-ns-file-input { display: none; }
 .fo-ns-dropzone { display: grid; position: relative; overflow: hidden; min-height: 211px; border: 1.5px dashed var(--fv-input-border, var(--fv-border)); border-radius: 16px; background: var(--fv-surface-deep); transition: border-color .2s, background .2s; }
 .fo-ns-dropzone:hover, .fo-ns-dropzone.is-dragging { border-color: var(--fv-accent); background: var(--fv-accent-soft); }
@@ -69,7 +64,6 @@
 .fo-ns-file-name small { display: block; margin-top: 3px; font-size: 11px; color: var(--fv-muted); }
 .fo-ns-text-button { color: var(--fv-muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 8px; border: 1px solid transparent; background: transparent; border-radius: 8px; font-size: 12px !important; font-weight: 600 !important; white-space: nowrap; }
 .fo-ns-text-button:not(:disabled):hover { color: var(--fv-accent-text); border-color: var(--fv-accent-border); background: var(--fv-accent-soft); }
-/* Weight and action */
 .fo-ns-weight-input { display: flex; align-items: center; gap: 10px; padding: 0 13px; min-height: 52px; border-radius: 12px; border: 1px solid var(--fv-input-border, var(--fv-border)); background: var(--fv-surface-deep); }
 .fo-ns-weight-input > svg { color: var(--fv-muted); flex-shrink: 0; }
 .fo-ns-weight-input:focus-within { border-color: var(--fv-accent); box-shadow: 0 0 0 3px var(--fv-focus-ring, transparent); }
@@ -93,7 +87,6 @@
 .fo-ns-tips { padding: 19px 21px; }
 .fo-ns-tips ul { color: var(--fv-muted); margin: 12px 0 0; padding-left: 19px; font-size: 12px; line-height: 1.75; }
 .fo-ns-tips li + li { margin-top: 5px; }
-/* Results */
 .fo-ns-result-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fo-ns-results { min-height: 570px; }
 .fo-ns-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; min-height: 420px; text-align: center; gap: 13px; padding: 30px 12px; }
@@ -131,7 +124,6 @@
 .fo-ns-nutrient-value { margin-top: 10px; font-size: 28px; font-weight: 780; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .fo-ns-nutrient-value small { font-size: 13px; font-weight: 600; color: var(--fv-muted); letter-spacing: 0; }
 .fo-ns-nutrient p { color: var(--fv-muted); font-size: 10px; margin-top: 5px; line-height: 1.5; }
-/* Recharts doughnut */
 .fo-ns-chart-section { border: 1px solid var(--fv-border); border-radius: 16px; padding: 17px; background: var(--fv-surface-deep); }
 .fo-ns-chart-grid { display: grid; grid-template-columns: minmax(140px, .95fr) minmax(0, 1.1fr); align-items: center; gap: 10px; margin-top: 12px; }
 .fo-ns-donut { position: relative; width: 100%; max-width: 250px; height: 210px; min-width: 0; margin: auto; }

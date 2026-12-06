@@ -1,4 +1,3 @@
-/* Local voice controls, scoped to the workout coach. */
 .fv-coach-heading--voice { flex-wrap: wrap; }
 .fv-voice-toggle {
   display: inline-flex;

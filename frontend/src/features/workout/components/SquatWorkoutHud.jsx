@@ -12,10 +12,6 @@ import {
 import { SQUAT_LIMITS } from "../detectors/SquatDetector.js";
 
 
-// ==========================================
-// FORMAT ANGLE
-// ==========================================
-
 function formatAngle(value, tracking) {
 
   return tracking && Number.isFinite(value)
@@ -23,10 +19,6 @@ function formatAngle(value, tracking) {
     : "Not Detected";
 }
 
-
-// ==========================================
-// SQUAT REPETITION BAR
-// ==========================================
 
 export function SquatRepBar({
 
@@ -55,10 +47,6 @@ export function SquatRepBar({
   );
 }
 
-
-// ==========================================
-// LEFT SIDE METRICS
-// ==========================================
 
 export function SquatLeftMetrics({ metrics }) {
 
@@ -100,10 +88,6 @@ export function SquatLeftMetrics({ metrics }) {
   );
 }
 
-
-// ==========================================
-// RIGHT SIDE METRICS
-// ==========================================
 
 export function SquatRightMetrics({ metrics }) {
 

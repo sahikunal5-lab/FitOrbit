@@ -11,19 +11,11 @@ import {
 } from "./BicepsWorkoutHud.jsx";
 
 
-// ==========================================
-// FORMAT ANGLE
-// ==========================================
-
 const angle = value =>
   Number.isFinite(value)
     ? `${value.toFixed(1)}°`
     : "—";
 
-
-// ==========================================
-// FORM VALIDATION
-// ==========================================
 
 export const isShoulderPressRejected = metrics => [
 
@@ -35,10 +27,6 @@ export const isShoulderPressRejected = metrics => [
 
 ].includes(metrics?.movementStatus);
 
-
-// ==========================================
-// SHOULDER PRESS REPETITION BAR
-// ==========================================
 
 export function ShoulderPressRepBar({
 
@@ -71,10 +59,6 @@ export function ShoulderPressRepBar({
   );
 }
 
-
-// ==========================================
-// LEFT SIDE METRICS
-// ==========================================
 
 export function ShoulderPressLeftMetrics({ metrics }) {
 
@@ -133,10 +117,6 @@ export function ShoulderPressLeftMetrics({ metrics }) {
   );
 }
 
-
-// ==========================================
-// RIGHT SIDE METRICS
-// ==========================================
 
 export function ShoulderPressRightMetrics({ metrics }) {
 

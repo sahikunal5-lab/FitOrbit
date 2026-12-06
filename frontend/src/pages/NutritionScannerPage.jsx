@@ -67,7 +67,7 @@ function NutritionWorkspace({ userId }) {
               <p id="fo-ns-weight-help" className="fo-ns-help">Enter the total edible weight, excluding plates, bones and packaging. 1–5,000 g.</p>
               {weight !== "" && !validWeight && <p className="fo-ns-inline-error" role="alert"><CircleAlert size={15} /> Enter a whole number from 1 to 5,000.</p>}
             </div>
-            <div className="fo-ns-privacy"><ShieldCheck size={18} /><p>Your photo is sent to our AI provider for analysis. FitOrbit does not save photos or nutrition results to Supabase.</p></div>
+
             {!ready && <p className="fo-ns-help" role="status">Preparing your session…</p>}
             <button type="submit" className="fo-ns-primary" disabled={!canAnalyze}>{loading ? <LoaderCircle size={20} className="fo-ns-spin" /> : <Sparkles size={20} />}{loading ? "Analyzing nutrition…" : "Analyze nutrition"}{!loading && <ArrowRight size={19} className="fo-ns-button-arrow" />}</button>
             <p className="fo-ns-footnote"><Clock3 size={14} /> Analysis usually takes a few seconds.</p>
@@ -79,7 +79,7 @@ function NutritionWorkspace({ userId }) {
           {error && <div className="fo-ns-error" role="alert"><CircleAlert size={20} /><div><strong>Analysis unsuccessful</strong><p>{error}</p>{result && <p>Your previous result is retained below.</p>}</div></div>}
           {loading && result && <div className="fo-ns-loading-note" role="status"><LoaderCircle className="fo-ns-spin" size={16} /> Analyzing a new meal. Showing previous result.</div>}
           {result ? <NutritionSummary result={result} loading={loading} failed={cache.status === "failed"} /> : <EmptyResults loading={loading} />}
-          <div className="fo-ns-cache-note"><ShieldCheck size={15} /><span>Latest result stays in this app session. Refreshing or logging out clears it.</span></div>
+
         </section>
       </div>
     </>

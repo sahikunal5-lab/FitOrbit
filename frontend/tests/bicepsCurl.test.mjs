@@ -6,10 +6,6 @@ import BicepsCurlDetector from
   "../src/features/workout/detectors/BicepsCurlDetector.js";
 
 
-// ==========================================
-// GENERATE SYNTHETIC BODY LANDMARKS
-// ==========================================
-
 function frame(
   angle,
   {
@@ -71,10 +67,6 @@ const sequence = (d, angles) =>
   angles.forEach(a => feed(d, a));
 
 
-// ==========================================
-// TEST 1: VALID CONTRACTION
-// ==========================================
-
 test("45 degree contraction counts within the valid range", () => {
 
   const d = new BicepsCurlDetector();
@@ -84,10 +76,6 @@ test("45 degree contraction counts within the valid range", () => {
   assert.equal(d.reps, 1);
 });
 
-
-// ==========================================
-// TEST 2: EXACT ANGLE BOUNDARIES
-// ==========================================
 
 test("exact contracted and extended boundaries are included", () => {
 
@@ -105,10 +93,6 @@ test("exact contracted and extended boundaries are included", () => {
 });
 
 
-// ==========================================
-// TEST 3: INVALID CONTRACTION ANGLES
-// ==========================================
-
 test("angles outside contracted range do not qualify", () => {
 
   for (const a of [34, 56, 60, 66]) {
@@ -122,10 +106,6 @@ test("angles outside contracted range do not qualify", () => {
 });
 
 
-// ==========================================
-// TEST 4: INCOMPLETE ARM EXTENSION
-// ==========================================
-
 test("extension below 157 does not complete a rep", () => {
 
   const d = new BicepsCurlDetector();
@@ -138,10 +118,6 @@ test("extension below 157 does not complete a rep", () => {
 });
 
 
-// ==========================================
-// TEST 5: INCORRECT STARTING POSITION
-// ==========================================
-
 test("starting contracted does not count", () => {
 
   const d = new BicepsCurlDetector();
@@ -151,10 +127,6 @@ test("starting contracted does not count", () => {
   assert.equal(d.reps, 0);
 });
 
-
-// ==========================================
-// TEST 6: PREVENT DUPLICATE REP COUNTING
-// ==========================================
 
 test("holding positions never double counts", () => {
 
@@ -174,10 +146,6 @@ test("holding positions never double counts", () => {
   assert.equal(d.reps, 2);
 });
 
-
-// ==========================================
-// TEST 7: BAD FORM BLOCKS COUNTING
-// ==========================================
 
 test("bad form never counts on the bad frame", () => {
 
@@ -201,10 +169,6 @@ test("bad form never counts on the bad frame", () => {
   assert.equal(r.stage, "up");
 });
 
-
-// ==========================================
-// TEST 8: TEMPORARY ELBOW DRIFT
-// ==========================================
 
 test("two consecutive bad frames pause and recovery can complete rep", () => {
 
@@ -230,10 +194,6 @@ test("two consecutive bad frames pause and recovery can complete rep", () => {
 });
 
 
-// ==========================================
-// TEST 9: PERSISTENT INCORRECT FORM
-// ==========================================
-
 test("three consecutive bad frames cancel incomplete rep but preserve earlier reps", () => {
 
   const d = new BicepsCurlDetector();
@@ -257,10 +217,6 @@ test("three consecutive bad frames cancel incomplete rep but preserve earlier re
 });
 
 
-// ==========================================
-// TEST 10: INCORRECT TORSO POSTURE
-// ==========================================
-
 test("torso tilt blocks counting", () => {
 
   const d = new BicepsCurlDetector();
@@ -278,10 +234,6 @@ test("torso tilt blocks counting", () => {
   assert.equal(r.isCorrectForm, false);
 });
 
-
-// ==========================================
-// TEST 11: MISSING HIP LANDMARK
-// ==========================================
 
 test("missing hip immediately cancels movement", () => {
 
@@ -302,10 +254,6 @@ test("missing hip immediately cancels movement", () => {
   assert.equal(feed(d, 170).reps, 0);
 });
 
-
-// ==========================================
-// TEST 12: TRACKING LOSS
-// ==========================================
 
 test("tracking loss clears bad-frame counter and cancels movement", () => {
 
@@ -329,10 +277,6 @@ test("tracking loss clears bad-frame counter and cancels movement", () => {
 });
 
 
-// ==========================================
-// TEST 13: LOW LANDMARK VISIBILITY
-// ==========================================
-
 test("low visibility is rejected", () => {
 
   const d = new BicepsCurlDetector();
@@ -345,10 +289,6 @@ test("low visibility is rejected", () => {
   );
 });
 
-
-// ==========================================
-// TEST 14: ARM SWITCHING PROTECTION
-// ==========================================
 
 test("switching arms cancels partial movement and resets bad-frame counter", () => {
 
@@ -371,10 +311,6 @@ test("switching arms cancels partial movement and resets bad-frame counter", () 
   assert.equal(r.badFormFrames, 0);
 });
 
-
-// ==========================================
-// TEST 15: RESET DETECTOR STATE
-// ==========================================
 
 test("reset clears all state", () => {
 

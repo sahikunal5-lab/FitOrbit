@@ -12,8 +12,6 @@ export default function ProtectedRoute() {
   const status = useSelector(selectAuthStatus);
 
 
-  // 1. Wait for session restoration
-
   if (status === "loading") {
     return (
       <main className="container">
@@ -23,14 +21,10 @@ export default function ProtectedRoute() {
   }
 
 
-  // 2. Block unauthenticated users
-
   if (status !== "authenticated") {
     return <Navigate to="/login" replace />;
   }
 
-
-  // 3. Allow authenticated users
 
   return <Outlet />;
 }

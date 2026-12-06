@@ -23,10 +23,6 @@ export default function AuthCheckPage() {
   const [error, setError] = useState("");
 
 
-  // ==========================================
-  // VERIFY BACKEND AUTHENTICATION
-  // ==========================================
-
   async function handleVerify() {
 
     if (loading) return;
@@ -54,10 +50,6 @@ export default function AuthCheckPage() {
     }
   }
 
-
-  // ==========================================
-  // PAGE UI
-  // ==========================================
 
   return (
 
@@ -94,14 +86,10 @@ export default function AuthCheckPage() {
         </button>
 
 
-        {/* SUCCESS RESPONSE */}
-
         {userData && (
           <pre>{JSON.stringify(userData, null, 2)}</pre>
         )}
 
-
-        {/* ERROR RESPONSE */}
 
         {error && (
 

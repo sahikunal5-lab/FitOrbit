@@ -1,5 +1,3 @@
-/* FitOrbit | Workout hero, configuration, camera, canvas, controls and information cards. */
-
 .workout-page {
   width: 100%;
   min-height: 100vh;
@@ -100,10 +98,8 @@
     position: relative;
     display: inline-block;
 
-    /* Fallback text color */
     color: var(--fv-accent-text);
 
-    /* Gradient text */
     background-image: linear-gradient(
         90deg,
         var(--fv-accent-text),
@@ -117,8 +113,6 @@
     transition: var(--fo-color-transition);
 }
 
-
-/* Decorative gradient underline */
 
 .workout-page .highlight::after {
     content: "";

@@ -28,9 +28,7 @@ export default function AccountMenu({
   const navigate = useNavigate();
   const menuRef = useRef(null);
 
-  // =====================================
-  // STATE
-  // =====================================
+
 
   const [open, setOpen] = useState(false);
 
@@ -46,9 +44,6 @@ export default function AccountMenu({
     useState(false);
 
 
-  // =====================================
-  // CLOSE ACCOUNT POPUP
-  // =====================================
 
   function closeAccountMenu() {
 
@@ -59,9 +54,6 @@ export default function AccountMenu({
   }
 
 
-  // =====================================
-  // TOGGLE ACCOUNT POPUP
-  // =====================================
 
   function toggleAccountMenu() {
 
@@ -80,9 +72,6 @@ export default function AccountMenu({
   }
 
 
-  // =====================================
-  // FETCH USER PROFILE WITH CACHE
-  // =====================================
 
   useEffect(() => {
 
@@ -96,16 +85,12 @@ export default function AccountMenu({
 
       try {
 
-        // Reuse cached data if available.
-        // Otherwise fetch from FastAPI.
-
         const data = await getCachedAccountProfile(
           user.id
         );
 
         if (active) {
 
-          // Display only the authenticated user's data.
 
           if (data?.id === user.id) {
 
@@ -120,9 +105,6 @@ export default function AccountMenu({
         }
 
       } catch {
-
-        // Keep existing valid profile on network errors.
-        // Email fallback is used if no profile is available.
 
       } finally {
 
@@ -143,9 +125,7 @@ export default function AccountMenu({
   }, [open, user?.id]);
 
 
-  // =====================================
-  // CLOSE ON OUTSIDE CLICK OR ESCAPE
-  // =====================================
+
 
   useEffect(() => {
 
@@ -201,9 +181,7 @@ export default function AccountMenu({
   }, [open]);
 
 
-  // =====================================
-  // USER NAME AND AVATAR
-  // =====================================
+
 
   const displayName =
 
@@ -223,9 +201,7 @@ export default function AccountMenu({
     .toUpperCase();
 
 
-  // =====================================
-  // LOGOUT WITH CACHE CLEANUP
-  // =====================================
+
 
   async function handleLogout() {
 
@@ -236,21 +212,21 @@ export default function AccountMenu({
 
     try {
 
-      // 1. Sign out from Supabase
+
       await signOut();
 
-      // 2. Clear cached profile and fitness data
+
       clearProfileCaches();
 
-      // 3. Clear component's user data
+
       setProfile(null);
 
-      // 4. Close popup and mobile menu
+
       closeAccountMenu();
 
       closeMobileMenu?.();
 
-      // 5. Return to homepage
+
       navigate("/", { replace: true });
 
     } catch (err) {
@@ -268,9 +244,7 @@ export default function AccountMenu({
   }
 
 
-  // =====================================
-  // USER INTERFACE
-  // =====================================
+
 
   return (
 
@@ -278,8 +252,6 @@ export default function AccountMenu({
       className="fv-account-wrapper"
       ref={menuRef}
     >
-
-      {/* NAVBAR AVATAR */}
 
       <button
         type="button"
@@ -298,16 +270,12 @@ export default function AccountMenu({
       </button>
 
 
-      {/* GOOGLE STYLE ACCOUNT POPUP */}
-
       {open && (
 
         <div
           id="fv-account-popup"
           className="fv-account-popup"
         >
-
-          {/* POPUP HEADER */}
 
           <div className="fv-account-popup-header">
 
@@ -327,10 +295,6 @@ export default function AccountMenu({
           </div>
 
 
-          {/* =====================================
-              FITNESS PREFERENCES OR ACCOUNT MENU
-          ===================================== */}
-
           {showPreferences ? (
 
             <FitnessPreferencesForm
@@ -346,8 +310,6 @@ export default function AccountMenu({
           ) : (
 
             <>
-
-              {/* USER DETAILS */}
 
               <div className="fv-account-user">
 
@@ -373,8 +335,6 @@ export default function AccountMenu({
 
               </div>
 
-
-              {/* FITNESS PREFERENCES */}
 
               <button
                 type="button"
@@ -406,8 +366,6 @@ export default function AccountMenu({
 
               </button>
 
-
-              {/* FITNESS JOURNEY */}
 
               <Link
                 to="/workout"
@@ -443,8 +401,6 @@ export default function AccountMenu({
               </Link>
 
 
-              {/* LOGOUT */}
-
               <button
                 type="button"
                 className="fv-account-item fv-account-logout"
@@ -473,8 +429,6 @@ export default function AccountMenu({
 
               </button>
 
-
-              {/* LOGOUT ERROR */}
 
               {error && (
 

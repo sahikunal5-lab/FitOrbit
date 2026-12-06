@@ -1,7 +1,3 @@
-/* ==========================================
-   WORKOUT ANALYTICS PAGE
-========================================== */
-
 .fo-analytics-page {
   width: 100%;
   max-width: 1440px;
@@ -12,10 +8,6 @@
   color: var(--fv-text);
 }
 
-
-/* ==========================================
-   PAGE HEADER
-========================================== */
 
 .fo-analytics-header {
   display: flex;
@@ -60,10 +52,6 @@
 }
 
 
-/* ==========================================
-   FILTER PANEL
-========================================== */
-
 .fo-analytics-filters {
   display: flex;
   flex-direction: column;
@@ -77,10 +65,6 @@
   transition: var(--fo-color-transition);
 }
 
-
-/* ==========================================
-   DATE RANGE BUTTONS
-========================================== */
 
 .fo-analytics-periods {
   display: flex;
@@ -112,10 +96,6 @@
   color: #ffffff;
 }
 
-
-/* ==========================================
-   WORKOUT MODE AND EXERCISE FILTERS
-========================================== */
 
 .fo-analytics-selects {
   display: grid;
@@ -162,10 +142,6 @@
 }
 
 
-/* ==========================================
-   SELECTED DATE RANGE
-========================================== */
-
 .fo-analytics-date {
   display: flex;
   align-items: center;
@@ -182,10 +158,6 @@
 }
 
 
-/* ==========================================
-   STATISTICS GRID
-========================================== */
-
 .fo-analytics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -193,10 +165,6 @@
   margin-bottom: 26px;
 }
 
-
-/* ==========================================
-   STATISTICS CARD
-========================================== */
 
 .fo-analytics-card {
   position: relative;
@@ -251,10 +219,6 @@
 }
 
 
-/* ==========================================
-   ANALYTICS PANEL
-========================================== */
-
 .fo-analytics-panel {
   margin-bottom: 26px;
   padding: 26px;
@@ -292,10 +256,6 @@
   color: var(--fv-accent-text, var(--fv-accent));
 }
 
-
-/* ==========================================
-   EXERCISE PERFORMANCE
-========================================== */
 
 .fo-analytics-exercise {
   padding: 20px 0;
@@ -350,10 +310,6 @@
 }
 
 
-/* ==========================================
-   EXERCISE PROGRESS BAR
-========================================== */
-
 .fo-analytics-progress {
   display: block;
   appearance: none;
@@ -392,10 +348,6 @@
   font-size: 12px;
 }
 
-
-/* ==========================================
-   LOADING AND ERROR STATES
-========================================== */
 
 .fo-analytics-state {
   display: flex;
@@ -445,10 +397,6 @@
 }
 
 
-/* ==========================================
-   NO WORKOUTS FOUND
-========================================== */
-
 .fo-analytics-empty {
   display: flex;
   flex-direction: column;
@@ -477,10 +425,6 @@
 }
 
 
-/* ==========================================
-   LOADING ANIMATION
-========================================== */
-
 .fo-analytics-spinner {
   animation: fo-analytics-spin 0.9s linear infinite;
 }
@@ -496,20 +440,12 @@
 }
 
 
-/* ==========================================
-   KEYBOARD ACCESSIBILITY
-========================================== */
-
 .fo-analytics-page button:focus-visible,
 .fo-analytics-page select:focus-visible {
   outline: 2px solid var(--fv-accent);
   outline-offset: 3px;
 }
 
-
-/* ==========================================
-   TABLET RESPONSIVE LAYOUT
-========================================== */
 
 @media (max-width: 1000px) {
 
@@ -519,10 +455,6 @@
 
 }
 
-
-/* ==========================================
-   MOBILE RESPONSIVE LAYOUT
-========================================== */
 
 @media (max-width: 600px) {
 
@@ -620,10 +552,6 @@
 }
 
 
-/* ==========================================
-   SMALL MOBILE SCREENS
-========================================== */
-
 @media (max-width: 360px) {
 
   .fo-analytics-grid {
@@ -632,10 +560,6 @@
 
 }
 
-
-/* ==========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 

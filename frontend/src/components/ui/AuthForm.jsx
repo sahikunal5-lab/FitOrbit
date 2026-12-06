@@ -20,9 +20,6 @@ const confirmationMessage =
   "If registration is pending, check your email for a confirmation link.";
 
 
-// ==========================================
-// AUTHENTICATION ERROR HANDLING
-// ==========================================
 
 function getAuthErrorMessage(error) {
   switch (error?.code) {
@@ -64,9 +61,7 @@ function getAuthErrorMessage(error) {
 }
 
 
-// ==========================================
-// AUTHENTICATION FORM COMPONENT
-// ==========================================
+
 
 export default function AuthForm({ mode }) {
 
@@ -91,10 +86,7 @@ export default function AuthForm({ mode }) {
   const loading = pending !== null;
 
 
-  // ==========================================
-  // HANDLE INPUT CHANGES
-  // ==========================================
-
+  
   function handleChange(event) {
     const { name, value } = event.target;
 
@@ -108,9 +100,9 @@ export default function AuthForm({ mode }) {
   }
 
 
-  // ==========================================
-  // HANDLE LOGIN AND SIGNUP
-  // ==========================================
+
+  
+
 
   async function onSubmit(event) {
     event.preventDefault();
@@ -121,7 +113,7 @@ export default function AuthForm({ mode }) {
     setError("");
 
 
-    // 1. Validate the user's name during signup
+    
 
     if (isSignup) {
       const nameLength =
@@ -136,7 +128,7 @@ export default function AuthForm({ mode }) {
     }
 
 
-    // 2. Validate password length during signup
+    
 
     if (isSignup && values.password.length < 8) {
       setError("Use a password with at least 8 characters.");
@@ -144,7 +136,7 @@ export default function AuthForm({ mode }) {
     }
 
 
-    // 3. Validate confirm password
+   
 
     if (
       isSignup &&
@@ -155,17 +147,12 @@ export default function AuthForm({ mode }) {
     }
 
 
-    // 4. Set the current authentication operation
-
     setPending(isSignup ? "signup" : "login");
 
 
     try {
 
-      // ==========================================
-      // SIGNUP
-      // ==========================================
-
+   
       if (isSignup) {
 
         const data = await signUp({
@@ -184,10 +171,7 @@ export default function AuthForm({ mode }) {
 
       }
 
-      // ==========================================
-      // LOGIN
-      // ==========================================
-
+      
       else {
 
         const data = await signIn({
@@ -223,11 +207,7 @@ export default function AuthForm({ mode }) {
 
     } finally {
 
-      // Stop loading
-
       setPending(null);
-
-      // Clear sensitive password fields
 
       setValues((prev) => ({
         ...prev,
@@ -238,9 +218,7 @@ export default function AuthForm({ mode }) {
   }
 
 
-  // ==========================================
-  // RESEND CONFIRMATION EMAIL
-  // ==========================================
+
 
   async function handleResend() {
 
@@ -279,9 +257,6 @@ export default function AuthForm({ mode }) {
   }
 
 
-  // ==========================================
-  // AUTHENTICATION UI
-  // ==========================================
 
   return (
 
@@ -300,15 +275,11 @@ export default function AuthForm({ mode }) {
 
         
 
-        {/* Light mode image */}
-
         <img
           src="/images/hero-light.webp"
           alt="FitOrbit fitness companion"
           className="fo-auth-image fo-auth-image--light"
         />
-
-        {/* Dark mode image */}
 
         <img
           src="/images/hero-athlete.webp"
@@ -351,7 +322,7 @@ export default function AuthForm({ mode }) {
         >
 
 
-          {/* Full name */}
+        
 
           {isSignup && (
 
@@ -374,7 +345,7 @@ export default function AuthForm({ mode }) {
           )}
 
 
-          {/* Email address */}
+         
 
           <label>
             Email address
@@ -394,7 +365,7 @@ export default function AuthForm({ mode }) {
           </label>
 
 
-          {/* Password */}
+         
 
           <label>
             Password
@@ -442,7 +413,7 @@ export default function AuthForm({ mode }) {
           </label>
 
 
-          {/* Confirm password */}
+          
 
           {isSignup && (
 
@@ -465,7 +436,7 @@ export default function AuthForm({ mode }) {
           )}
 
 
-          {/* Submit button */}
+         
 
           <button
             type="submit"
@@ -486,7 +457,7 @@ export default function AuthForm({ mode }) {
           </button>
 
 
-          {/* Resend confirmation button */}
+          
 
           {isSignup && (
 
@@ -506,7 +477,7 @@ export default function AuthForm({ mode }) {
           )}
 
 
-          {/* Success message */}
+          
 
           {message && (
 
@@ -517,7 +488,7 @@ export default function AuthForm({ mode }) {
           )}
 
 
-          {/* Error message */}
+         
 
           {error && (
 
@@ -530,7 +501,7 @@ export default function AuthForm({ mode }) {
         </form>
 
 
-        {/* Switch between login and signup */}
+        
         {!isSignup && (
 
           <p className="auth-switch">

@@ -1,0 +1,200 @@
+:root {
+
+  --fo-icon-sm: 24px;
+  --fo-icon-md: 28px;
+  --fo-icon-lg: 30px;
+  --fo-icon-card: 56px;
+  --fo-icon-logo: 48px;
+  --fo-icon-arrow: 36px;
+
+  --fo-icon-analytics-heading: 46px;
+  --fo-icon-analytics-card: 42px;
+  --fo-icon-analytics-detail: 32px;
+  --fo-icon-analytics-date: 24px;
+  --fo-icon-analytics-state: 44px;
+
+  --fo-icon-workout-heading: 44px;
+  --fo-icon-workout-card: 42px;
+  --fo-icon-workout-detail: 30px;
+  --fo-icon-workout-inline: 22px;
+  --fo-icon-workout-nav: 20px;
+  --fo-icon-workout-state: 44px;
+
+  --fo-icon-generator-heading: 44px;
+  --fo-icon-generator-panel: 30px;
+  --fo-icon-generator-profile: 34px;
+  --fo-icon-generator-summary: 34px;
+  --fo-icon-generator-day: 30px;
+  --fo-icon-generator-rest: 52px;
+  --fo-icon-generator-inline: 24px;
+  --fo-icon-generator-state: 44px;
+  --fo-icon-generator-button: 28px;
+}
+
+
+.fo-icon {
+  width: var(--fo-icon-size, var(--fo-icon-default-size, 24px));
+  height: var(--fo-icon-size, var(--fo-icon-default-size, 24px));
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+
+.fo-icon--sm {
+  --fo-icon-size: var(--fo-icon-sm);
+}
+
+.fo-icon--md {
+  --fo-icon-size: var(--fo-icon-md);
+}
+
+.fo-icon--lg {
+  --fo-icon-size: var(--fo-icon-lg);
+}
+
+.fo-icon--card {
+  --fo-icon-size: var(--fo-icon-card);
+}
+
+.fo-icon--logo {
+  --fo-icon-size: var(--fo-icon-logo);
+}
+
+.fo-icon--arrow {
+  width: var(--fo-icon-arrow);
+  height: var(--fo-icon-arrow);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+
+.fo-icon--analytics-heading {
+  --fo-icon-size: var(--fo-icon-analytics-heading);
+}
+
+.fo-icon--analytics-card {
+  --fo-icon-size: var(--fo-icon-analytics-card);
+}
+
+.fo-icon--analytics-detail {
+  --fo-icon-size: var(--fo-icon-analytics-detail);
+}
+
+.fo-icon--analytics-date {
+  --fo-icon-size: var(--fo-icon-analytics-date);
+}
+
+.fo-icon--analytics-state {
+  --fo-icon-size: var(--fo-icon-analytics-state);
+}
+
+
+.fo-icon--workout-heading {
+  --fo-icon-size: var(--fo-icon-workout-heading);
+}
+
+.fo-icon--workout-card {
+  --fo-icon-size: var(--fo-icon-workout-card);
+}
+
+.fo-icon--workout-detail {
+  --fo-icon-size: var(--fo-icon-workout-detail);
+}
+
+.fo-icon--workout-inline {
+  --fo-icon-size: var(--fo-icon-workout-inline);
+}
+
+.fo-icon--workout-nav {
+  --fo-icon-size: var(--fo-icon-workout-nav);
+}
+
+.fo-icon--workout-state {
+  --fo-icon-size: var(--fo-icon-workout-state);
+}
+
+
+.fo-icon--generator-heading {
+  --fo-icon-size: var(--fo-icon-generator-heading);
+}
+
+.fo-icon--generator-panel {
+  --fo-icon-size: var(--fo-icon-generator-panel);
+}
+
+.fo-icon--generator-profile {
+  --fo-icon-size: var(--fo-icon-generator-profile);
+}
+
+.fo-icon--generator-summary {
+  --fo-icon-size: var(--fo-icon-generator-summary);
+}
+
+.fo-icon--generator-day {
+  --fo-icon-size: var(--fo-icon-generator-day);
+}
+
+.fo-icon--generator-rest {
+  --fo-icon-size: var(--fo-icon-generator-rest);
+}
+
+.fo-icon--generator-inline {
+  --fo-icon-size: var(--fo-icon-generator-inline);
+}
+
+.fo-icon--generator-state {
+  --fo-icon-size: var(--fo-icon-generator-state);
+}
+
+.fo-icon--generator-button {
+  --fo-icon-size: var(--fo-icon-generator-button);
+}
+
+
+img.fo-icon[class*="fo-icon--generator-"] {
+  width: var(--fo-icon-size, var(--fo-icon-default-size, 24px));
+  height: var(--fo-icon-size, var(--fo-icon-default-size, 24px));
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+
+.fo-achievements-heading-icon:has(> .fo-icon),
+.fo-history-heading-icon:has(> .fo-icon),
+.fo-achievement-card .fo-achievement-icon:has(> .fo-icon),
+.fo-record-icon:has(> .fo-icon),
+.fo-history-exercise-icon:has(> .fo-icon),
+.fo-generator-header-icon:has(> .fo-icon),
+.fo-plan-header-icon:has(> .fo-icon),
+.fo-plan-rest-icon:has(> .fo-icon) {
+
+  background: transparent;
+}
+
+
+.fo-icon.fo-icon--workout-spinner,
+.fo-icon.fo-icon--generator-spinner,
+.fo-icon.fo-icon--shared-spinner {
+
+  animation: fo-shared-icon-spin 0.9s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes fo-shared-icon-spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fo-icon.fo-icon--workout-spinner,
+  .fo-icon.fo-icon--generator-spinner,
+  .fo-icon.fo-icon--shared-spinner {
+
+    animation: none;
+  }
+}

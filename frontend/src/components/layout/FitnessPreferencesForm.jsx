@@ -14,10 +14,6 @@ import {
 } from "../../services/profileCache";
 
 
-// ==========================================
-// EMPTY FITNESS FORM
-// ==========================================
-
 const emptyForm = {
   age: "",
   height_cm: "",
@@ -28,9 +24,6 @@ const emptyForm = {
 };
 
 
-// ==========================================
-// CONVERT API DATA TO FORM VALUES
-// ==========================================
 
 function toFormValues(data) {
 
@@ -46,11 +39,6 @@ function toFormValues(data) {
   };
 
 }
-
-
-// ==========================================
-// VALIDATE OPTIONAL NUMERIC INPUTS
-// ==========================================
 
 function optionalNumber(
   value,
@@ -93,9 +81,6 @@ function optionalNumber(
 }
 
 
-// ==========================================
-// FITNESS PREFERENCES COMPONENT
-// ==========================================
 
 export default function FitnessPreferencesForm({
   onBack,
@@ -115,9 +100,7 @@ export default function FitnessPreferencesForm({
   const [reloadKey, setReloadKey] = useState(0);
 
 
-  // ==========================================
-  // LOAD FITNESS PREFERENCES WITH CACHE
-  // ==========================================
+
 
   useEffect(() => {
 
@@ -131,9 +114,6 @@ export default function FitnessPreferencesForm({
       setSuccess("");
 
       try {
-
-        // Use cached preferences if available.
-        // Otherwise fetch from FastAPI.
 
         const data = await getCachedFitnessProfile(
           userId
@@ -177,9 +157,7 @@ export default function FitnessPreferencesForm({
   }, [reloadKey, userId]);
 
 
-  // ==========================================
-  // UPDATE INPUT VALUES
-  // ==========================================
+
 
   function handleChange(event) {
 
@@ -196,9 +174,6 @@ export default function FitnessPreferencesForm({
   }
 
 
-  // ==========================================
-  // SAVE FITNESS PREFERENCES WITH CACHE
-  // ==========================================
 
   async function handleSubmit(event) {
 
@@ -211,7 +186,7 @@ export default function FitnessPreferencesForm({
 
     try {
 
-      // 1. Validate inputs
+
 
       const payload = {
 
@@ -249,12 +224,12 @@ export default function FitnessPreferencesForm({
       };
 
 
-      // 2. Start saving
+
 
       setSaving(true);
 
 
-      // 3. Save to FastAPI and update cache
+
 
       const saved = await saveCachedFitnessProfile(
         userId,
@@ -262,12 +237,12 @@ export default function FitnessPreferencesForm({
       );
 
 
-      // 4. Update form with saved response
+
 
       setForm(toFormValues(saved));
 
 
-      // 5. Show success message
+
 
       setSuccess(
         "Fitness preferences saved successfully."
@@ -289,15 +264,10 @@ export default function FitnessPreferencesForm({
   }
 
 
-  // ==========================================
-  // USER INTERFACE
-  // ==========================================
 
   return (
 
     <section className="fv-fitness-view">
-
-      {/* HEADER */}
 
       <div className="fv-fitness-heading">
 
@@ -319,8 +289,6 @@ export default function FitnessPreferencesForm({
       </div>
 
 
-      {/* LOADING */}
-
       {loading ? (
 
         <p
@@ -331,8 +299,6 @@ export default function FitnessPreferencesForm({
         </p>
 
       ) : loadFailed ? (
-
-        /* API ERROR */
 
         <div
           className="fv-fitness-message"
@@ -358,14 +324,12 @@ export default function FitnessPreferencesForm({
 
       ) : (
 
-        /* FITNESS PREFERENCES FORM */
-
         <form onSubmit={handleSubmit}>
 
           <div className="fv-fitness-grid">
 
 
-            {/* AGE */}
+
 
             <label className="fv-fitness-field">
 
@@ -386,7 +350,7 @@ export default function FitnessPreferencesForm({
             </label>
 
 
-            {/* HEIGHT */}
+
 
             <label className="fv-fitness-field">
 
@@ -407,7 +371,7 @@ export default function FitnessPreferencesForm({
             </label>
 
 
-            {/* WEIGHT */}
+
 
             <label className="fv-fitness-field">
 
@@ -428,7 +392,7 @@ export default function FitnessPreferencesForm({
             </label>
 
 
-            {/* FITNESS GOAL */}
+
 
             <label className="fv-fitness-field">
 
@@ -464,7 +428,6 @@ export default function FitnessPreferencesForm({
             </label>
 
 
-            {/* EXPERIENCE LEVEL */}
 
             <label className="fv-fitness-field">
 
@@ -496,7 +459,7 @@ export default function FitnessPreferencesForm({
             </label>
 
 
-            {/* ACTIVITY LEVEL */}
+
 
             <label className="fv-fitness-field">
 
@@ -534,7 +497,7 @@ export default function FitnessPreferencesForm({
           </div>
 
 
-          {/* ERROR MESSAGE */}
+
 
           {error && (
 
@@ -550,7 +513,7 @@ export default function FitnessPreferencesForm({
           )}
 
 
-          {/* SUCCESS MESSAGE */}
+
 
           {success && (
 
@@ -568,7 +531,6 @@ export default function FitnessPreferencesForm({
           )}
 
 
-          {/* SAVE BUTTON */}
 
           <button
             type="submit"

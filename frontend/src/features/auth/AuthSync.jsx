@@ -37,15 +37,11 @@ export default function AuthSync() {
 
         if (!active) return;
 
-        // ==================================
-        // 1. NORMAL AUTHENTICATION STATE
-        // ==================================
+        
 
         const user = session?.user;
         const nextUserId = user?.id ?? null;
         
-        // Clear cache on logout or account switching
-
         if (
           event === "SIGNED_OUT" ||
           !nextUserId ||
@@ -68,9 +64,7 @@ export default function AuthSync() {
         dispatch(authChanged(currentUser));
 
 
-        // ==================================
-        // 2. NEW PASSWORD RECOVERY EVENT
-        // ==================================
+        
 
         if (event === "PASSWORD_RECOVERY") {
 
@@ -90,9 +84,7 @@ export default function AuthSync() {
         }
 
 
-        // ==================================
-        // 3. RESTORE AFTER PAGE REFRESH
-        // ==================================
+        
 
         if (event === "INITIAL_SESSION") {
 
@@ -115,9 +107,7 @@ export default function AuthSync() {
         }
 
 
-        // ==================================
-        // 4. CLEAR RECOVERY AFTER LOGOUT
-        // ==================================
+      
 
         if (event === "SIGNED_OUT") {
 
@@ -129,11 +119,6 @@ export default function AuthSync() {
 
       }
     );
-
-
-    // ==================================
-    // 5. CLEANUP
-    // ==================================
 
     return () => {
 

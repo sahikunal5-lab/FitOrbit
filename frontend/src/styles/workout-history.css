@@ -1,7 +1,3 @@
-/* ==========================================
-   WORKOUT HISTORY PANEL
-========================================== */
-
 .fo-history-panel {
   min-width: 0;
   margin-bottom: 26px;
@@ -14,10 +10,6 @@
   transition: var(--fo-color-transition);
 }
 
-
-/* ==========================================
-   HISTORY HEADER
-========================================== */
 
 .fo-history-header {
   display: flex;
@@ -71,10 +63,6 @@
 }
 
 
-/* ==========================================
-   TABLE WRAPPER
-========================================== */
-
 .fo-history-table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -91,10 +79,6 @@
 }
 
 
-/* ==========================================
-   TABLE HEADER
-========================================== */
-
 .fo-history-table thead {
   background: var(--fv-surface-raised);
 }
@@ -107,10 +91,6 @@
   white-space: nowrap;
 }
 
-
-/* ==========================================
-   TABLE ROWS
-========================================== */
 
 .fo-history-table td {
   padding: 18px 14px;
@@ -128,10 +108,6 @@
   font-weight: 650;
 }
 
-
-/* ==========================================
-   EXERCISE COLUMN
-========================================== */
 
 .fo-history-exercise {
   display: flex;
@@ -151,10 +127,6 @@
 }
 
 
-/* ==========================================
-   DATE COLUMN
-========================================== */
-
 .fo-history-date {
   display: flex;
   flex-direction: column;
@@ -166,10 +138,6 @@
   font-size: 11px;
 }
 
-
-/* ==========================================
-   WORKOUT MODE
-========================================== */
 
 .fo-history-mode {
   display: inline-flex;
@@ -188,10 +156,6 @@
 }
 
 
-/* ==========================================
-   REPETITIONS AND DURATION
-========================================== */
-
 .fo-history-muted {
   color: var(--fv-muted);
 }
@@ -201,10 +165,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-
-/* ==========================================
-   TARGET COMPLETION
-========================================== */
 
 .fo-history-progress {
   display: flex;
@@ -246,10 +206,6 @@
 }
 
 
-/* ==========================================
-   PAGINATION
-========================================== */
-
 .fo-history-pagination {
   display: flex;
   align-items: center;
@@ -286,10 +242,6 @@
 }
 
 
-/* ==========================================
-   PAGINATION BUTTONS
-========================================== */
-
 .fo-history-button {
   display: inline-flex;
   align-items: center;
@@ -323,10 +275,6 @@
   outline-offset: 3px;
 }
 
-
-/* ==========================================
-   LOADING, ERROR AND EMPTY STATES
-========================================== */
 
 .fo-history-state {
   display: flex;
@@ -362,10 +310,6 @@
 }
 
 
-/* ==========================================
-   LOADING ANIMATION
-========================================== */
-
 .fo-history-spinner {
   animation: fo-history-spin 0.9s linear infinite;
 }
@@ -380,10 +324,6 @@
   }
 }
 
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
 
 @media (max-width: 600px) {
 

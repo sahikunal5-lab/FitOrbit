@@ -1,7 +1,3 @@
-/* ==========================================
-   GENERATED WORKOUT PLAN
-========================================== */
-
 .fo-generated-plan {
   display: flex;
   flex-direction: column;
@@ -14,10 +10,6 @@
   box-shadow: var(--fv-shadow);
 }
 
-
-/* ==========================================
-   PLAN HEADER
-========================================== */
 
 .fo-plan-header {
   display: flex;
@@ -50,10 +42,6 @@
 }
 
 
-/* ==========================================
-   PLAN OVERVIEW
-========================================== */
-
 .fo-plan-overview h3 {
   margin: 0 0 12px;
   font-size: 21px;
@@ -67,10 +55,6 @@
   font-size: 15px;
 }
 
-
-/* ==========================================
-   SUMMARY CARDS
-========================================== */
 
 .fo-plan-summary {
   display: grid;
@@ -104,10 +88,6 @@
 }
 
 
-/* ==========================================
-   SECTION HEADINGS
-========================================== */
-
 .fo-plan-section-heading {
   display: flex;
   align-items: center;
@@ -133,10 +113,6 @@
   line-height: 1.6;
 }
 
-
-/* ==========================================
-   WEEKLY SCHEDULE
-========================================== */
 
 .fo-plan-week-grid {
   display: grid;
@@ -201,10 +177,6 @@
 }
 
 
-/* ==========================================
-   SELECTED TRAINING DAY
-========================================== */
-
 .fo-plan-day-card {
   display: flex;
   flex-direction: column;
@@ -251,10 +223,6 @@
 }
 
 
-/* ==========================================
-   WARM-UP AND COOLDOWN
-========================================== */
-
 .fo-plan-movement-list {
   margin: 0;
   padding: 16px 20px 16px 36px;
@@ -275,10 +243,6 @@
 }
 
 
-/* ==========================================
-   EXERCISE GRID
-========================================== */
-
 .fo-plan-exercise-count {
   margin-left: auto;
   color: var(--fv-muted);
@@ -291,10 +255,6 @@
   gap: 16px;
 }
 
-
-/* ==========================================
-   EXERCISE CARD
-========================================== */
 
 .fo-plan-exercise {
   min-width: 0;
@@ -352,10 +312,6 @@
 }
 
 
-/* ==========================================
-   EXERCISE STATISTICS
-========================================== */
-
 .fo-plan-exercise-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -407,10 +363,6 @@
   overflow-wrap: anywhere;
 }
 
-
-/* ==========================================
-   REST AND RECOVERY DAY
-========================================== */
 
 .fo-plan-rest-day {
   display: flex;
@@ -479,10 +431,6 @@
 }
 
 
-/* ==========================================
-   SAFETY GUIDELINES
-========================================== */
-
 .fo-plan-safety {
   padding: 20px;
   border: 1px solid var(--fv-border);
@@ -516,10 +464,6 @@
 }
 
 
-/* ==========================================
-   CACHE INFORMATION
-========================================== */
-
 .fo-plan-cache-note {
   color: var(--fv-muted);
   font-size: 13px;
@@ -542,10 +486,6 @@
 }
 
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
 @media (max-width: 900px) {
 
   .fo-plan-exercise-grid {
@@ -557,10 +497,6 @@
   }
 }
 
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
 
 @media (max-width: 600px) {
 

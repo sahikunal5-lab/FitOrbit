@@ -13,19 +13,11 @@ import {
 import { PUSHUP_LIMITS } from "../detectors/PushupDetector.js";
 
 
-// ==========================================
-// FORMAT ANGLE
-// ==========================================
-
 const angle = value =>
   Number.isFinite(value)
     ? `${value.toFixed(1)}°`
     : "Not Detected";
 
-
-// ==========================================
-// FORM VALIDATION
-// ==========================================
 
 const formWarnings = new Set([
   "GET_IN_PLANK",
@@ -40,10 +32,6 @@ const formWarnings = new Set([
 export const isPushupRejected = metrics =>
   formWarnings.has(metrics?.movementStatus);
 
-
-// ==========================================
-// PUSH-UP REPETITION BAR
-// ==========================================
 
 export function PushupRepBar({
 
@@ -76,10 +64,6 @@ export function PushupRepBar({
   );
 }
 
-
-// ==========================================
-// LEFT SIDE METRICS
-// ==========================================
 
 export function PushupLeftMetrics({ metrics }) {
 
@@ -146,10 +130,6 @@ export function PushupLeftMetrics({ metrics }) {
   );
 }
 
-
-// ==========================================
-// RIGHT SIDE METRICS
-// ==========================================
 
 export function PushupRightMetrics({ metrics }) {
 

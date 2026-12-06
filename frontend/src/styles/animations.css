@@ -1,4 +1,3 @@
-/* FitOrbit | Theme keyframes and reduced-motion accessibility. */
 @keyframes fo-theme-icon-enter {
   from { opacity: 0; transform: rotate(-90deg) scale(.6); }
   to { opacity: 1; transform: rotate(0) scale(1); }

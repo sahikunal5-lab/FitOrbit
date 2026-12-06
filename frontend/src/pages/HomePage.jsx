@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import FeatureCard from "../components/ui/FeatureCard";
+
+import { fetchHealth } from "../services/api";
+
+
 import {
   ArrowRight,
   Sparkles,
@@ -10,22 +15,14 @@ import {
   CalendarCheck,
   Apple,
   BarChart3,
-} from "lucide-react";
-
-import FeatureCard from "../components/ui/FeatureCard";
-
-import { fetchHealth } from "../services/api";
-
-
-// ==========================================
-// FITORBIT FEATURES
-// ==========================================
+  Activity,
+  Target,
+  OrbitLogo,
+  Gmail,
+  LinkedIn,
+} from "../components/ui/Icons";
 
 const features = [
-
-  // ========================================
-  // CORE FEATURES
-  // ========================================
 
   {
     title: "Live Workout",
@@ -66,9 +63,41 @@ const features = [
 ];
 
 
-// ==========================================
-// HOME PAGE
-// ==========================================
+const benefits = [
+
+  {
+    icon: Activity,
+    title: "Smart Training",
+    description: "Real-time exercise feedback.",
+  },
+
+  {
+    icon: Target,
+    title: "Personalized Plans",
+    description: "Workouts tailored to your goals.",
+  },
+
+  {
+    icon: ShieldCheck,
+    title: "Privacy First",
+    description: "Your workout videos stay on your device.",
+  },
+
+  {
+    icon: BarChart3,
+    title: "Track Progress",
+    description: "Monitor your performance over time.",
+  },
+
+];
+
+
+const contactEmail = "kunalsahu80074@gmail.com";
+const linkedinUrl = "https://www.linkedin.com/in/kunal-sahu-840b8837a/";
+
+
+
+
 
 export default function HomePage() {
 
@@ -78,10 +107,6 @@ export default function HomePage() {
 
   const [apiIsOnline, setApiIsOnline] = useState(false);
 
-
-  // ==========================================
-  // CHECK BACKEND CONNECTION
-  // ==========================================
 
   useEffect(() => {
 
@@ -119,17 +144,9 @@ export default function HomePage() {
   }, []);
 
 
-  // ==========================================
-  // USER INTERFACE
-  // ==========================================
-
   return (
 
     <>
-
-      {/* =====================================
-          HERO SECTION
-      ===================================== */}
 
       <section
         className="hero container"
@@ -169,8 +186,6 @@ export default function HomePage() {
           </p>
 
 
-          {/* Hero Action Buttons */}
-
           <div className="hero__actions">
 
             <Link
@@ -181,7 +196,7 @@ export default function HomePage() {
               Start Your Journey
 
               <ArrowRight
-                size={20}
+                className="fo-icon--arrow"
                 aria-hidden="true"
               />
 
@@ -199,35 +214,10 @@ export default function HomePage() {
 
           </div>
 
-
-          {/* Backend Connection Indicator */}
-
-          <div
-
-            className={`backend-indicator ${
-              apiIsOnline
-                ? "backend-indicator--online"
-                : ""
-            }`}
-
-            role="status"
-
-          >
-
-            <span aria-hidden="true" />
-
-            {apiStatus}
-
-          </div>
-
         </div>
 
 
-        {/* Hero Images */}
-
         <div className="hero__visual">
-
-          {/* Light Mode Hero Image */}
 
           <img
             src="/images/hero-light.webp"
@@ -235,8 +225,6 @@ export default function HomePage() {
             className="fo-hero-image fo-hero-image--light"
           />
 
-
-          {/* Dark Mode Hero Image */}
 
           <img
             src="/images/hero-athlete.webp"
@@ -275,18 +263,10 @@ export default function HomePage() {
       </section>
 
 
-      {/* =====================================
-          FITORBIT FEATURE CARDS
-      ===================================== */}
-
       <section
-
         className="features-section container"
-
         id="features"
-
         aria-labelledby="features-heading"
-
       >
 
         <div className="section-intro">
@@ -318,8 +298,6 @@ export default function HomePage() {
         </div>
 
 
-        {/* Display Four Core Feature Cards */}
-
         <div className="feature-grid">
 
           {features.map((feature) => (
@@ -336,178 +314,209 @@ export default function HomePage() {
       </section>
 
 
-      {/* =====================================
-          ABOUT SECTION
-      ===================================== */}
-
       <section
-        className="info-section container"
+        className="fo-about container"
         id="about"
+        aria-labelledby="about-heading"
       >
 
-        <div>
+        <p className="section-kicker">
 
-          <p className="section-kicker">
-
-            ABOUT FITORBIT
-
-          </p>
-
-          <h2>
-
-            Fitness meets smart technology.
-
-          </h2>
-
-        </div>
-
-
-        <p>
-
-          FitOrbit is a student-built AI fitness and
-          nutrition platform. Our aim is to bring exercise
-          guidance, nutrition tools and progress tracking
-          into one user-friendly experience.
+          ABOUT US
 
         </p>
 
-      </section>
+        <h2 id="about-heading">
 
-
-      {/* =====================================
-          WHY FITORBIT
-      ===================================== */}
-
-      <section
-        className="why-section container"
-        id="why-us"
-      >
-
-        <div>
-
-          <p className="section-kicker">
-
-            WHY US
-
-          </p>
-
-          <h2>
-
-            Built to make healthy habits easier.
-
-          </h2>
-
-        </div>
-
-
-        <div className="why-grid">
-
-          <p>
-
-            <ShieldCheck size={25} />
-
-            <span>
-
-              <strong>Privacy first</strong>
-
-              <br />
-
-              Live workout video stays on your device.
-
-            </span>
-
-          </p>
-
-
-          <p>
-
-            <HeartPulse size={25} />
-
-            <span>
-
-              <strong>Made for your goals</strong>
-
-              <br />
-
-              AI workout plans adapt to your fitness preferences.
-
-            </span>
-
-          </p>
-
-
-          <p>
-
-            <Sparkles size={25} />
-
-            <span>
-
-              <strong>More than workouts</strong>
-
-              <br />
-
-              Workout guidance, nutrition tools and progress tracking.
-
-            </span>
-
-          </p>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================
-          CONTACT SECTION
-      ===================================== */}
-
-      <section
-        className="contact-section container"
-        id="contact"
-      >
-
-        <h2>
-
-          Ready to begin your fitness journey?
+          Fitness made smarter.
 
         </h2>
 
+        <p className="fo-section-description">
 
-        <p>
-
-          Try live workouts or explore
-          our fitness tools.
+          FitOrbit combines AI-powered workouts, nutrition
+          analysis and progress tracking in one platform to support your fitness journey.
 
         </p>
 
+      </section>
+
+
+      <section
+        className="fo-why container"
+        id="why-us"
+        aria-labelledby="why-heading"
+      >
+
+        <div className="fo-section-heading">
+
+          <p className="section-kicker">
+
+            WHY FITORBIT
+
+          </p>
+
+          <h2 id="why-heading">
+
+            Built for your goals.
+
+          </h2>
+
+        </div>
+
+
+        <div className="fo-benefits-grid">
+
+          {benefits.map((benefit) => {
+
+            const Icon = benefit.icon;
+
+            return (
+
+              <article
+                className="fo-benefit-card"
+                key={benefit.title}
+              >
+
+                <div className="fo-benefit-icon">
+
+                  <Icon
+                    size={26}
+                    aria-hidden="true"
+                  />
+
+                </div>
+
+                <h3>
+
+                  {benefit.title}
+
+                </h3>
+
+                <p>
+
+                  {benefit.description}
+
+                </p>
+
+              </article>
+
+            );
+
+          })}
+
+        </div>
+
+      </section>
+
+
+      <section
+        className="fo-cta container"
+        aria-labelledby="cta-heading"
+      >
+
+        <h2 id="cta-heading">
+
+          Ready to get started?
+
+        </h2>
+
+        <p className="fo-section-description">
+
+          Take the next step toward your fitness goals.
+
+        </p>
 
         <Link
           to="/workout"
           className="button button--green"
         >
 
-          Explore Live Workout
+          Get Started
 
-          <ArrowRight size={18} />
+          <ArrowRight
+            className="fo-icon--arrow"
+            aria-hidden="true"
+          />
 
         </Link>
 
       </section>
 
 
-      {/* =====================================
-          FOOTER
-      ===================================== */}
+      <section
+        className="fo-contact container"
+        id="contact"
+        aria-labelledby="contact-heading"
+      >
 
-      <footer className="site-footer">
+        <p className="section-kicker">
+          CONTACT
+        </p>
 
-        FitOrbit <span>♥</span>
+        <h2 id="contact-heading">
+          Get in touch.
+        </h2>
 
-        {" "}Smart Fitness · Better Nutrition · Healthier You
+        <p className="fo-section-description">
+          Questions, feedback or suggestions? Connect with us.
+        </p>
+
+        <div className="fo-contact-links">
+
+          <a
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fo-contact-link"
+          >
+            <Gmail size={24} />
+
+            Gmail
+          </a>
+
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fo-contact-link"
+          >
+            <LinkedIn size={24} />
+
+            LinkedIn
+          </a>
+
+        </div>
+
+      </section>
+
+
+
+
+      <footer className="fo-footer container">
+
+        <div className="fo-footer-brand">
+
+          <OrbitLogo size={27} aria-hidden="true" />
+
+          <strong>
+
+            Fit<span>Orbit</span>
+
+          </strong>
+
+        </div>
+
+        <p>
+
+          © 2026 FitOrbit
+
+        </p>
 
       </footer>
 
     </>
 
   );
+
 }

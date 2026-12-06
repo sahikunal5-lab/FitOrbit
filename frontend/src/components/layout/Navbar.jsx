@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -10,10 +9,11 @@ import {
 import { useSelector } from "react-redux";
 
 import {
-  Dumbbell,
   Menu,
   X,
 } from "lucide-react";
+
+import { OrbitLogo } from "../ui/Icons";
 
 import {
   selectUser,
@@ -24,9 +24,6 @@ import AccountMenu from "./AccountMenu";
 import ThemeToggle from "./ThemeToggle";
 
 
-// ==========================================
-// NAVIGATION LINKS
-// ==========================================
 
 const anchorLinks = [
   { label: "Features", href: "/#features" },
@@ -36,9 +33,7 @@ const anchorLinks = [
 ];
 
 
-// ==========================================
-// NAVBAR COMPONENT
-// ==========================================
+
 
 export default function Navbar() {
 
@@ -52,9 +47,6 @@ export default function Navbar() {
   const { pathname, hash, key } = useLocation();
 
 
-  // ==========================================
-  // HOMEPAGE SECTION SCROLLING
-  // ==========================================
 
   useEffect(() => {
 
@@ -84,7 +76,7 @@ export default function Navbar() {
       <div className="container navbar">
 
 
-        {/* FITORBIT LOGO */}
+       
 
         <Link
           className="brand"
@@ -93,9 +85,8 @@ export default function Navbar() {
           aria-label="FitOrbit home"
         >
 
-          <Dumbbell
-            size={34}
-            strokeWidth={2.7}
+          <OrbitLogo
+            className="fo-icon--logo"
             aria-hidden="true"
           />
 
@@ -106,7 +97,7 @@ export default function Navbar() {
         </Link>
 
 
-        {/* NAVIGATION CONTENT */}
+       
 
         <div
           id="primary-navigation"
@@ -129,7 +120,7 @@ export default function Navbar() {
             </NavLink>
 
 
-            {/* SPA SECTION NAVIGATION */}
+            
 
             {anchorLinks.map((item) => (
 
@@ -146,7 +137,6 @@ export default function Navbar() {
           </nav>
 
 
-          {/* GUEST AUTHENTICATION ACTIONS */}
 
           {status === "unauthenticated" && (
 
@@ -175,17 +165,16 @@ export default function Navbar() {
         </div>
 
 
-        {/* PERMANENT NAVBAR CONTROLS */}
+
 
         <div className="fo-navbar-controls">
 
 
-          {/* LIGHT / DARK MODE */}
+    
 
           <ThemeToggle />
 
 
-          {/* CHECKING SESSION */}
 
           {status === "loading" && (
 
@@ -199,7 +188,7 @@ export default function Navbar() {
           )}
 
 
-          {/* AUTHENTICATED PROFILE */}
+
 
           {status === "authenticated" && (
 
@@ -211,7 +200,7 @@ export default function Navbar() {
           )}
 
 
-          {/* MOBILE MENU BUTTON */}
+      
 
           <button
             type="button"

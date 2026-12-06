@@ -12,8 +12,6 @@ export default function GuestRoute() {
   const status = useSelector(selectAuthStatus);
 
 
-  // 1. Wait for session restoration
-
   if (status === "loading") {
     return (
       <main className="container">
@@ -23,14 +21,10 @@ export default function GuestRoute() {
   }
 
 
-  // 2. Redirect authenticated users
-
   if (status === "authenticated") {
     return <Navigate to="/" replace />;
   }
 
-
-  // 3. Allow unauthenticated users
 
   return <Outlet />;
 }

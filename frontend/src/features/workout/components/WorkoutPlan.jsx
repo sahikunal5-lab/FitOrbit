@@ -23,8 +23,6 @@ export default function WorkoutPlan({
   );
 
 
-  // Update individual workout configuration fields
-
   function updatePlan(field, value) {
 
     onChange((previousPlan) => ({
@@ -33,8 +31,6 @@ export default function WorkoutPlan({
     }));
   }
 
-
-  // Keep numeric values within allowed limits
 
   function normalizeNumber(value, min, max) {
 
@@ -55,8 +51,6 @@ export default function WorkoutPlan({
 
     <div className="workout-plan">
 
-      {/* Heading */}
-
       <div className="workout-plan-heading">
 
         <div className="workout-plan-icon">
@@ -74,11 +68,7 @@ export default function WorkoutPlan({
       </div>
 
 
-      {/* Workout Form */}
-
       <div className="workout-plan-grid">
-
-        {/* Exercise Selection */}
 
         <div className="workout-plan-field">
 
@@ -113,8 +103,6 @@ export default function WorkoutPlan({
 
         </div>
 
-
-        {/* Number of Sets */}
 
         <div className="workout-plan-field">
 
@@ -152,8 +140,6 @@ export default function WorkoutPlan({
 
         </div>
 
-
-        {/* Repetitions Per Set */}
 
         <div className="workout-plan-field">
 
@@ -193,8 +179,6 @@ export default function WorkoutPlan({
 
       </div>
 
-
-      {/* Workout Information */}
 
       <div className="workout-plan-summary">
 

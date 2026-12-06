@@ -18,7 +18,6 @@ export default function WorkoutCoach({
   sourceVersion,
 }) {
 
-  // Speak only red warnings.
   const priority = type === "error";
 
   const {

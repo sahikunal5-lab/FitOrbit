@@ -27,10 +27,6 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState("");
 
 
-  // ==========================================
-  // HANDLE EMAIL INPUT
-  // ==========================================
-
   function handleChange(event) {
 
     setEmail(event.target.value);
@@ -39,10 +35,6 @@ export default function ForgotPasswordPage() {
     setError("");
   }
 
-
-  // ==========================================
-  // HANDLE PASSWORD RESET REQUEST
-  // ==========================================
 
   async function handleSubmit(event) {
 
@@ -96,10 +88,6 @@ export default function ForgotPasswordPage() {
     }
   }
 
-
-  // ==========================================
-  // PAGE UI
-  // ==========================================
 
   return (
 

@@ -11,9 +11,9 @@ import {
 } from "../../services/authenticatedApi";
 
 
-// ==========================================
-// INITIAL STATE
-// ==========================================
+
+
+
 
 const initialState = {
 
@@ -30,9 +30,6 @@ const initialState = {
 };
 
 
-// ==========================================
-// ASYNC NUTRITION ANALYSIS
-// ==========================================
 
 export const fetchNutritionAnalysis = createAsyncThunk(
 
@@ -49,9 +46,7 @@ export const fetchNutritionAnalysis = createAsyncThunk(
         }
     ) => {
 
-        // ==================================
-        // CHECK CURRENT REQUEST
-        // ==================================
+
 
         const isCurrentRequest = () => {
 
@@ -72,9 +67,7 @@ export const fetchNutritionAnalysis = createAsyncThunk(
         };
 
 
-        // ==================================
-        // CALL AUTHENTICATED API
-        // ==================================
+
 
         try {
 
@@ -106,9 +99,7 @@ export const fetchNutritionAnalysis = createAsyncThunk(
     },
 
 
-    // ======================================
-    // PREVENT DUPLICATE REQUESTS
-    // ======================================
+  
 
     {
 
@@ -143,9 +134,6 @@ export const fetchNutritionAnalysis = createAsyncThunk(
 );
 
 
-// ==========================================
-// NUTRITION SCANNER SLICE
-// ==========================================
 
 const nutritionScannerSlice = createSlice({
 
@@ -156,9 +144,6 @@ const nutritionScannerSlice = createSlice({
     reducers: {
 
 
-        // ==================================
-        // CLEAR CACHED RESULT
-        // ==================================
 
         clearNutritionScanner(state) {
 
@@ -180,9 +165,7 @@ const nutritionScannerSlice = createSlice({
         builder
 
 
-            // ==============================
-            // AUTHENTICATION CHANGES
-            // ==============================
+            
 
             .addCase(authChanged, (state, action) => {
 
@@ -206,11 +189,6 @@ const nutritionScannerSlice = createSlice({
 
             })
 
-
-            // ==============================
-            // REQUEST PENDING
-            // ==============================
-
             .addCase(
 
                 fetchNutritionAnalysis.pending,
@@ -229,10 +207,7 @@ const nutritionScannerSlice = createSlice({
             )
 
 
-            // ==============================
-            // REQUEST SUCCESSFUL
-            // ==============================
-
+            
             .addCase(
 
                 fetchNutritionAnalysis.fulfilled,
@@ -242,8 +217,6 @@ const nutritionScannerSlice = createSlice({
                     const { userId } =
                         action.meta.arg;
 
-
-                    // Ignore outdated requests
 
                     if (
 
@@ -258,8 +231,6 @@ const nutritionScannerSlice = createSlice({
 
                     }
 
-
-                    // Store nutrition response
 
                     state.result = action.payload;
 
@@ -274,9 +245,7 @@ const nutritionScannerSlice = createSlice({
             )
 
 
-            // ==============================
-            // REQUEST FAILED
-            // ==============================
+            
 
             .addCase(
 
@@ -287,8 +256,6 @@ const nutritionScannerSlice = createSlice({
                     const { userId } =
                         action.meta.arg;
 
-
-                    // Ignore outdated requests
 
                     if (
 
@@ -303,8 +270,6 @@ const nutritionScannerSlice = createSlice({
 
                     }
 
-
-                    // Handle cancelled requests
 
                     if (action.meta.aborted) {
 
@@ -339,9 +304,7 @@ const nutritionScannerSlice = createSlice({
 });
 
 
-// ==========================================
-// EXPORT ACTIONS
-// ==========================================
+
 
 export const {
 
@@ -350,9 +313,7 @@ export const {
 } = nutritionScannerSlice.actions;
 
 
-// ==========================================
-// SELECTORS
-// ==========================================
+
 
 export const selectNutritionScanner = (state) =>
     state.nutritionScanner;
@@ -370,8 +331,6 @@ export const selectNutritionError = (state) =>
     state.nutritionScanner.error;
 
 
-// ==========================================
-// EXPORT REDUCER
-// ==========================================
+
 
 export default nutritionScannerSlice.reducer;

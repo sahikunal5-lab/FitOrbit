@@ -4,10 +4,6 @@ const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL;
 
 
-// ==========================================
-// AUTHENTICATED USER
-// ==========================================
-
 export async function fetchAuthenticatedUser() {
 
   if (!API_BASE_URL) {
@@ -66,10 +62,6 @@ export async function fetchAuthenticatedUser() {
 }
 
 
-// ==========================================
-// GET USER PROFILE
-// ==========================================
-
 export async function fetchMyProfile() {
 
   const token = await getAccessToken();
@@ -105,10 +97,6 @@ export async function fetchMyProfile() {
   return await response.json();
 }
 
-
-// ==========================================
-// FITNESS PROFILE REQUEST
-// ==========================================
 
 async function requestFitnessProfile(
   method,
@@ -160,8 +148,6 @@ async function requestFitnessProfile(
   }
 
 
-  // First-time users have no fitness profile.
-
   if (method === "GET" && response.status === 404) {
     return null;
   }
@@ -205,29 +191,17 @@ async function requestFitnessProfile(
 }
 
 
-// ==========================================
-// GET FITNESS PROFILE
-// ==========================================
-
 export async function fetchFitnessProfile() {
 
   return await requestFitnessProfile("GET");
 }
 
 
-// ==========================================
-// SAVE FITNESS PROFILE
-// ==========================================
-
 export async function saveFitnessProfile(data) {
 
   return await requestFitnessProfile("PUT", data);
 }
 
-
-// ==========================================
-// WORKOUT SESSION REQUEST
-// ==========================================
 
 async function requestWorkoutSession(
   method,
@@ -352,10 +326,6 @@ async function requestWorkoutSession(
 }
 
 
-// ==========================================
-// SAVE WORKOUT SESSION
-// ==========================================
-
 export async function saveWorkoutSession(workout) {
 
   return await requestWorkoutSession(
@@ -364,10 +334,6 @@ export async function saveWorkoutSession(workout) {
   );
 }
 
-
-// ==========================================
-// FETCH WORKOUT HISTORY
-// ==========================================
 
 export async function fetchWorkoutSessions(
   limit = 20,
@@ -383,10 +349,6 @@ export async function fetchWorkoutSessions(
 }
 
 
-// ==========================================
-// FETCH WORKOUT ANALYTICS — NEW
-// ==========================================
-
 export async function fetchWorkoutAnalytics(
   period = "week",
   sourceMode = "live",
@@ -395,8 +357,6 @@ export async function fetchWorkoutAnalytics(
   signal
 ) {
 
-  // 1. Verify backend URL.
-
   if (!API_BASE_URL) {
 
     throw new Error(
@@ -404,8 +364,6 @@ export async function fetchWorkoutAnalytics(
     );
   }
 
-
-  // 2. Get current Supabase access token.
 
   const token = await getAccessToken();
 
@@ -416,8 +374,6 @@ export async function fetchWorkoutAnalytics(
     );
   }
 
-
-  // 3. Prepare query parameters.
 
   const params = new URLSearchParams();
 
@@ -433,13 +389,9 @@ export async function fetchWorkoutAnalytics(
   }
 
 
-  // 4. Prepare API endpoint URL.
-
   const url =
     `${API_BASE_URL.replace(/\/+$/, "")}/api/v1/workout-analytics?${params.toString()}`;
 
-
-  // 5. Send authenticated GET request.
 
   let response;
 
@@ -460,8 +412,6 @@ export async function fetchWorkoutAnalytics(
 
   } catch (err) {
 
-    // Do not display errors for cancelled requests.
-
     if (signal?.aborted) {
       throw err;
     }
@@ -472,8 +422,6 @@ export async function fetchWorkoutAnalytics(
   }
 
 
-  // 6. Handle authentication errors.
-
   if (response.status === 401) {
 
     throw new Error(
@@ -481,8 +429,6 @@ export async function fetchWorkoutAnalytics(
     );
   }
 
-
-  // 7. Handle permission errors.
 
   if (response.status === 403) {
 
@@ -492,8 +438,6 @@ export async function fetchWorkoutAnalytics(
   }
 
 
-  // 8. Handle validation errors.
-
   if (response.status === 422) {
 
     throw new Error(
@@ -501,8 +445,6 @@ export async function fetchWorkoutAnalytics(
     );
   }
 
-
-  // 9. Handle other backend errors.
 
   if (!response.ok) {
 
@@ -512,30 +454,20 @@ export async function fetchWorkoutAnalytics(
   }
 
 
-  // 10. Return analytics response.
-
   return await response.json();
 }
 
-
-// ==========================================
-// FETCH WORKOUT ACHIEVEMENTS
-// ==========================================
 
 export async function fetchWorkoutAchievements(
   timezone = "UTC",
   signal
 ) {
 
-  // Verify backend configuration.
-
   if (!API_BASE_URL) {
     throw new Error(
       "Backend API URL is not configured."
     );
   }
-
-  // Get Supabase access token.
 
   const token = await getAccessToken();
 
@@ -545,16 +477,12 @@ export async function fetchWorkoutAchievements(
     );
   }
 
-  // Prepare query parameters.
-
   const params = new URLSearchParams();
 
   params.set("timezone", timezone);
 
   const url =
     `${API_BASE_URL.replace(/\/+$/, "")}/api/v1/workout-achievements?${params.toString()}`;
-
-  // Send authenticated request.
 
   let response;
 
@@ -585,15 +513,11 @@ export async function fetchWorkoutAchievements(
     );
   }
 
-  // Authentication error.
-
   if (response.status === 401) {
     throw new Error(
       "Your session has expired. Please sign in again."
     );
   }
-
-  // Permission error.
 
   if (response.status === 403) {
     throw new Error(
@@ -601,15 +525,11 @@ export async function fetchWorkoutAchievements(
     );
   }
 
-  // Validation error.
-
   if (response.status === 422) {
     throw new Error(
       "Invalid timezone."
     );
   }
-
-  // Other backend errors.
 
   if (!response.ok) {
     throw new Error(
@@ -617,15 +537,9 @@ export async function fetchWorkoutAchievements(
     );
   }
 
-  // Return achievements.
-
   return await response.json();
 }
 
-
-// ==========================================
-// GENERATE AI WORKOUT PLAN
-// ==========================================
 
 export async function generateWorkoutPlan(
     preferences,
@@ -642,9 +556,6 @@ export async function generateWorkoutPlan(
     if (!token) {
         throw new Error("Please login again.");
     }
-
-    // Do not send a request if the user has
-    // logged out or the cache was invalidated.
 
     if (signal.aborted || !isCurrentRequest()) {
         throw new Error("Workout request cancelled.");
@@ -685,10 +596,6 @@ export async function generateWorkoutPlan(
         );
     }
 
-
-    // ======================================
-    // HANDLE API ERRORS
-    // ======================================
 
     if (response.status === 401) {
 
@@ -742,10 +649,6 @@ export async function generateWorkoutPlan(
     }
 
 
-    // ======================================
-    // RETURN VALIDATED BACKEND RESPONSE
-    // ======================================
-
     return await response.json();
 }
 
@@ -757,10 +660,6 @@ export async function analyzeNutrition(
     isCurrentRequest
 ) {
 
-    // ======================================
-    // 1. VALIDATE API CONFIGURATION
-    // ======================================
-
     if (!API_BASE_URL) {
 
         throw new Error(
@@ -769,10 +668,6 @@ export async function analyzeNutrition(
 
     }
 
-
-    // ======================================
-    // 2. VALIDATE IMAGE
-    // ======================================
 
     if (!(image instanceof File) || image.size === 0) {
 
@@ -791,10 +686,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 3. VALIDATE FOOD WEIGHT
-    // ======================================
-
     if (
         !Number.isInteger(weightGrams) ||
         weightGrams < 1 ||
@@ -808,10 +699,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 4. GET SUPABASE ACCESS TOKEN
-    // ======================================
-
     const token = await getAccessToken();
 
     if (!token) {
@@ -823,10 +710,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 5. CHECK REQUEST STATUS
-    // ======================================
-
     if (signal.aborted || !isCurrentRequest()) {
 
         throw new Error(
@@ -835,10 +718,6 @@ export async function analyzeNutrition(
 
     }
 
-
-    // ======================================
-    // 6. PREPARE FORM DATA
-    // ======================================
 
     const formData = new FormData();
 
@@ -849,10 +728,6 @@ export async function analyzeNutrition(
         String(weightGrams)
     );
 
-
-    // ======================================
-    // 7. SEND API REQUEST
-    // ======================================
 
     let response;
 
@@ -895,10 +770,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 8. HANDLE AUTHENTICATION ERRORS
-    // ======================================
-
     if (response.status === 401) {
 
         throw new Error(
@@ -916,10 +787,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 9. HANDLE IMAGE SIZE ERROR
-    // ======================================
-
     if (response.status === 413) {
 
         throw new Error(
@@ -929,10 +796,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 10. HANDLE RATE LIMIT
-    // ======================================
-
     if (response.status === 429) {
 
         throw new Error(
@@ -941,10 +804,6 @@ export async function analyzeNutrition(
 
     }
 
-
-    // ======================================
-    // 11. HANDLE OTHER API ERRORS
-    // ======================================
 
     if (!response.ok) {
 
@@ -973,10 +832,6 @@ export async function analyzeNutrition(
     }
 
 
-    // ======================================
-    // 12. CHECK REQUEST IS STILL VALID
-    // ======================================
-
     if (signal.aborted || !isCurrentRequest()) {
 
         throw new Error(
@@ -985,10 +840,6 @@ export async function analyzeNutrition(
 
     }
 
-
-    // ======================================
-    // 13. RETURN NUTRITION RESPONSE
-    // ======================================
 
     return response.json();
 

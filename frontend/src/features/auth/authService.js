@@ -2,9 +2,7 @@
 import { supabase } from "../../lib/supabaseClient";
 
 
-// ==========================================
-// 1. REGISTER USER
-// ==========================================
+
 
 export async function signUp({
   name,
@@ -33,9 +31,6 @@ export async function signUp({
 }
 
 
-// ==========================================
-// 2. LOGIN USER
-// ==========================================
 
 export async function signIn({ email, password }) {
   const { data, error } =
@@ -52,9 +47,6 @@ export async function signIn({ email, password }) {
 }
 
 
-// ==========================================
-// 3. LOGOUT USER
-// ==========================================
 
 export async function signOut() {
   const { error } = await supabase.auth.signOut({
@@ -67,9 +59,7 @@ export async function signOut() {
 }
 
 
-// ==========================================
-// 4. GET CURRENT SESSION
-// ==========================================
+
 
 export async function getSession() {
   const { data, error } =
@@ -83,9 +73,7 @@ export async function getSession() {
 }
 
 
-// ==========================================
-// 5. GET ACCESS TOKEN
-// ==========================================
+
 
 export async function getAccessToken() {
   const session = await getSession();
@@ -95,7 +83,7 @@ export async function getAccessToken() {
 
 
 
-//6. SignUP Conformation
+
 
 export async function resendSignupConfirmation(email) {
   const { error } = await supabase.auth.resend({

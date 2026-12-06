@@ -10,10 +10,6 @@ import {
 } from "../../services/authenticatedApi";
 
 
-// ==========================================
-// INITIAL CACHE STATE
-// ==========================================
-
 const initialState = {
 
     userId: null,
@@ -31,10 +27,6 @@ const initialState = {
     requestId: null,
 };
 
-
-// ==========================================
-// CREATE FITNESS PROFILE CACHE KEY
-// ==========================================
 
 export function createProfileKey(profile) {
 
@@ -59,10 +51,6 @@ export function createProfileKey(profile) {
 }
 
 
-// ==========================================
-// ASYNC WORKOUT GENERATION
-// ==========================================
-
 export const fetchGeneratedWorkout = createAsyncThunk(
 
     "workoutGenerator/generate",
@@ -80,9 +68,6 @@ export const fetchGeneratedWorkout = createAsyncThunk(
 
         try {
 
-            // Check that the request still belongs
-            // to the current authenticated user.
-
             const isCurrentRequest = () => {
 
                 const cache =
@@ -95,8 +80,6 @@ export const fetchGeneratedWorkout = createAsyncThunk(
                 );
             };
 
-
-            // Call FastAPI workout generator endpoint.
 
             const plan = await generateWorkoutPlan(
 
@@ -120,8 +103,6 @@ export const fetchGeneratedWorkout = createAsyncThunk(
         }
     },
 
-
-    // Prevent duplicate or outdated requests.
 
     {
         condition: (
@@ -152,10 +133,6 @@ export const fetchGeneratedWorkout = createAsyncThunk(
 );
 
 
-// ==========================================
-// WORKOUT GENERATOR SLICE
-// ==========================================
-
 const workoutGeneratorSlice = createSlice({
 
     name: "workoutGenerator",
@@ -164,10 +141,6 @@ const workoutGeneratorSlice = createSlice({
 
     reducers: {
 
-
-        // ==================================
-        // SYNCHRONIZE FITNESS PROFILE
-        // ==================================
 
         syncWorkoutProfile: (state, action) => {
 
@@ -185,9 +158,6 @@ const workoutGeneratorSlice = createSlice({
                 createProfileKey(profile);
 
 
-            // Clear the cache if the saved
-            // fitness profile has changed.
-
             if (state.profileKey !== newProfileKey) {
 
                 return {
@@ -199,10 +169,6 @@ const workoutGeneratorSlice = createSlice({
         },
 
 
-        // ==================================
-        // INVALIDATE GENERATED WORKOUT
-        // ==================================
-
         invalidateWorkoutPlan: (state) => {
 
             return {
@@ -212,10 +178,6 @@ const workoutGeneratorSlice = createSlice({
             };
         },
 
-
-        // ==================================
-        // CLEAR GENERATED PLAN MANUALLY
-        // ==================================
 
         clearWorkoutGenerator: (state) => {
 
@@ -230,18 +192,10 @@ const workoutGeneratorSlice = createSlice({
     },
 
 
-    // ======================================
-    // ASYNC AND AUTHENTICATION ACTIONS
-    // ======================================
-
     extraReducers: (builder) => {
 
         builder
 
-
-            // ==============================
-            // AUTHENTICATION CHANGE
-            // ==============================
 
             .addCase(authChanged, (state, action) => {
 
@@ -263,10 +217,6 @@ const workoutGeneratorSlice = createSlice({
             })
 
 
-            // ==============================
-            // GENERATION STARTED
-            // ==============================
-
             .addCase(
                 fetchGeneratedWorkout.pending,
 
@@ -282,10 +232,6 @@ const workoutGeneratorSlice = createSlice({
             )
 
 
-            // ==============================
-            // GENERATION SUCCESSFUL
-            // ==============================
-
             .addCase(
                 fetchGeneratedWorkout.fulfilled,
 
@@ -297,9 +243,6 @@ const workoutGeneratorSlice = createSlice({
                         profileKey,
                     } = action.meta.arg;
 
-
-                    // Ignore old responses after
-                    // logout or cache invalidation.
 
                     if (
                         state.requestId !==
@@ -327,10 +270,6 @@ const workoutGeneratorSlice = createSlice({
                 }
             )
 
-
-            // ==============================
-            // GENERATION FAILED
-            // ==============================
 
             .addCase(
                 fetchGeneratedWorkout.rejected,
@@ -363,10 +302,6 @@ const workoutGeneratorSlice = createSlice({
 });
 
 
-// ==========================================
-// EXPORT ACTIONS
-// ==========================================
-
 export const {
 
     syncWorkoutProfile,
@@ -377,10 +312,6 @@ export const {
 
 } = workoutGeneratorSlice.actions;
 
-
-// ==========================================
-// EXPORT SELECTORS
-// ==========================================
 
 export const selectWorkoutGenerator = (state) =>
     state.workoutGenerator;
@@ -401,9 +332,5 @@ export const selectWorkoutStatus = (state) =>
 export const selectWorkoutError = (state) =>
     state.workoutGenerator.error;
 
-
-// ==========================================
-// EXPORT REDUCER
-// ==========================================
 
 export default workoutGeneratorSlice.reducer;

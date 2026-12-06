@@ -20,18 +20,10 @@ import ShoulderPressDetector from
 
 
 
-// ==========================================
-// PERFORMANCE CONFIGURATION
-// ==========================================
-
 const TARGET_FPS = 20;
 const FRAME_INTERVAL = 1000 / TARGET_FPS;
 const UI_UPDATE_INTERVAL = 250;
 
-
-// ==========================================
-// EXERCISE DETECTOR FACTORY
-// ==========================================
 
 function createExerciseDetector(exerciseId) {
 
@@ -54,10 +46,6 @@ function createExerciseDetector(exerciseId) {
   }
 }
 
-
-// ==========================================
-// POSE DETECTION HOOK
-// ==========================================
 
 export default function usePoseDetection({
   videoRef,
@@ -95,8 +83,6 @@ export default function usePoseDetection({
     const canvas = canvasRef.current;
 
 
-    // Create one detector per analysis session
-
     const detector =
       createExerciseDetector(exerciseId);
 
@@ -105,10 +91,6 @@ export default function usePoseDetection({
 
     clearPoseCanvas(canvas);
 
-
-    // ======================================
-    // RESET ANALYSIS WHEN VIDEO IS SEEKED
-    // ======================================
 
     function handleSeeking() {
 
@@ -147,10 +129,6 @@ export default function usePoseDetection({
     );
 
 
-    // ======================================
-    // PROCESS VIDEO FRAMES
-    // ======================================
-
     function detectPose() {
 
       if (cancelled || !poseLandmarker) {
@@ -176,8 +154,6 @@ export default function usePoseDetection({
           now - lastInferenceTime >= FRAME_INTERVAL
         ) {
 
-          // Handle backward playback jumps
-
           if (video.currentTime < lastVideoTime) {
 
             handleSeeking();
@@ -187,10 +163,6 @@ export default function usePoseDetection({
 
           lastInferenceTime = now;
 
-
-          // ================================
-          // MEDIAPIPE INFERENCE
-          // ================================
 
           const inferenceStart = performance.now();
 
@@ -211,20 +183,12 @@ export default function usePoseDetection({
             landmarks?.length ?? 0;
 
 
-          // ================================
-          // DRAW SKELETON OVER VIDEO
-          // ================================
-
           drawPoseSkeleton(
             canvas,
             video,
             landmarks
           );
 
-
-          // ================================
-          // EXERCISE ANALYSIS
-          // ================================
 
           const exerciseMetrics = detector
 
@@ -236,10 +200,6 @@ export default function usePoseDetection({
 
             : null;
 
-
-          // ================================
-          // UPDATE REACT UI
-          // ================================
 
           const currentReps =
             exerciseMetrics?.reps ?? 0;
@@ -314,10 +274,6 @@ export default function usePoseDetection({
         requestAnimationFrame(detectPose);
     }
 
-
-    // ======================================
-    // INITIALIZE MEDIAPIPE
-    // ======================================
 
     async function initialize() {
 
@@ -399,10 +355,6 @@ export default function usePoseDetection({
     initialize();
 
 
-    // ======================================
-    // CLEANUP
-    // ======================================
-
     return () => {
 
       cancelled = true;
@@ -439,10 +391,6 @@ export default function usePoseDetection({
     exerciseId,
   ]);
 
-
-  // ==========================================
-  // RETURN CURRENT ANALYSIS
-  // ==========================================
 
   const currentSnapshot =
 

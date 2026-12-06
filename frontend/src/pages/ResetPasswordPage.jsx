@@ -25,10 +25,6 @@ import {
   clearRecoveryMarker,
 } from "../features/auth/recoverySession";
 
-// ==========================================
-// RESET PASSWORD ERROR HANDLING
-// ==========================================
-
 function getResetErrorMessage(error) {
 
   switch (error?.code) {
@@ -65,15 +61,7 @@ function getResetErrorMessage(error) {
 }
 
 
-// ==========================================
-// RESET PASSWORD PAGE
-// ==========================================
-
 export default function ResetPasswordPage() {
-
-  // ==========================================
-  // 1. REDUX AUTHENTICATION STATE
-  // ==========================================
 
   const dispatch = useDispatch();
 
@@ -83,10 +71,6 @@ export default function ResetPasswordPage() {
     selectRecoveryActive
   );
 
-
-  // ==========================================
-  // 2. LOCAL FORM STATE
-  // ==========================================
 
   const [values, setValues] = useState({
     password: "",
@@ -106,10 +90,6 @@ export default function ResetPasswordPage() {
     useState("");
 
 
-  // ==========================================
-  // 3. CHECK RECOVERY URL ERRORS
-  // ==========================================
-
   const queryParams = new URLSearchParams(
     window.location.search
   );
@@ -125,10 +105,6 @@ export default function ResetPasswordPage() {
     hashParams.has("error_code");
 
 
-  // ==========================================
-  // 4. DETERMINE RECOVERY STATUS
-  // ==========================================
-
   const recoveryStatus = passwordUpdated
     ? "success"
     : hasLinkError
@@ -139,10 +115,6 @@ export default function ResetPasswordPage() {
           ? "checking"
           : "invalid";
 
-
-  // ==========================================
-  // 5. HANDLE INPUT CHANGES
-  // ==========================================
 
   function handleChange(event) {
 
@@ -157,10 +129,6 @@ export default function ResetPasswordPage() {
   }
 
 
-  // ==========================================
-  // 6. UPDATE USER PASSWORD
-  // ==========================================
-
   async function handleSubmit(event) {
 
     event.preventDefault();
@@ -172,8 +140,6 @@ export default function ResetPasswordPage() {
     setError("");
 
 
-    // Validate password length
-
     if (values.password.length < 8) {
 
       setError(
@@ -183,8 +149,6 @@ export default function ResetPasswordPage() {
       return;
     }
 
-
-    // Validate matching passwords
 
     if (
       values.password !== values.confirmPassword
@@ -196,31 +160,20 @@ export default function ResetPasswordPage() {
     }
 
 
-    // Start loading
-
     setLoading(true);
 
 
     try {
 
-      // Update password using Supabase Auth
-
       await updatePassword(values.password);
 
-      // Clear the temporary recovery marker
       clearRecoveryMarker();
-
-      // Preserve success message after logout
 
       setPasswordUpdated(true);
 
 
-      // Clear recovery state from Redux
-
       dispatch(recoveryFinished());
 
-
-      // Sign out the current browser session
 
       try {
 
@@ -241,12 +194,8 @@ export default function ResetPasswordPage() {
 
     } finally {
 
-      // Stop loading
-
       setLoading(false);
 
-
-      // Clear password fields
 
       setValues({
         password: "",
@@ -257,18 +206,10 @@ export default function ResetPasswordPage() {
   }
 
 
-  // ==========================================
-  // 7. PAGE UI
-  // ==========================================
-
   return (
 
     <main className="auth-layout container">
 
-
-      {/* =====================================
-          LEFT SIDE: EXISTING FITNESS DESIGN
-      ====================================== */}
 
       <div className="auth-aside">
 
@@ -283,15 +224,11 @@ export default function ResetPasswordPage() {
 
 
 
-        {/* Light Mode Image */}
-
         <img
           src="/images/hero-light.webp"
           alt="FitOrbit fitness companion"
           className="fo-auth-image fo-auth-image--light"
         />
-
-        {/* Dark Mode Image */}
 
         <img
           src="/images/hero-athlete.webp"
@@ -302,20 +239,12 @@ export default function ResetPasswordPage() {
       </div>
 
 
-      {/* =====================================
-          RIGHT SIDE: RESET PASSWORD
-      ====================================== */}
-
       <div className="auth-panel">
 
         <span className="auth-panel__icon">
           <LockKeyhole size={23} />
         </span>
 
-
-        {/* =====================================
-            CHECKING RECOVERY SESSION
-        ====================================== */}
 
         {recoveryStatus === "checking" && (
 
@@ -325,10 +254,6 @@ export default function ResetPasswordPage() {
 
         )}
 
-
-        {/* =====================================
-            INVALID OR EXPIRED LINK
-        ====================================== */}
 
         {recoveryStatus === "invalid" && (
 
@@ -360,10 +285,6 @@ export default function ResetPasswordPage() {
 
         )}
 
-
-        {/* =====================================
-            PASSWORD UPDATED SUCCESSFULLY
-        ====================================== */}
 
         {recoveryStatus === "success" && (
 
@@ -404,10 +325,6 @@ export default function ResetPasswordPage() {
         )}
 
 
-        {/* =====================================
-            RESET PASSWORD FORM
-        ====================================== */}
-
         {recoveryStatus === "ready" && (
 
           <>
@@ -430,8 +347,6 @@ export default function ResetPasswordPage() {
               aria-busy={loading}
             >
 
-
-              {/* NEW PASSWORD */}
 
               <label>
                 New password
@@ -475,8 +390,6 @@ export default function ResetPasswordPage() {
               </label>
 
 
-              {/* CONFIRM NEW PASSWORD */}
-
               <label>
                 Confirm new password
 
@@ -494,8 +407,6 @@ export default function ResetPasswordPage() {
               </label>
 
 
-              {/* UPDATE PASSWORD BUTTON */}
-
               <button
                 type="submit"
                 className="button button--green auth-submit"
@@ -510,8 +421,6 @@ export default function ResetPasswordPage() {
 
               </button>
 
-
-              {/* ERROR MESSAGE */}
 
               {error && (
 

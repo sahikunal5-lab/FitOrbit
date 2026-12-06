@@ -1,16 +1,6 @@
 import { useEffect, useState } from "react";
 
-import {
-    ChartNoAxesCombined,
-    Dumbbell,
-    Repeat,
-    Timer,
-    Target,
-    CalendarDays,
-    LoaderCircle,
-    TriangleAlert,
-    ClipboardList,
-} from "lucide-react";
+import { Icon } from "../components/ui/Icons";
 
 import {
     fetchWorkoutAnalytics,
@@ -28,10 +18,6 @@ import WorkoutAchievements from
 import "../styles/workout-analytics.css";
 
 
-// ==========================================
-// EXERCISE NAMES
-// ==========================================
-
 const exerciseNames = {
     biceps_curl: "Biceps Curl",
     squat: "Squat",
@@ -39,10 +25,6 @@ const exerciseNames = {
     shoulder_press: "Shoulder Press",
 };
 
-
-// ==========================================
-// FORMAT DURATION
-// ==========================================
 
 function formatDuration(totalSeconds) {
 
@@ -74,10 +56,6 @@ function formatDuration(totalSeconds) {
 }
 
 
-// ==========================================
-// FORMAT DATE
-// ==========================================
-
 function formatDate(value) {
 
     if (!value) {
@@ -94,12 +72,8 @@ function formatDate(value) {
 }
 
 
-// ==========================================
-// REUSABLE STATISTICS CARD
-// ==========================================
-
 function AnalyticsCard({
-    icon: Icon,
+    icon,
     label,
     value,
     description,
@@ -109,7 +83,7 @@ function AnalyticsCard({
         <div className="fo-analytics-card">
 
             <div className="fo-analytics-card-icon">
-                <Icon size={23} />
+                <Icon name={icon} size={42} className="fo-icon--analytics-card" />
             </div>
 
             <span>{label}</span>
@@ -123,15 +97,7 @@ function AnalyticsCard({
 }
 
 
-// ==========================================
-// WORKOUT ANALYTICS PAGE
-// ==========================================
-
 export default function WorkoutAnalyticsPage() {
-
-    // ==========================================
-    // FILTER STATE
-    // ==========================================
 
     const [period, setPeriod] = useState("week");
 
@@ -142,25 +108,13 @@ export default function WorkoutAnalyticsPage() {
     const [refreshCount, setRefreshCount] = useState(0);
 
 
-    // ==========================================
-    // API RESPONSE STATE
-    // ==========================================
-
     const [result, setResult] = useState(null);
 
-
-    // ==========================================
-    // USER TIMEZONE
-    // ==========================================
 
     const timezone =
         Intl.DateTimeFormat().resolvedOptions().timeZone ||
         "UTC";
 
-
-    // ==========================================
-    // IDENTIFY CURRENT REQUEST
-    // ==========================================
 
     const requestKey = [
         period,
@@ -176,10 +130,6 @@ export default function WorkoutAnalyticsPage() {
 
     const error = loading ? "" : result.error;
 
-
-    // ==========================================
-    // FETCH ANALYTICS DATA
-    // ==========================================
 
     useEffect(() => {
 
@@ -237,10 +187,6 @@ export default function WorkoutAnalyticsPage() {
     ]);
 
 
-    // ==========================================
-    // RETRY FAILED API REQUEST
-    // ==========================================
-
     function refreshAnalytics() {
 
         setRefreshCount(
@@ -248,10 +194,6 @@ export default function WorkoutAnalyticsPage() {
         );
     }
 
-
-    // ==========================================
-    // UPDATE DATE FILTER
-    // ==========================================
 
     function changePeriod(nextPeriod) {
 
@@ -264,10 +206,6 @@ export default function WorkoutAnalyticsPage() {
     }
 
 
-    // ==========================================
-    // UPDATE WORKOUT MODE
-    // ==========================================
-
     function changeSourceMode(nextMode) {
 
         if (nextMode === sourceMode) {
@@ -278,10 +216,6 @@ export default function WorkoutAnalyticsPage() {
         setSourceMode(nextMode);
     }
 
-
-    // ==========================================
-    // UPDATE EXERCISE FILTER
-    // ==========================================
 
     function changeExercise(nextExercise) {
 
@@ -294,24 +228,12 @@ export default function WorkoutAnalyticsPage() {
     }
 
 
-    // ==========================================
-    // WORKOUT SUMMARY
-    // ==========================================
-
     const summary = data?.summary;
 
-
-    // ==========================================
-    // USER INTERFACE
-    // ==========================================
 
     return (
 
         <section className="fo-analytics-page">
-
-            {/* =====================================
-                DASHBOARD HEADER
-            ===================================== */}
 
             <header className="fo-analytics-header">
 
@@ -319,7 +241,7 @@ export default function WorkoutAnalyticsPage() {
 
                     <div className="fo-analytics-heading-icon">
 
-                        <ChartNoAxesCombined size={30} />
+                        <Icon name="analytics" size={46} className="fo-icon--analytics-heading" />
 
                     </div>
 
@@ -338,13 +260,7 @@ export default function WorkoutAnalyticsPage() {
             </header>
 
 
-            {/* =====================================
-                ANALYTICS FILTERS
-            ===================================== */}
-
             <div className="fo-analytics-filters">
-
-                {/* Date Range Filters */}
 
                 <div
                     className="fo-analytics-periods"
@@ -387,8 +303,6 @@ export default function WorkoutAnalyticsPage() {
 
                 </div>
 
-
-                {/* Workout Mode and Exercise Filters */}
 
                 <div className="fo-analytics-selects">
 
@@ -460,13 +374,11 @@ export default function WorkoutAnalyticsPage() {
                 </div>
 
 
-                {/* Selected Date Range */}
-
                 {data && (
 
                     <div className="fo-analytics-date">
 
-                        <CalendarDays size={17} />
+                        <Icon name="calendar-days" size={24} className="fo-icon--analytics-date" />
 
                         <span>
 
@@ -485,10 +397,6 @@ export default function WorkoutAnalyticsPage() {
             </div>
 
 
-            {/* =====================================
-                LOADING STATE
-            ===================================== */}
-
             {loading && (
 
                 <div
@@ -496,10 +404,7 @@ export default function WorkoutAnalyticsPage() {
                     role="status"
                 >
 
-                    <LoaderCircle
-                        size={35}
-                        className="fo-analytics-spinner"
-                    />
+                    <Icon name="spinner" size={35} className="fo-analytics-spinner fo-icon--shared-spinner" />
 
                     <h3>Loading Analytics</h3>
 
@@ -512,10 +417,6 @@ export default function WorkoutAnalyticsPage() {
             )}
 
 
-            {/* =====================================
-                ERROR STATE
-            ===================================== */}
-
             {!loading && error && (
 
                 <div
@@ -523,7 +424,7 @@ export default function WorkoutAnalyticsPage() {
                     role="alert"
                 >
 
-                    <TriangleAlert size={36} />
+                    <Icon name="warning" size={44} className="fo-icon--analytics-state" />
 
                     <h3>Unable to Load Analytics</h3>
 
@@ -542,20 +443,14 @@ export default function WorkoutAnalyticsPage() {
             )}
 
 
-            {/* =====================================
-                ANALYTICS DATA
-            ===================================== */}
-
             {!loading && !error && summary && (
 
                 <>
 
-                    {/* Statistics Cards */}
-
                     <div className="fo-analytics-grid">
 
                         <AnalyticsCard
-                            icon={Dumbbell}
+                            icon="dumbbell"
                             label={
                                 sourceMode === "live"
                                     ? "Total Workouts"
@@ -568,7 +463,7 @@ export default function WorkoutAnalyticsPage() {
                         />
 
                         <AnalyticsCard
-                            icon={Repeat}
+                            icon="repeat"
                             label="Total Repetitions"
                             value={
                                 summary.total_reps.toLocaleString("en-IN")
@@ -577,7 +472,7 @@ export default function WorkoutAnalyticsPage() {
                         />
 
                         <AnalyticsCard
-                            icon={Timer}
+                            icon="timer"
                             label={
                                 sourceMode === "live"
                                     ? "Workout Duration"
@@ -592,20 +487,16 @@ export default function WorkoutAnalyticsPage() {
                         />
 
                         <AnalyticsCard
-                            icon={Target}
+                            icon="target"
                             label="Target Completion"
                             value={
                                 `${summary.completion_percentage}%`
                             }
-                            description="Repetition goals achieved across sessions"
+                            description="Progress toward workout targets"
                         />
 
                     </div>
 
-
-                    {/* =====================================
-                        INTERACTIVE WORKOUT CHARTS
-                    ===================================== */}
 
                     <WorkoutCharts
                         activity={data.activity}
@@ -614,10 +505,6 @@ export default function WorkoutAnalyticsPage() {
                         sourceMode={sourceMode}
                     />
 
-
-                    {/* =====================================
-                        EXERCISE PERFORMANCE
-                    ===================================== */}
 
                     <section className="fo-analytics-panel">
 
@@ -633,18 +520,16 @@ export default function WorkoutAnalyticsPage() {
 
                             </div>
 
-                            <Target size={24} />
+                            <Icon name="target" size={32} className="fo-icon--analytics-detail" />
 
                         </div>
 
-
-                        {/* Empty State */}
 
                         {data.exercise_stats.length === 0 && (
 
                             <div className="fo-analytics-empty">
 
-                                <ClipboardList size={38} />
+                                <Icon name="clipboard-list" size={44} className="fo-icon--analytics-state" />
 
                                 <h3>No Workouts Found</h3>
 
@@ -659,8 +544,6 @@ export default function WorkoutAnalyticsPage() {
                         )}
 
 
-                        {/* Individual Exercise Performance */}
-
                         {data.exercise_stats.map(exercise => (
 
                             <div
@@ -671,7 +554,7 @@ export default function WorkoutAnalyticsPage() {
                                 <div className="fo-analytics-exercise-heading">
 
                                     <div className="fo-analytics-exercise-icon">
-                                        <Dumbbell size={21} />
+                                        <Icon name="dumbbell" size={32} className="fo-icon--analytics-detail" />
                                     </div>
 
                                     <div className="fo-analytics-exercise-copy">
@@ -743,19 +626,11 @@ export default function WorkoutAnalyticsPage() {
             )}
 
 
-            {/* =====================================
-                WORKOUT ACHIEVEMENTS
-            ===================================== */}
-
             <WorkoutAchievements
                 key={`${timezone}-${refreshCount}`}
                 timezone={timezone}
             />
 
-
-            {/* =====================================
-                WORKOUT HISTORY
-            ===================================== */}
 
             <WorkoutHistory key={refreshCount} />
 

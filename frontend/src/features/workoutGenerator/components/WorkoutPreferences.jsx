@@ -1,593 +1,525 @@
 import { useState } from "react";
 
-import {
-  SlidersHorizontal,
-  Sparkles,
-  LoaderCircle,
-  TriangleAlert,
-  ShieldCheck,
-} from "lucide-react";
+import { Icon } from "../../../components/ui/Icons";
 
-
-// ==========================================
-// AVAILABLE OPTIONS
-// ==========================================
 
 const genderOptions = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-  { value: "other", label: "Other" },
-  {
-    value: "prefer_not_to_say",
-    label: "Prefer not to say",
-  },
+    { value: "male", label: "Male" },
+    { value: "female", label: "Female" },
+    { value: "other", label: "Other" },
+    {
+        value: "prefer_not_to_say",
+        label: "Prefer not to say",
+    },
 ];
 
 const equipmentOptions = [
-  { value: "full_gym", label: "Full Gym" },
-  { value: "dumbbells", label: "Dumbbells" },
-  {
-    value: "resistance_bands",
-    label: "Resistance Bands",
-  },
-  { value: "barbell", label: "Barbell" },
-  { value: "bodyweight", label: "Bodyweight" },
+    { value: "full_gym", label: "Full Gym" },
+    { value: "dumbbells", label: "Dumbbells" },
+    {
+        value: "resistance_bands",
+        label: "Resistance Bands",
+    },
+    { value: "barbell", label: "Barbell" },
+    { value: "bodyweight", label: "Bodyweight" },
 ];
 
 const limitationOptions = [
-  { value: "knee", label: "Knee" },
-  { value: "back", label: "Back" },
-  { value: "shoulder", label: "Shoulder" },
-  { value: "wrist", label: "Wrist" },
-  { value: "ankle", label: "Ankle" },
-  { value: "other", label: "Other" },
+    { value: "knee", label: "Knee" },
+    { value: "back", label: "Back" },
+    { value: "shoulder", label: "Shoulder" },
+    { value: "wrist", label: "Wrist" },
+    { value: "ankle", label: "Ankle" },
+    { value: "other", label: "Other" },
 ];
 
 const muscleOptions = [
-  { value: "full_body", label: "Full Body" },
-  { value: "chest", label: "Chest" },
-  { value: "back", label: "Back" },
-  { value: "shoulders", label: "Shoulders" },
-  { value: "arms", label: "Arms" },
-  { value: "legs", label: "Legs" },
-  { value: "core", label: "Core" },
+    { value: "full_body", label: "Full Body" },
+    { value: "chest", label: "Chest" },
+    { value: "back", label: "Back" },
+    { value: "shoulders", label: "Shoulders" },
+    { value: "arms", label: "Arms" },
+    { value: "legs", label: "Legs" },
+    { value: "core", label: "Core" },
 ];
 
 const defaultPreferences = {
-  gender: "prefer_not_to_say",
-  equipment: ["bodyweight"],
-  limitations: [],
-  limitation_details: "",
-  preferred_muscle_groups: ["full_body"],
-  days_per_week: 3,
-  duration_minutes: 30,
-  consent_to_ai_processing: false,
+    gender: "prefer_not_to_say",
+    equipment: ["bodyweight"],
+    limitations: [],
+    limitation_details: "",
+    preferred_muscle_groups: ["full_body"],
+    days_per_week: 3,
+    duration_minutes: 30,
+    consent_to_ai_processing: false,
 };
 
 
-// ==========================================
-// REUSABLE OPTION BUTTON
-// ==========================================
-
 function OptionButton({
-  label,
-  selected,
-  onClick,
+    label,
+    selected,
+    onClick,
 }) {
 
-  return (
+    return (
 
-    <button
-      type="button"
-      aria-pressed={selected}
-      className={
-        selected
-          ? "fo-generator-option selected"
-          : "fo-generator-option"
-      }
-      onClick={onClick}
-    >
+        <button
+            type="button"
+            aria-pressed={selected}
+            className={
+                selected
+                    ? "fo-generator-option selected"
+                    : "fo-generator-option"
+            }
+            onClick={onClick}
+        >
 
-      {label}
+            {label}
 
-    </button>
-  );
+        </button>
+    );
 }
 
 
-// ==========================================
-// WORKOUT PREFERENCES
-// ==========================================
-
 export default function WorkoutPreferences({
 
-  initialPreferences,
+    initialPreferences,
 
-  onGenerate,
+    onGenerate,
 
-  loading,
+    loading,
 
-  hasPlan,
+    hasPlan,
 
-  disabled = false,
+    disabled = false,
 
 }) {
 
-  const [preferences, setPreferences] = useState(() => ({
+    const [preferences, setPreferences] = useState(() => ({
 
-    ...defaultPreferences,
+        ...defaultPreferences,
 
-    ...initialPreferences,
+        ...initialPreferences,
 
-    consent_to_ai_processing: false,
-  }));
-
-
-  // ========================================
-  // UPDATE SINGLE FIELD
-  // ========================================
-
-  function updateField(field, value) {
-
-    setPreferences((previous) => ({
-
-      ...previous,
-
-      [field]: value,
+        consent_to_ai_processing: false,
     }));
-  }
 
 
-  // ========================================
-  // MULTIPLE OPTION SELECTION
-  // ========================================
+    function updateField(field, value) {
 
-  function toggleOption(field, value) {
+        setPreferences((previous) => ({
 
-    setPreferences((previous) => {
+            ...previous,
 
-      const current = previous[field];
-
-      let updated;
-
-      if (current.includes(value)) {
-
-        updated = current.filter(
-          (item) => item !== value
-        );
-
-      } else {
-
-        updated = [...current, value];
-      }
-
-      return {
-        ...previous,
-        [field]: updated,
-      };
-    });
-  }
-
-
-  // ========================================
-  // MUSCLE GROUP SELECTION
-  // ========================================
-
-  function toggleMuscle(value) {
-
-    setPreferences((previous) => {
-
-      let muscles =
-        previous.preferred_muscle_groups;
-
-      if (value === "full_body") {
-
-        muscles = ["full_body"];
-
-      } else if (muscles.includes(value)) {
-
-        muscles = muscles.filter(
-          (item) => item !== value
-        );
-
-      } else {
-
-        muscles = muscles.filter(
-          (item) => item !== "full_body"
-        );
-
-        muscles = [...muscles, value];
-      }
-
-      if (muscles.length === 0) {
-
-        muscles = ["full_body"];
-      }
-
-      return {
-        ...previous,
-        preferred_muscle_groups: muscles,
-      };
-    });
-  }
-
-
-  // ========================================
-  // FORM VALIDATION
-  // ========================================
-
-  const hasLimitations =
-    preferences.limitations.length > 0;
-
-  const canGenerate =
-
-    !loading &&
-
-    !disabled &&
-
-    !hasLimitations &&
-
-    preferences.equipment.length > 0 &&
-
-    preferences.preferred_muscle_groups.length > 0 &&
-
-    preferences.consent_to_ai_processing;
-
-
-  function handleSubmit(event) {
-
-    event.preventDefault();
-
-    if (!canGenerate) {
-      return;
+            [field]: value,
+        }));
     }
 
-    onGenerate(preferences);
-  }
+
+    function toggleOption(field, value) {
+
+        setPreferences((previous) => {
+
+            const current = previous[field];
+
+            let updated;
+
+            if (current.includes(value)) {
+
+                updated = current.filter(
+                    (item) => item !== value
+                );
+
+            } else {
+
+                updated = [...current, value];
+            }
+
+            return {
+                ...previous,
+                [field]: updated,
+            };
+        });
+    }
 
 
-  // ========================================
-  // UI
-  // ========================================
+    function toggleMuscle(value) {
 
-  return (
+        setPreferences((previous) => {
 
-    <section className="fo-generator-panel">
+            let muscles =
+                previous.preferred_muscle_groups;
 
-      <div className="fo-generator-panel-heading">
+            if (value === "full_body") {
 
-        <SlidersHorizontal size={22} />
+                muscles = ["full_body"];
 
-        <h2>Customize Your Workout</h2>
+            } else if (muscles.includes(value)) {
 
-      </div>
+                muscles = muscles.filter(
+                    (item) => item !== value
+                );
 
-      <p className="fo-generator-description">
+            } else {
 
-        Select your preferences to generate
-        a personalized weekly workout plan.
+                muscles = muscles.filter(
+                    (item) => item !== "full_body"
+                );
 
-      </p>
+                muscles = [...muscles, value];
+            }
 
-      <form onSubmit={handleSubmit}>
+            if (muscles.length === 0) {
 
-        <fieldset
-          className="fo-generator-fields"
-          disabled={loading || disabled}
-        >
+                muscles = ["full_body"];
+            }
 
-          {/* GENDER */}
-
-          <div className="fo-generator-field">
-
-            <h3>Gender (optional)</h3>
-
-            <div className="fo-generator-options">
-
-              {genderOptions.map((option) => (
-
-                <OptionButton
-                  key={option.value}
-                  label={option.label}
-                  selected={
-                    preferences.gender === option.value
-                  }
-                  onClick={() =>
-                    updateField("gender", option.value)
-                  }
-                />
-
-              ))}
-
-            </div>
-
-          </div>
+            return {
+                ...previous,
+                preferred_muscle_groups: muscles,
+            };
+        });
+    }
 
 
-          {/* AVAILABLE EQUIPMENT */}
+    const hasLimitations =
+        preferences.limitations.length > 0;
 
-          <div className="fo-generator-field">
+    const canGenerate =
 
-            <h3>Available Equipment</h3>
+        !loading &&
 
-            <p>Select all available equipment.</p>
+        !disabled &&
 
-            <div className="fo-generator-options">
+        !hasLimitations &&
 
-              {equipmentOptions.map((option) => (
+        preferences.equipment.length > 0 &&
 
-                <OptionButton
-                  key={option.value}
-                  label={option.label}
-                  selected={
-                    preferences.equipment.includes(
-                      option.value
-                    )
-                  }
-                  onClick={() =>
-                    toggleOption(
-                      "equipment",
-                      option.value
-                    )
-                  }
-                />
+        preferences.preferred_muscle_groups.length > 0 &&
 
-              ))}
-
-            </div>
-
-          </div>
+        preferences.consent_to_ai_processing;
 
 
-          {/* PHYSICAL LIMITATIONS */}
+    function handleSubmit(event) {
 
-          <div className="fo-generator-field">
+        event.preventDefault();
 
-            <h3>Injuries or Physical Limitations</h3>
+        if (!canGenerate) {
+            return;
+        }
 
-            <div className="fo-generator-options">
+        onGenerate(preferences);
+    }
 
-              <OptionButton
-                label="None"
-                selected={!hasLimitations}
-                onClick={() =>
-                  updateField("limitations", [])
-                }
-              />
 
-              {limitationOptions.map((option) => (
+    return (
 
-                <OptionButton
-                  key={option.value}
-                  label={option.label}
-                  selected={
-                    preferences.limitations.includes(
-                      option.value
-                    )
-                  }
-                  onClick={() =>
-                    toggleOption(
-                      "limitations",
-                      option.value
-                    )
-                  }
-                />
+        <section className="fo-generator-panel">
 
-              ))}
+            <div className="fo-generator-panel-heading">
+
+                <Icon name="sliders" className="fo-icon--generator-panel" />
+
+                <h2>Customize Your Workout</h2>
 
             </div>
 
-            {hasLimitations && (
+            <p className="fo-generator-description">
 
-              <div
-                className="fo-generator-warning"
-                role="alert"
-              >
-
-                <TriangleAlert size={20} />
-
-                <p>
-
-                  AI workout generation for reported
-                  injuries or physical limitations is
-                  not currently supported. Please consult
-                  a qualified healthcare or fitness
-                  professional.
-
-                </p>
-
-              </div>
-            )}
-
-          </div>
-
-
-          {/* PREFERRED MUSCLE GROUPS */}
-
-          <div className="fo-generator-field">
-
-            <h3>Preferred Muscle Groups</h3>
-
-            <p>
-
-              Select Full Body or individual
-              muscle groups.
+                Select your preferences to generate
+                a personalized weekly workout plan.
 
             </p>
 
-            <div className="fo-generator-options">
+            <form onSubmit={handleSubmit}>
 
-              {muscleOptions.map((option) => (
+                <fieldset
+                    className="fo-generator-fields"
+                    disabled={loading || disabled}
+                >
 
-                <OptionButton
-                  key={option.value}
-                  label={option.label}
-                  selected={
-                    preferences
-                      .preferred_muscle_groups
-                      .includes(option.value)
-                  }
-                  onClick={() =>
-                    toggleMuscle(option.value)
-                  }
-                />
+                    <div className="fo-generator-field">
 
-              ))}
+                        <h3>Gender (optional)</h3>
 
-            </div>
+                        <div className="fo-generator-options">
 
-          </div>
+                            {genderOptions.map((option) => (
 
+                                <OptionButton
+                                    key={option.value}
+                                    label={option.label}
+                                    selected={
+                                        preferences.gender === option.value
+                                    }
+                                    onClick={() =>
+                                        updateField("gender", option.value)
+                                    }
+                                />
 
-          {/* TRAINING DAYS */}
+                            ))}
 
-          <div className="fo-generator-field">
+                        </div>
 
-            <h3>Workout Days per Week</h3>
-
-            <div className="fo-generator-days">
-
-              {[1, 2, 3, 4, 5, 6].map((day) => (
-
-                <OptionButton
-                  key={day}
-                  label={day}
-                  selected={
-                    preferences.days_per_week === day
-                  }
-                  onClick={() =>
-                    updateField("days_per_week", day)
-                  }
-                />
-
-              ))}
-
-            </div>
-
-            <p>
-
-              {preferences.days_per_week} training days
-              {" · "}
-              {7 - preferences.days_per_week} rest days
-
-            </p>
-
-          </div>
+                    </div>
 
 
-          {/* WORKOUT DURATION */}
+                    <div className="fo-generator-field">
 
-          <div className="fo-generator-field">
+                        <h3>Available Equipment</h3>
 
-            <h3>Duration per Session</h3>
+                        <p>Select all available equipment.</p>
 
-            <div className="fo-generator-options">
+                        <div className="fo-generator-options">
 
-              {[15, 30, 45, 60, 90].map((minutes) => (
+                            {equipmentOptions.map((option) => (
 
-                <OptionButton
-                  key={minutes}
-                  label={`${minutes} min`}
-                  selected={
-                    preferences.duration_minutes
-                    === minutes
-                  }
-                  onClick={() =>
-                    updateField(
-                      "duration_minutes",
-                      minutes
-                    )
-                  }
-                />
+                                <OptionButton
+                                    key={option.value}
+                                    label={option.label}
+                                    selected={
+                                        preferences.equipment.includes(
+                                            option.value
+                                        )
+                                    }
+                                    onClick={() =>
+                                        toggleOption(
+                                            "equipment",
+                                            option.value
+                                        )
+                                    }
+                                />
 
-              ))}
+                            ))}
 
-            </div>
+                        </div>
 
-          </div>
-
-
-          {/* AI PROCESSING CONSENT */}
-
-          <label className="fo-generator-consent">
-
-            <input
-              type="checkbox"
-              checked={
-                preferences.consent_to_ai_processing
-              }
-              onChange={(event) =>
-                updateField(
-                  "consent_to_ai_processing",
-                  event.target.checked
-                )
-              }
-            />
-
-            <span>
-
-              I agree to send relevant fitness
-              information and workout preferences
-              to Groq for AI workout generation.
-
-            </span>
-
-          </label>
-
-        </fieldset>
+                    </div>
 
 
-        {/* GENERATE BUTTON */}
+                    <div className="fo-generator-field">
 
-        <button
-          type="submit"
-          className="fo-generator-submit"
-          disabled={!canGenerate}
-        >
+                        <h3>Injuries or Physical Limitations</h3>
 
-          {loading ? (
+                        <div className="fo-generator-options">
 
-            <>
+                            <OptionButton
+                                label="None"
+                                selected={!hasLimitations}
+                                onClick={() =>
+                                    updateField("limitations", [])
+                                }
+                            />
 
-              <LoaderCircle
-                className="fo-generator-spinner"
-                size={21}
-              />
+                            {limitationOptions.map((option) => (
 
-              Generating Your Workout...
+                                <OptionButton
+                                    key={option.value}
+                                    label={option.label}
+                                    selected={
+                                        preferences.limitations.includes(
+                                            option.value
+                                        )
+                                    }
+                                    onClick={() =>
+                                        toggleOption(
+                                            "limitations",
+                                            option.value
+                                        )
+                                    }
+                                />
 
-            </>
+                            ))}
 
-          ) : (
+                        </div>
 
-            <>
+                        {hasLimitations && (
 
-              <Sparkles size={21} />
+                            <div
+                                className="fo-generator-warning"
+                                role="alert"
+                            >
 
-              {hasPlan
-                ? "Generate New Workout Plan"
-                : "Generate Workout Plan"}
+                                <Icon name="warning" className="fo-icon--generator-inline" />
 
-            </>
-          )}
+                                <p>
 
-        </button>
+                                    AI workout generation for reported
+                                    injuries or physical limitations is
+                                    not currently supported. Please consult
+                                    a qualified healthcare or fitness
+                                    professional.
 
-        <div className="fo-generator-privacy">
+                                </p>
 
-          <ShieldCheck size={16} />
+                            </div>
+                        )}
 
-          <span>
+                    </div>
 
-            Your generated plan is temporarily
-            retained in this browser tab's memory.
 
-          </span>
+                    <div className="fo-generator-field">
 
-        </div>
+                        <h3>Preferred Muscle Groups</h3>
 
-      </form>
+                        <p>
 
-    </section>
-  );
+                            Select Full Body or individual
+                            muscle groups.
+
+                        </p>
+
+                        <div className="fo-generator-options">
+
+                            {muscleOptions.map((option) => (
+
+                                <OptionButton
+                                    key={option.value}
+                                    label={option.label}
+                                    selected={
+                                        preferences
+                                            .preferred_muscle_groups
+                                            .includes(option.value)
+                                    }
+                                    onClick={() =>
+                                        toggleMuscle(option.value)
+                                    }
+                                />
+
+                            ))}
+
+                        </div>
+
+                    </div>
+
+
+                    <div className="fo-generator-field">
+
+                        <h3>Workout Days per Week</h3>
+
+                        <div className="fo-generator-days">
+
+                            {[1, 2, 3, 4, 5, 6].map((day) => (
+
+                                <OptionButton
+                                    key={day}
+                                    label={day}
+                                    selected={
+                                        preferences.days_per_week === day
+                                    }
+                                    onClick={() =>
+                                        updateField("days_per_week", day)
+                                    }
+                                />
+
+                            ))}
+
+                        </div>
+
+                        <p>
+
+                            {preferences.days_per_week} training days
+                            {" · "}
+                            {7 - preferences.days_per_week} rest days
+
+                        </p>
+
+                    </div>
+
+
+                    <div className="fo-generator-field">
+
+                        <h3>Duration per Session</h3>
+
+                        <div className="fo-generator-options">
+
+                            {[15, 30, 45, 60, 90].map((minutes) => (
+
+                                <OptionButton
+                                    key={minutes}
+                                    label={`${minutes} min`}
+                                    selected={
+                                        preferences.duration_minutes
+                                        === minutes
+                                    }
+                                    onClick={() =>
+                                        updateField(
+                                            "duration_minutes",
+                                            minutes
+                                        )
+                                    }
+                                />
+
+                            ))}
+
+                        </div>
+
+                    </div>
+
+
+                    <label className="fo-generator-consent">
+
+                        <input
+                            type="checkbox"
+                            checked={
+                                preferences.consent_to_ai_processing
+                            }
+                            onChange={(event) =>
+                                updateField(
+                                    "consent_to_ai_processing",
+                                    event.target.checked
+                                )
+                            }
+                        />
+
+                        <span>
+
+                            I agree to send relevant fitness
+                            information and workout preferences
+                            for AI workout generation.
+
+                        </span>
+
+                    </label>
+
+                </fieldset>
+
+
+                <button
+                    type="submit"
+                    className="fo-generator-submit"
+                    disabled={!canGenerate}
+                >
+
+                    {loading ? (
+
+                        <>
+
+                            <Icon name="spinner" className="fo-icon--generator-button fo-icon--generator-spinner fo-generator-spinner" />
+
+                            Generating Your Workout...
+
+                        </>
+
+                    ) : (
+
+                        <>
+
+                            <Icon name="sparkles" className="fo-icon--generator-button" />
+
+                            {hasPlan
+                                ? "Generate New Workout Plan"
+                                : "Generate Workout Plan"}
+
+                        </>
+                    )}
+
+                </button>
+
+
+
+            </form>
+
+        </section>
+    );
 }

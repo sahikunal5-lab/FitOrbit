@@ -1,5 +1,3 @@
-/* FitOrbit | Account popup, fitness preferences and viewport-safe scrolling. */
-
 .fv-account-wrapper {
   position: relative;
   display: inline-flex;
@@ -502,7 +500,6 @@
   flex-shrink: 0;
 }
 
-/* Optional portal account UI and profile photo. */
 .fv-account-top {
   display: flex;
   align-items: center;

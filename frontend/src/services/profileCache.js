@@ -7,10 +7,6 @@ import {
 
 
 
-// ==========================================
-// CACHE CONFIGURATION
-// ==========================================
-
 const CACHE_DURATION = 5 * 60 * 1000;
 
 const accountCache = new Map();
@@ -21,10 +17,6 @@ const fitnessRequests = new Map();
 
 let cacheVersion = 0;
 
-
-// ==========================================
-// SHARED CACHE HELPER
-// ==========================================
 
 function getCachedData(
   userId,
@@ -41,8 +33,6 @@ function getCachedData(
   }
 
 
-  // 1. Return fresh cached data
-
   const entry = cache.get(userId);
 
   if (entry && entry.expiresAt > Date.now()) {
@@ -50,26 +40,18 @@ function getCachedData(
   }
 
 
-  // 2. Reuse an existing pending request
-
   if (pendingRequests.has(userId)) {
     return pendingRequests.get(userId);
   }
 
 
-  // 3. Store current cache version
-
   const version = cacheVersion;
 
-
-  // 4. Fetch fresh data
 
   const request = (async () => {
 
     const data = await fetcher();
 
-
-    // Prevent cross-user data exposure
 
     if (
       data &&
@@ -79,17 +61,12 @@ function getCachedData(
     }
 
 
-    // Reject results from an old session
-
     if (version !== cacheVersion) {
       throw new Error(
         "Session changed. Please try again."
       );
     }
 
-
-    // Prevent old GET requests from
-    // overwriting newly saved preferences
 
     if (pendingRequests.get(userId) !== request) {
 
@@ -105,8 +82,6 @@ function getCachedData(
     }
 
 
-    // Store fresh data
-
     cache.set(userId, {
       data,
       expiresAt: Date.now() + CACHE_DURATION,
@@ -117,12 +92,8 @@ function getCachedData(
   })();
 
 
-  // 5. Register pending request
-
   pendingRequests.set(userId, request);
 
-
-  // 6. Cleanup completed request
 
   request.finally(() => {
 
@@ -135,10 +106,6 @@ function getCachedData(
   return request;
 }
 
-
-// ==========================================
-// ACCOUNT PROFILE CACHE
-// ==========================================
 
 export function getCachedAccountProfile(userId) {
 
@@ -153,10 +120,6 @@ export function getCachedAccountProfile(userId) {
 }
 
 
-// ==========================================
-// FITNESS PREFERENCES CACHE
-// ==========================================
-
 export function getCachedFitnessProfile(userId) {
 
   return getCachedData(
@@ -170,10 +133,6 @@ export function getCachedFitnessProfile(userId) {
 }
 
 
-// ==========================================
-// SAVE FITNESS PREFERENCES
-// ==========================================
-
 export async function saveCachedFitnessProfile(
   userId,
   payload
@@ -186,19 +145,13 @@ export async function saveCachedFitnessProfile(
   const version = cacheVersion;
 
 
-  // Save updated preferences to backend
-
   const saved = await saveFitnessProfile(payload);
 
-
-  // Validate profile ownership
 
   if (String(saved?.user_id) !== String(userId)) {
     throw new Error("Profile identity mismatch.");
   }
 
-
-  // Reject results from an old session
 
   if (version !== cacheVersion) {
     throw new Error(
@@ -207,12 +160,8 @@ export async function saveCachedFitnessProfile(
   }
 
 
-  // Invalidate any older pending GET request
-
   fitnessRequests.delete(userId);
 
-
-  // Update cache with latest saved data
 
   fitnessCache.set(userId, {
     data: saved,
@@ -222,10 +171,6 @@ export async function saveCachedFitnessProfile(
   return saved;
 }
 
-
-// ==========================================
-// CLEAR PROFILE CACHES
-// ==========================================
 
 export function clearProfileCaches() {
 

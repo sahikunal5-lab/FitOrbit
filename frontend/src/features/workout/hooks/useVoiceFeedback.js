@@ -8,8 +8,6 @@ import {
 const COOLDOWN = 2000;
 const STABILITY_DELAY = 200;
 
-// Select local English voice.
-// Prefer Indian English.
 function getLocalVoice() {
   const voices = window.speechSynthesis
     .getVoices()
@@ -67,10 +65,6 @@ export default function useVoiceFeedback({
     "speechSynthesis" in window &&
     "SpeechSynthesisUtterance" in window;
 
-  // ==========================================
-  // STOP SPEECH
-  // ==========================================
-
   const stop = useCallback(() => {
     if (!supported || !utteranceRef.current) return;
 
@@ -78,10 +72,6 @@ export default function useVoiceFeedback({
     window.speechSynthesis.cancel();
 
   }, [supported]);
-
-  // ==========================================
-  // RESET SPEECH
-  // ==========================================
 
   const reset = useCallback(() => {
     stop();
@@ -93,10 +83,6 @@ export default function useVoiceFeedback({
     };
 
   }, [stop]);
-
-  // ==========================================
-  // LOAD LOCAL VOICES
-  // ==========================================
 
   useEffect(() => {
     if (!supported) return;
@@ -115,10 +101,6 @@ export default function useVoiceFeedback({
     };
 
   }, [supported, stop]);
-
-  // ==========================================
-  // LIVE CAMERA AND VIDEO PLAYBACK
-  // ==========================================
 
   useEffect(() => {
     const video = videoRef?.current;
@@ -183,14 +165,9 @@ export default function useVoiceFeedback({
 
   }, [active, videoRef, sourceVersion, reset]);
 
-  // ==========================================
-  // TEXT TO SPEECH
-  // ==========================================
-
   const speak = useCallback(
     (text, important) => {
 
-      // Speak only red warnings.
       if (!important) return;
 
       if (
@@ -206,7 +183,6 @@ export default function useVoiceFeedback({
 
       const localVoice = getLocalVoice();
 
-      // Never use a cloud voice.
       if (!localVoice) {
         enabledRef.current = false;
         setEnabled(false);
@@ -262,13 +238,8 @@ export default function useVoiceFeedback({
     [supported, active, videoRef, stop, reset]
   );
 
-  // ==========================================
-  // SPEAK ONLY DIFFERENT RED WARNINGS
-  // ==========================================
-
   useEffect(() => {
 
-    // Green and waiting feedback remain silent.
     if (!priority) {
       stop();
 
@@ -292,7 +263,6 @@ export default function useVoiceFeedback({
 
     const previous = lastSpeech.current;
 
-    // Prevent repeated warnings.
     if (previous.message === message) return;
 
     const urgent = priority && !previous.priority;
@@ -327,10 +297,6 @@ export default function useVoiceFeedback({
     stop,
   ]);
 
-  // ==========================================
-  // VOICE ON / OFF
-  // ==========================================
-
   function toggleVoice() {
 
     if (enabledRef.current) {
@@ -349,7 +315,6 @@ export default function useVoiceFeedback({
     enabledRef.current = true;
     setEnabled(true);
 
-    // Only speaks if the current feedback is red.
     speak(message, priority);
   }
 

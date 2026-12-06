@@ -11,16 +11,8 @@ import {
 } from "react-router-dom";
 
 
-// ==========================================
-// LAYOUT
-// ==========================================
-
 import Navbar from "./components/layout/Navbar";
 
-
-// ==========================================
-// EAGER LOADED PAGES
-// ==========================================
 
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -31,17 +23,9 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AuthCheckPage from "./pages/AuthCheckPage";
 
 
-// ==========================================
-// ROUTE PROTECTION
-// ==========================================
-
 import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
 
-
-// ==========================================
-// LAZY LOADED FEATURE PAGES
-// ==========================================
 
 const LiveWorkoutPage = lazy(
   () => import("./pages/LiveWorkoutPage")
@@ -59,10 +43,6 @@ const NutritionScannerPage = lazy(
   () => import("./pages/NutritionScannerPage")
 );
 
-
-// ==========================================
-// PAGE LOADING FALLBACK
-// ==========================================
 
 function PageLoader() {
 
@@ -89,10 +69,6 @@ function PageLoader() {
 }
 
 
-// ==========================================
-// MAIN APPLICATION
-// ==========================================
-
 export default function App() {
 
   return (
@@ -105,10 +81,6 @@ export default function App() {
 
         <Routes>
 
-          {/* =====================================
-              1. PUBLIC ROUTES
-          ====================================== */}
-
           <Route
             path="/"
             element={<HomePage />}
@@ -119,10 +91,6 @@ export default function App() {
             element={<ResetPasswordPage />}
           />
 
-
-          {/* =====================================
-              2. GUEST ROUTES
-          ====================================== */}
 
           <Route element={<GuestRoute />}>
 
@@ -144,13 +112,7 @@ export default function App() {
           </Route>
 
 
-          {/* =====================================
-              3. PROTECTED ROUTES
-          ====================================== */}
-
           <Route element={<ProtectedRoute />}>
-
-            {/* Live Workout */}
 
             <Route
               path="/workout"
@@ -158,15 +120,11 @@ export default function App() {
             />
 
 
-            {/* Workout Analytics */}
-
             <Route
               path="/features/workout-analytics"
               element={<WorkoutAnalyticsPage />}
             />
 
-
-            {/* AI Workout Generator */}
 
             <Route
               path="/features/workout-generator"
@@ -174,15 +132,11 @@ export default function App() {
             />
 
 
-            {/* AI Nutrition Scanner */}
-
             <Route
               path="/features/nutrition-scanner"
               element={<NutritionScannerPage />}
             />
 
-
-            {/* Authentication Check */}
 
             <Route
               path="/auth-check"
@@ -191,10 +145,6 @@ export default function App() {
 
           </Route>
 
-
-          {/* =====================================
-              4. FALLBACK ROUTE
-          ====================================== */}
 
           <Route
             path="*"

@@ -20,10 +20,6 @@ import {
 import "../../../styles/workout-summary.css";
 
 
-// ==========================================
-// EXERCISE NAMES
-// ==========================================
-
 const exerciseNames = {
   biceps_curl: "Biceps Curl",
   squat: "Squat",
@@ -31,10 +27,6 @@ const exerciseNames = {
   shoulder_press: "Shoulder Press",
 };
 
-
-// ==========================================
-// FORMAT DURATION
-// ==========================================
 
 function formatDuration(duration) {
 
@@ -49,10 +41,6 @@ function formatDuration(duration) {
 }
 
 
-// ==========================================
-// WORKOUT SUMMARY COMPONENT
-// ==========================================
-
 export default function WorkoutSummary({
   summary,
   onClose,
@@ -64,10 +52,6 @@ export default function WorkoutSummary({
 
   const savingRef = useRef(false);
 
-
-  // ==========================================
-  // WORKOUT STATISTICS
-  // ==========================================
 
   const targetReps =
     summary.target_sets *
@@ -120,10 +104,6 @@ export default function WorkoutSummary({
   });
 
 
-  // ==========================================
-  // SAVE WORKOUT TO SUPABASE
-  // ==========================================
-
   async function handleSaveWorkout() {
 
     if (savingRef.current || saved) {
@@ -156,15 +136,9 @@ export default function WorkoutSummary({
   }
 
 
-  // ==========================================
-  // USER INTERFACE
-  // ==========================================
-
   return (
 
     <section className="fo-workout-summary">
-
-      {/* Summary Header */}
 
       <div className="fo-summary-header">
 
@@ -205,8 +179,6 @@ export default function WorkoutSummary({
       </div>
 
 
-      {/* Workout Completion */}
-
       <div className="fo-summary-completion">
 
         <div className="fo-summary-completion-copy">
@@ -231,8 +203,6 @@ export default function WorkoutSummary({
 
         </div>
 
-
-        {/* Circular Progress */}
 
         <div
 
@@ -260,8 +230,6 @@ export default function WorkoutSummary({
 
       </div>
 
-
-      {/* Workout Statistics */}
 
       <div className="fo-summary-grid">
 
@@ -321,8 +289,6 @@ export default function WorkoutSummary({
       </div>
 
 
-      {/* Workout Date */}
-
       <div className="fo-summary-date">
 
         <span>
@@ -338,8 +304,6 @@ export default function WorkoutSummary({
       </div>
 
 
-      {/* Error Message */}
-
       {error && (
 
         <p
@@ -353,8 +317,6 @@ export default function WorkoutSummary({
 
       )}
 
-
-      {/* Success Message */}
 
       {saved && (
 
@@ -371,8 +333,6 @@ export default function WorkoutSummary({
 
       )}
 
-
-      {/* Action Buttons */}
 
       <div className="fo-summary-actions">
 
@@ -435,17 +395,9 @@ export default function WorkoutSummary({
       </div>
 
 
-      {/* Privacy Information */}
+      
 
-      <p className="fo-summary-privacy">
-
-        <ShieldCheck size={16} />
-
-        Only workout statistics are saved.
-        Your videos stay on your device.
-
-      </p>
-
+      
     </section>
 
   );

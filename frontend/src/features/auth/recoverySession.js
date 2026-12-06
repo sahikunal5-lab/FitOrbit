@@ -1,13 +1,9 @@
 
 const RECOVERY_KEY = "fitverse_recovery_context";
 
-// Maximum time we preserve the recovery UI marker
 const RECOVERY_WINDOW_MS = 30 * 60 * 1000;
 
 
-// ==========================================
-// SAVE RECOVERY MARKER
-// ==========================================
 
 export function saveRecoveryMarker(userId) {
 
@@ -29,9 +25,7 @@ export function saveRecoveryMarker(userId) {
 }
 
 
-// ==========================================
-// VALIDATE RECOVERY MARKER
-// ==========================================
+
 
 export function hasValidRecoveryMarker(userId) {
 
@@ -67,15 +61,11 @@ export function hasValidRecoveryMarker(userId) {
 }
 
 
-// ==========================================
-// CLEAR RECOVERY MARKER
-// ==========================================
 
 export function clearRecoveryMarker() {
 
   try {
     window.sessionStorage.removeItem(RECOVERY_KEY);
   } catch {
-    // Nothing else is required here.
   }
 }

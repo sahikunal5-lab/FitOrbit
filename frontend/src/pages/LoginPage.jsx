@@ -14,8 +14,6 @@ export default function LoginPage() {
   const status = useSelector(selectAuthStatus);
 
 
-  // 1. Wait until Supabase restores the session
-
   if (status === "loading") {
 
     return (
@@ -27,16 +25,12 @@ export default function LoginPage() {
   }
 
 
-  // 2. Redirect authenticated users to homepage
-
   if (status === "authenticated") {
 
     return <Navigate to="/" replace />;
 
   }
 
-
-  // 3. Display login form for unauthenticated users
 
   return <AuthForm mode="login" />;
 

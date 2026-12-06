@@ -1,4 +1,3 @@
-/* FitOrbit | Single stylesheet entry point. Import only this file from main.jsx. */
 @import "./theme.css";
 @import "./base.css";
 @import "./navbar.css";

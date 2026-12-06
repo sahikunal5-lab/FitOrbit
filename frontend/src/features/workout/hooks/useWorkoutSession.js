@@ -9,10 +9,6 @@ export default function useWorkoutSession() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
 
-  // ==========================================
-  // CALCULATE WORKOUT DURATION
-  // ==========================================
-
   function getDuration(session) {
 
     let totalTime = session.accumulatedTime;
@@ -26,15 +22,9 @@ export default function useWorkoutSession() {
   }
 
 
-  // ==========================================
-  // START OR RESUME WORKOUT SESSION
-  // ==========================================
-
   function startSession(plan, mode) {
 
     const session = sessionRef.current;
-
-    // Resume an existing paused session.
 
     if (session !== null) {
 
@@ -45,8 +35,6 @@ export default function useWorkoutSession() {
 
       return;
     }
-
-    // Start a new workout session.
 
     sessionRef.current = {
       exercise_id: plan.exerciseId,
@@ -64,10 +52,6 @@ export default function useWorkoutSession() {
   }
 
 
-  // ==========================================
-  // PAUSE WORKOUT TIMER
-  // ==========================================
-
   function pauseSession() {
 
     const session = sessionRef.current;
@@ -84,10 +68,6 @@ export default function useWorkoutSession() {
     setElapsedSeconds(getDuration(session));
   }
 
-
-  // ==========================================
-  // REAL-TIME WORKOUT TIMER
-  // ==========================================
 
   useEffect(() => {
 
@@ -113,10 +93,6 @@ export default function useWorkoutSession() {
 
   }, [isSessionActive]);
 
-
-  // ==========================================
-  // FINISH WORKOUT SESSION
-  // ==========================================
 
   function finishSession(completedReps) {
 
@@ -147,10 +123,6 @@ export default function useWorkoutSession() {
   }
 
 
-  // ==========================================
-  // DISCARD WORKOUT SESSION
-  // ==========================================
-
   function discardSession() {
 
     sessionRef.current = null;
@@ -159,10 +131,6 @@ export default function useWorkoutSession() {
     setElapsedSeconds(0);
   }
 
-
-  // ==========================================
-  // CLEAR WORKOUT SUMMARY
-  // ==========================================
 
   function clearSummary() {
 

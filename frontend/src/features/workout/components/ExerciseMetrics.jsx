@@ -134,7 +134,6 @@ function ShoulderPressFeedback({ metrics, plan, active, videoRef, sourceVersion 
   </section>;
 }
 
-// Coach remains below the camera. Rep and joint cards moved to the HUD.
 export default function ExerciseMetrics({ exerciseId, metrics, plan, active, videoRef, sourceVersion }) {
   if (exerciseId === "shoulder_press") {
     return <ShoulderPressFeedback metrics={metrics} plan={plan} active={active} videoRef={videoRef} sourceVersion={sourceVersion} />;
@@ -212,7 +211,7 @@ export default function ExerciseMetrics({ exerciseId, metrics, plan, active, vid
         <FeedbackRow label="Body position" state={torso}
           hint={torso === "warn" ? "Keep your body straight." : torso === "good" ? "Your body is straight." : "Show your upper body."} />
       </div>
-      <p className="fv-analysis-footer"><ShieldCheck size={15} aria-hidden="true" /> Private, on-device AI processing</p>
+      
     </section>
   );
 }

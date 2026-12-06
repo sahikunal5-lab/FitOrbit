@@ -1,5 +1,3 @@
-/* FitOrbit | Login, signup, forgot/reset password and authentication image switching. */
-
 .auth-layout {
   min-height: calc(100vh - 100px);
   display: grid;
