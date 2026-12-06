@@ -460,9 +460,9 @@ def test_jwks_server_error(environment):
     assert response.status_code == 503
 
 
-# ==========================================
+
 # TEST 12 — MALFORMED JWKS
-# ==========================================
+
 
 def test_invalid_jwks(environment):
 

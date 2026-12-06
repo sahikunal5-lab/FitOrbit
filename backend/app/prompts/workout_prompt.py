@@ -5,9 +5,9 @@ from app.schemas.workout_generator import (
 )
 
 
-# ==========================================
+
 # WORKOUT SYSTEM PROMPT
-# ==========================================
+
 
 WORKOUT_SYSTEM_PROMPT = """
 You are FitOrbit, an AI workout planning assistant.
@@ -132,9 +132,9 @@ def build_workout_user_prompt(
     preferences: WorkoutGeneratorRequest,
 ) -> str:
 
-    # ======================================
-    # 1. CHECK USER CONSENT
-    # ======================================
+   
+    #  CHECK USER CONSENT
+  
 
     if not preferences.consent_to_ai_processing:
 
@@ -143,9 +143,9 @@ def build_workout_user_prompt(
         )
 
 
-    # ======================================
-    # 2. VALIDATE PROFILE AVAILABILITY
-    # ======================================
+    
+    #  VALIDATE PROFILE AVAILABILITY
+   
 
     required_fields = [
         "age",
@@ -165,9 +165,9 @@ def build_workout_user_prompt(
             )
 
 
-    # ======================================
-    # 3. ADULT WORKOUT GENERATION
-    # ======================================
+
+    #  ADULT WORKOUT GENERATION
+
 
     if profile["age"] < 18:
 
@@ -177,9 +177,9 @@ def build_workout_user_prompt(
         )
 
 
-    # ======================================
-    # 4. PHYSICAL LIMITATION SAFETY CHECK
-    # ======================================
+
+    #  PHYSICAL LIMITATION SAFETY CHECK
+
 
     if (
         preferences.limitations
@@ -193,9 +193,9 @@ def build_workout_user_prompt(
         )
 
 
-    # ======================================
-    # 5. PREPARE SAVED FITNESS PROFILE
-    # ======================================
+
+    #  PREPARE SAVED FITNESS PROFILE
+   
 
     fitness_profile = {
 
@@ -213,9 +213,9 @@ def build_workout_user_prompt(
     }
 
 
-    # ======================================
-    # 6. PREPARE WORKOUT PREFERENCES
-    # ======================================
+  
+    #  PREPARE WORKOUT PREFERENCES
+
 
     workout_preferences = {
 
@@ -239,9 +239,7 @@ def build_workout_user_prompt(
         workout_preferences["gender"] = preferences.gender
 
 
-    # ======================================
-    # 7. COMBINE BOTH DATA SOURCES
-    # ======================================
+    #  COMBINE BOTH DATA SOURCES
 
     user_data = {
 
@@ -251,9 +249,9 @@ def build_workout_user_prompt(
     }
 
 
-    # ======================================
-    # 8. CONVERT DATA INTO JSON TEXT
-    # ======================================
+
+    #  CONVERT DATA INTO JSON TEXT
+
 
     user_prompt = (
         "Generate a personalized weekly workout plan "
@@ -262,8 +260,8 @@ def build_workout_user_prompt(
     )
 
 
-    # ======================================
-    # 9. RETURN FINAL USER PROMPT
-    # ======================================
+
+    # RETURN FINAL USER PROMPT
+
 
     return user_prompt

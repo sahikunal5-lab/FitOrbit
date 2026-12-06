@@ -25,9 +25,9 @@ from app.services.nutrition_scanner import (
 from app.utils.image_processor import MAX_IMAGE_SIZE
 
 
-# ==========================================
+
 # ROUTER
-# ==========================================
+
 
 router = APIRouter(
 
@@ -37,9 +37,9 @@ router = APIRouter(
 )
 
 
-# ==========================================
+
 # ANALYZE FOOD NUTRITION
-# ==========================================
+
 
 @router.post(
     "/analyze",
@@ -66,9 +66,9 @@ async def analyze_nutrition(
 ) -> NutritionScannerResponse:
 
 
-    # ======================================
-    # 1. READ UPLOADED IMAGE
-    # ======================================
+   
+    #  READ UPLOADED IMAGE
+   
 
     try:
 
@@ -81,9 +81,9 @@ async def analyze_nutrition(
         await image.close()
 
 
-    # ======================================
-    # 2. VALIDATE IMAGE SIZE
-    # ======================================
+   
+    # VALIDATE IMAGE SIZE
+    
 
     if not image_bytes:
 
@@ -100,18 +100,18 @@ async def analyze_nutrition(
         )
 
 
-    # ======================================
-    # 3. CREATE VALIDATED REQUEST
-    # ======================================
+    
+    # CREATE VALIDATED REQUEST
+   
 
     request = NutritionScannerRequest(
         weight_grams=weight_grams,
     )
 
 
-    # ======================================
-    # 4. ANALYZE NUTRITION
-    # ======================================
+   
+    # ANALYZE NUTRITION
+  
 
     nutrition = await analyze_food_nutrition(
 
@@ -121,15 +121,13 @@ async def analyze_nutrition(
     )
 
 
-    # ======================================
-    # 5. PREVENT HTTP RESPONSE CACHING
-    # ======================================
+  
+    # PREVENT HTTP RESPONSE CACHING
+   
 
     response.headers["Cache-Control"] = "no-store"
 
 
-    # ======================================
-    # 6. RETURN RESPONSE
-    # ======================================
+   
 
     return nutrition

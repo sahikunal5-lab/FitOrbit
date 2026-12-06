@@ -23,9 +23,7 @@ router = APIRouter(
 )
 
 
-# ==========================================
-# SAVE WORKOUT SESSION
-# ==========================================
+#save workout session
 
 @router.post(
     "",
@@ -55,9 +53,8 @@ async def save_workout(
     return session
 
 
-# ==========================================
 # GET WORKOUT HISTORY
-# ==========================================
+
 
 @router.get(
     "",

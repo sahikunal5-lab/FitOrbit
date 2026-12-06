@@ -30,9 +30,9 @@ router = APIRouter(
 )
 
 
-# ==========================================
+
 # GET CURRENT USER FITNESS PROFILE
-# ==========================================
+
 
 @router.get(
     "/fitness-profile",
@@ -61,9 +61,9 @@ async def read_my_fitness_profile(
     )
 
 
-# ==========================================
+
 # CREATE OR UPDATE FITNESS PROFILE
-# ==========================================
+
 
 @router.put(
     "/fitness-profile",

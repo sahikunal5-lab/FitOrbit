@@ -14,16 +14,13 @@ from app.core.llm_config import get_llm_settings
 from app.core.http_client import get_http_client
 
 
-# ==========================================
-# LOGGER
-# ==========================================
+
 
 logger = logging.getLogger(__name__)
 
 
-# ==========================================
-# GENERIC RESPONSE MODEL
-# ==========================================
+
+
 
 ResponseModel = TypeVar(
     "ResponseModel",
@@ -31,9 +28,9 @@ ResponseModel = TypeVar(
 )
 
 
-# ==========================================
+
 # GENERATE STRUCTURED LLM RESPONSE
-# ==========================================
+
 
 async def generate_structured_response(
     system_prompt: str,
@@ -44,9 +41,8 @@ async def generate_structured_response(
     image_url: str | None = None,
 ) -> ResponseModel:
 
-    # ======================================
     # 1. LOAD LLM SETTINGS
-    # ======================================
+  
 
     try:
 
@@ -60,9 +56,9 @@ async def generate_structured_response(
         ) from None
 
 
-    # ======================================
-    # 2. PREPARE API URL
-    # ======================================
+
+
+
 
     url = (
         f"{settings.groq_base_url.rstrip('/')}"
@@ -70,9 +66,9 @@ async def generate_structured_response(
     )
 
 
-    # ======================================
-    # 3. PREPARE REQUEST HEADERS
-    # ======================================
+
+    # PREPARE REQUEST HEADERS
+  
 
     headers = {
 
@@ -85,16 +81,16 @@ async def generate_structured_response(
     }
 
 
-    # ======================================
-    # 4. GENERATE JSON SCHEMA
-    # ======================================
+
+    #  GENERATE JSON SCHEMA
+
 
     json_schema = response_model.model_json_schema()
 
 
-    # ======================================
-    # 5. SELECT MODEL AND MESSAGE TYPE
-    # ======================================
+
+    #  SELECT MODEL AND MESSAGE TYPE
+
 
     if image_url is None:
 
@@ -134,9 +130,8 @@ async def generate_structured_response(
         ]
 
 
-    # ======================================
-    # 6. PREPARE REQUEST BODY
-    # ======================================
+
+    # PREPARE REQUEST BODY
 
     payload = {
 
@@ -177,16 +172,16 @@ async def generate_structured_response(
     }
 
 
-    # ======================================
-    # 7. GET SHARED HTTP CLIENT
-    # ======================================
+
+    # GET SHARED HTTP CLIENT
+
 
     client = get_http_client()
 
 
-    # ======================================
-    # 8. SEND ASYNCHRONOUS REQUEST
-    # ======================================
+
+    # SEND ASYNCHRONOUS REQUEST
+
 
     try:
 
@@ -218,9 +213,9 @@ async def generate_structured_response(
         ) from None
 
 
-    # ======================================
-    # 9. HANDLE RATE LIMIT
-    # ======================================
+
+    # HANDLE RATE LIMIT
+
 
     if response.status_code == 429:
 
@@ -233,9 +228,8 @@ async def generate_structured_response(
         )
 
 
-    # ======================================
-    # 10. HANDLE API AUTHENTICATION ERRORS
-    # ======================================
+
+    #  HANDLE API AUTHENTICATION ERRORS
 
     if response.status_code in (401, 403):
 
@@ -250,9 +244,9 @@ async def generate_structured_response(
         )
 
 
-    # ======================================
-    # 11. HANDLE OTHER API ERRORS
-    # ======================================
+
+    #  HANDLE OTHER API ERRORS
+
 
     if not response.is_success:
 
@@ -267,9 +261,9 @@ async def generate_structured_response(
         )
 
 
-    # ======================================
-    # 12. EXTRACT LLM RESPONSE
-    # ======================================
+
+    # EXTRACT LLM RESPONSE
+
 
     try:
 
@@ -295,9 +289,9 @@ async def generate_structured_response(
         ) from None
 
 
-    # ======================================
-    # 13. CHECK INCOMPLETE RESPONSE
-    # ======================================
+
+    #  CHECK INCOMPLETE RESPONSE
+
 
     if finish_reason == "length":
 
@@ -324,9 +318,9 @@ async def generate_structured_response(
         )
 
 
-    # ======================================
-    # 14. VALIDATE GENERATED JSON
-    # ======================================
+
+    # VALIDATE GENERATED JSON
+
 
     try:
 
@@ -348,9 +342,9 @@ async def generate_structured_response(
         ) from None
 
 
-    # ======================================
-    # 15. LOG TOKEN USAGE
-    # ======================================
+
+    #  LOG TOKEN USAGE
+
 
     usage = data.get("usage")
 
@@ -364,8 +358,6 @@ async def generate_structured_response(
         )
 
 
-    # ======================================
-    # 16. RETURN VALIDATED RESPONSE
-    # ======================================
+
 
     return result

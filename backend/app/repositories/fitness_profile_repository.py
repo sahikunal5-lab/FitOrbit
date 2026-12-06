@@ -26,9 +26,9 @@ COLUMNS = (
 )
 
 
-# ==========================================
+
 # SEND REQUEST TO SUPABASE
-# ==========================================
+
 
 async def request_fitness_database(
     method: str,
@@ -92,9 +92,9 @@ async def request_fitness_database(
     return response
 
 
-# ==========================================
+
 # VALIDATE DATABASE RESPONSE
-# ==========================================
+
 
 def validate_database_response(
     response: httpx.Response,
@@ -174,9 +174,9 @@ def validate_database_response(
     return profile
 
 
-# ==========================================
+
 # GET FITNESS PROFILE
-# ==========================================
+
 
 async def get_fitness_profile(
     user_id: UUID,
@@ -199,9 +199,9 @@ async def get_fitness_profile(
     )
 
 
-# ==========================================
+
 # CREATE OR UPDATE FITNESS PROFILE
-# ==========================================
+
 
 async def save_fitness_profile(
     user_id: UUID,

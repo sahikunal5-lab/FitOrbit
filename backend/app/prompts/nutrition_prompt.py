@@ -3,9 +3,8 @@ from app.schemas.nutrition_scanner import (
 )
 
 
-# ==========================================
 # SYSTEM PROMPT
-# ==========================================
+
 
 NUTRITION_SYSTEM_PROMPT = """
 You are the AI Nutrition Scanner for FitOrbit,
@@ -111,9 +110,9 @@ Do not generate fake nutrition values.
 """
 
 
-# ==========================================
+
 # BUILD USER PROMPT
-# ==========================================
+
 
 def build_nutrition_user_prompt(
     request: NutritionScannerRequest

@@ -8,9 +8,8 @@ from pydantic import (
 )
 
 
-# ==========================================
+
 # COMMON FIELD TYPES
-# ==========================================
 
 FoodWeight = Annotated[
     int,
@@ -23,9 +22,9 @@ NutritionValue = Annotated[
 ]
 
 
-# ==========================================
+
 # NUTRITION SCANNER REQUEST
-# ==========================================
+
 
 class NutritionScannerRequest(BaseModel):
 
@@ -36,9 +35,9 @@ class NutritionScannerRequest(BaseModel):
     weight_grams: FoodWeight
 
 
-# ==========================================
+
 # LLM NUTRITION RESPONSE
-# ==========================================
+
 
 class NutritionEstimate(BaseModel):
 
@@ -111,9 +110,6 @@ class NutritionEstimate(BaseModel):
         return self
 
 
-# ==========================================
-# FINAL API RESPONSE
-# ==========================================
 
 class NutritionScannerResponse(NutritionEstimate):
 

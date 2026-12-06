@@ -16,9 +16,8 @@ from app.core.http_client import get_http_client
 logger = logging.getLogger("uvicorn.error")
 
 
-# ==========================================
+
 # CACHE CONFIGURATION
-# ==========================================
 
 JWKS_CACHE_TTL = 300
 JWKS_REFRESH_COOLDOWN = 30
@@ -27,9 +26,9 @@ ALLOWED_ALGORITHM = "ES256"
 EXPECTED_AUDIENCE = "authenticated"
 
 
-# ==========================================
+
 # JWKS PUBLIC KEY CACHE
-# ==========================================
+
 
 class JWKSCache:
 
@@ -46,9 +45,9 @@ class JWKSCache:
         self._lock = asyncio.Lock()
 
 
-    # ======================================
+   
     # DOWNLOAD PUBLIC KEYS FROM SUPABASE
-    # ======================================
+   
 
     async def _refresh(self, issuer: str):
 
@@ -179,9 +178,9 @@ class JWKSCache:
         )
 
 
-    # ======================================
+   
     # GET A SIGNING KEY FROM CACHE
-    # ======================================
+  
 
     async def get_key(self, issuer: str, kid: str):
 
@@ -248,9 +247,9 @@ class JWKSCache:
 jwks_cache = JWKSCache()
 
 
-# ==========================================
+
 # VERIFY ES256 JWT LOCALLY
-# ==========================================
+
 
 async def verify_es256_token(
     token: str,
@@ -261,13 +260,13 @@ async def verify_es256_token(
 
     try:
 
-        # 1. Read JWT header
+        # Read JWT header
         # Header information is not yet trusted
 
         header = jwt.get_unverified_header(token)
 
 
-        # 2. Reject unsupported signing algorithms
+        #  Reject unsupported signing algorithms
 
         if header.get("alg") != ALLOWED_ALGORITHM:
 
@@ -276,7 +275,7 @@ async def verify_es256_token(
             )
 
 
-        # 3. Extract signing key ID
+        # Extract signing key ID
 
         kid = header.get("kid")
 
@@ -287,14 +286,14 @@ async def verify_es256_token(
             )
 
 
-        # 4. Build trusted issuer from backend settings
+        # Build trusted issuer from backend settings
 
         issuer = (
             f"{supabase_url.rstrip('/')}/auth/v1"
         )
 
 
-        # 5. Get cached public key
+        # Get cached public key
 
         public_key = await jwks_cache.get_key(
             issuer,
@@ -302,7 +301,7 @@ async def verify_es256_token(
         )
 
 
-        # 6. Verify signature and required JWT claims
+        # Verify signature and required JWT claims
 
         claims = jwt.decode(
             token,
@@ -323,7 +322,7 @@ async def verify_es256_token(
         )
 
 
-        # 7. Accept only authenticated user tokens
+        # Accept only authenticated user tokens
 
         if claims.get("role") != "authenticated":
 
@@ -332,7 +331,7 @@ async def verify_es256_token(
             )
 
 
-        # 8. Validate the authenticated user ID
+        #  Validate the authenticated user ID
 
         try:
 
@@ -345,7 +344,7 @@ async def verify_es256_token(
             )
 
 
-        # 9. Return verified claims
+        #  Return verified claims
 
         return claims
 

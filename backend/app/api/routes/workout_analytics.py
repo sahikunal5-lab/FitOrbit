@@ -26,9 +26,6 @@ from app.repositories.workout_analytics import (
 )
 
 
-# ==========================================
-# ANALYTICS ROUTER
-# ==========================================
 
 router = APIRouter(
 
@@ -39,9 +36,9 @@ router = APIRouter(
 )
 
 
-# ==========================================
+
 # GET WORKOUT ANALYTICS
-# ==========================================
+
 
 @router.get(
 

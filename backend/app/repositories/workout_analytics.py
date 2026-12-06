@@ -16,9 +16,8 @@ from app.schemas.workout_analytics import (
 )
 
 
-# ==========================================
-# GET WORKOUT ANALYTICS FROM SUPABASE
-# ==========================================
+
+
 
 async def get_workout_analytics(
 
@@ -37,19 +36,15 @@ async def get_workout_analytics(
     settings = get_settings()
 
 
-    # ==========================================
-    # PREPARE SUPABASE RPC URL
-    # ==========================================
-
     url = (
         f"{settings.supabase_url.rstrip('/')}"
         "/rest/v1/rpc/get_workout_analytics"
     )
 
 
-    # ==========================================
+  
     # REQUEST HEADERS
-    # ==========================================
+    
 
     headers = {
 
@@ -62,9 +57,8 @@ async def get_workout_analytics(
     }
 
 
-    # ==========================================
+  
     # POSTGRESQL FUNCTION PARAMETERS
-    # ==========================================
 
     payload = {
 
@@ -79,16 +73,10 @@ async def get_workout_analytics(
     }
 
 
-    # ==========================================
-    # REUSE EXISTING HTTPX CLIENT
-    # ==========================================
-
     client = get_http_client()
 
-
-    # ==========================================
     # SEND REQUEST TO SUPABASE
-    # ==========================================
+
 
     try:
 
@@ -123,9 +111,9 @@ async def get_workout_analytics(
         )
 
 
-    # ==========================================
+
     # HANDLE AUTHENTICATION ERROR
-    # ==========================================
+
 
     if response.status_code == 401:
 
@@ -138,9 +126,8 @@ async def get_workout_analytics(
         )
 
 
-    # ==========================================
     # HANDLE PERMISSION ERROR
-    # ==========================================
+
 
     if response.status_code == 403:
 
@@ -153,9 +140,9 @@ async def get_workout_analytics(
         )
 
 
-    # ==========================================
+
     # HANDLE INVALID FILTERS
-    # ==========================================
+
 
     if response.status_code == 400:
 
@@ -181,10 +168,6 @@ async def get_workout_analytics(
             )
 
 
-    # ==========================================
-    # HANDLE DATABASE RATE LIMIT
-    # ==========================================
-
     if response.status_code == 429:
 
         raise HTTPException(
@@ -196,9 +179,9 @@ async def get_workout_analytics(
         )
 
 
-    # ==========================================
+
     # HANDLE OTHER DATABASE ERRORS
-    # ==========================================
+
 
     if not response.is_success:
 
@@ -211,9 +194,9 @@ async def get_workout_analytics(
         )
 
 
-    # ==========================================
+
     # VALIDATE DATABASE RESPONSE
-    # ==========================================
+
 
     try:
 

@@ -14,9 +14,7 @@ from app.schemas.workout_session import (
 )
 
 
-# ==========================================
-# DATABASE COLUMNS
-# ==========================================
+
 
 COLUMNS = (
     "id,user_id,exercise_id,target_sets,"
@@ -26,9 +24,9 @@ COLUMNS = (
 )
 
 
-# ==========================================
+
 # SEND REQUEST TO SUPABASE
-# ==========================================
+
 
 async def request_workout_database(
     method: str,
@@ -111,9 +109,9 @@ async def request_workout_database(
     return data
 
 
-# ==========================================
+
 # SAVE WORKOUT SESSION
-# ==========================================
+
 
 async def create_workout_session(
     user_id: UUID,
@@ -162,9 +160,9 @@ async def create_workout_session(
     return session
 
 
-# ==========================================
+
 # GET USER WORKOUT HISTORY
-# ==========================================
+
 
 async def get_workout_sessions(
     user_id: UUID,

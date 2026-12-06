@@ -15,9 +15,9 @@ from app.schemas.profile import ProfileResponse
 logger = logging.getLogger("uvicorn.error")
 from app.core.http_client import get_http_client
 
-# ==========================================
+
 # FETCH AUTHENTICATED USER PROFILE
-# ==========================================
+
 
 async def get_profile_by_user_id(
     user_id: UUID,
@@ -26,19 +26,19 @@ async def get_profile_by_user_id(
 
     settings = get_settings()
 
-    # 1. Supabase PostgreSQL REST endpoint
+    #  Supabase PostgreSQL REST endpoint
     url = (
         f"{settings.supabase_url.rstrip('/')}"
         "/rest/v1/profiles"
     )
 
-    # 2. Use the user's JWT so RLS remains active
+    # Use the user's JWT so RLS remains active
     headers = {
         "apikey": settings.supabase_publishable_key,
         "Authorization": f"Bearer {access_token}",
     }
 
-    # 3. Query only the verified user's profile
+    # Query only the verified user's profile
     params = {
         "select": "id,full_name,created_at,updated_at",
         "id": f"eq.{user_id}",
@@ -79,7 +79,7 @@ async def get_profile_by_user_id(
             (perf_counter() - start) * 1000,
         )
 
-    # 5. Handle authorization errors
+    # Handle authorization errors
     if response.status_code == 401:
 
         raise HTTPException(
@@ -88,7 +88,7 @@ async def get_profile_by_user_id(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # 6. Handle rate limiting
+    # Handle rate limiting
     if response.status_code == 429:
 
         raise HTTPException(
@@ -96,7 +96,7 @@ async def get_profile_by_user_id(
             detail="Profile service temporarily unavailable.",
         )
 
-    # 7. Handle unexpected database errors
+    # Handle unexpected database errors
     if response.status_code != 200:
 
         raise HTTPException(
@@ -104,7 +104,7 @@ async def get_profile_by_user_id(
             detail="Unable to retrieve profile.",
         )
 
-    # 8. Parse returned database records
+    # Parse returned database records
     try:
         rows = response.json()
 
@@ -121,7 +121,7 @@ async def get_profile_by_user_id(
             detail="Invalid profile service response.",
         )
 
-    # 9. Handle missing profile
+    #  Handle missing profile
     if not rows:
 
         raise HTTPException(
@@ -136,7 +136,7 @@ async def get_profile_by_user_id(
             detail="Unexpected profile service response.",
         )
 
-    # 10. Validate profile using Pydantic
+    # Validate profile using Pydantic
     try:
 
         profile = ProfileResponse.model_validate(rows[0])
@@ -148,7 +148,7 @@ async def get_profile_by_user_id(
             detail="Invalid profile data received.",
         )
 
-    # 11. Verify database identity matches authenticated user
+    # Verify database identity matches authenticated user
     if profile.id != user_id:
 
         raise HTTPException(

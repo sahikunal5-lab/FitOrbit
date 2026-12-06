@@ -25,16 +25,15 @@ from app.core.jwks import verify_es256_token
 logger = logging.getLogger("uvicorn.error")
 
 
-# ==========================================
+
 # EXTRACT BEARER TOKEN
-# ==========================================
+
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
-# ==========================================
 # AUTHENTICATED USER MODEL
-# ==========================================
+
 
 class AuthenticatedUser(BaseModel):
 
@@ -42,9 +41,9 @@ class AuthenticatedUser(BaseModel):
     email: str | None = None
 
 
-# ==========================================
+
 # UNAUTHORIZED RESPONSE
-# ==========================================
+
 
 def unauthorized_exception():
 
@@ -55,10 +54,10 @@ def unauthorized_exception():
     )
 
 
-# ==========================================
+
 # REMOTE JWT VERIFICATION
 # LEGACY HS256 SUPPORT
-# ==========================================
+
 
 async def verify_token_remotely(
     token: str,
@@ -156,9 +155,9 @@ async def verify_token_remotely(
     return current_user
 
 
-# ==========================================
+
 # MAIN AUTHENTICATION DEPENDENCY
-# ==========================================
+
 
 async def get_current_user(
     credentials: Annotated[
@@ -168,7 +167,7 @@ async def get_current_user(
 ) -> AuthenticatedUser:
 
 
-    # 1. Check whether Bearer token exists
+    # Check whether Bearer token exists
 
     if (
         credentials is None
@@ -182,7 +181,7 @@ async def get_current_user(
     token = credentials.credentials
 
 
-    # 2. Read JWT header
+    # Read JWT header
     # Header is not trusted until verification
 
     try:
@@ -197,9 +196,9 @@ async def get_current_user(
     algorithm = header.get("alg")
 
 
-    # ======================================
-    # 3. LOCAL ES256 VERIFICATION
-    # ======================================
+   
+    # LOCAL ES256 VERIFICATION
+   
 
     if algorithm == "ES256":
 
@@ -228,17 +227,17 @@ async def get_current_user(
             raise unauthorized_exception()
 
 
-    # ======================================
-    # 4. LEGACY HS256 VERIFICATION
-    # ======================================
+    
+    # LEGACY HS256 VERIFICATION
+  
 
     if algorithm == "HS256":
 
         return await verify_token_remotely(token)
 
 
-    # ======================================
-    # 5. REJECT UNSUPPORTED ALGORITHMS
-    # ======================================
+    
+    # REJECT UNSUPPORTED ALGORITHMS
+  
 
     raise unauthorized_exception()

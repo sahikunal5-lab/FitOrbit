@@ -4,9 +4,9 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-# ==========================================
+
 # SUPPORTED FILTER TYPES
-# ==========================================
+
 
 AnalyticsPeriod = Literal[
     "week",

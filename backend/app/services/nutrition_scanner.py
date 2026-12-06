@@ -22,16 +22,13 @@ from app.services.llm_service import (
 )
 
 
-# ==========================================
-# LOGGER
-# ==========================================
+
+
 
 logger = logging.getLogger(__name__)
 
 
-# ==========================================
-# VALIDATE NUTRITION VALUES
-# ==========================================
+
 
 def validate_nutrition_estimate(
     estimate: NutritionEstimate,
@@ -144,18 +141,17 @@ def validate_nutrition_estimate(
         )
 
 
-# ==========================================
 # ANALYZE FOOD NUTRITION
-# ==========================================
+
 
 async def analyze_food_nutrition(
     image_bytes: bytes,
     request: NutritionScannerRequest,
 ) -> NutritionScannerResponse:
 
-    # ======================================
-    # 1. PROCESS UPLOADED IMAGE
-    # ======================================
+
+    #  PROCESS UPLOADED IMAGE
+
 
     try:
 
@@ -172,18 +168,18 @@ async def analyze_food_nutrition(
         ) from None
 
 
-    # ======================================
-    # 2. GENERATE USER PROMPT
-    # ======================================
+
+    #  GENERATE USER PROMPT
+
 
     user_prompt = build_nutrition_user_prompt(
         request
     )
 
 
-    # ======================================
-    # 3. GENERATE STRUCTURED NUTRITION
-    # ======================================
+
+    #  GENERATE STRUCTURED NUTRITION
+
 
     estimate = await generate_structured_response(
 
@@ -199,9 +195,9 @@ async def analyze_food_nutrition(
     )
 
 
-    # ======================================
-    # 4. VALIDATE NUTRITION CONSISTENCY
-    # ======================================
+
+    # VALIDATE NUTRITION CONSISTENCY
+    
 
     validate_nutrition_estimate(
         estimate=estimate,
@@ -209,9 +205,6 @@ async def analyze_food_nutrition(
     )
 
 
-    # ======================================
-    # 5. PREPARE FINAL RESPONSE
-    # ======================================
 
     response = NutritionScannerResponse(
 
@@ -221,8 +214,6 @@ async def analyze_food_nutrition(
     )
 
 
-    # ======================================
-    # 6. RETURN NUTRITION RESPONSE
-    # ======================================
+
 
     return response

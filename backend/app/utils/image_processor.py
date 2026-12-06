@@ -4,9 +4,7 @@ from io import BytesIO
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 
-# ==========================================
-# IMAGE CONFIGURATION
-# ==========================================
+
 
 MAX_IMAGE_SIZE = 3 * 1024 * 1024
 
@@ -25,13 +23,12 @@ SUPPORTED_FORMATS = (
 )
 
 
-# ==========================================
-# PROCESS IMAGE FOR LLM
-# ==========================================
+
+
 
 def process_image(image_bytes: bytes) -> str:
 
-    # 1. Validate image size
+    #  Validate image size
 
     if not image_bytes:
         raise ValueError("Image is empty.")
@@ -41,34 +38,34 @@ def process_image(image_bytes: bytes) -> str:
 
     try:
 
-        # 2. Detect actual image format
+        #  Detect actual image format
 
         with Image.open(
             BytesIO(image_bytes),
             formats=SUPPORTED_FORMATS
         ) as image:
 
-            # 3. Validate image dimensions
+            #  Validate image dimensions
 
             if image.width * image.height > MAX_IMAGE_PIXELS:
                 raise ValueError("Image resolution is too large.")
 
-            # 4. Use first frame for animated images
+            #  Use first frame for animated images
 
             image.seek(0)
 
-            # 5. Correct image orientation
+            #  Correct image orientation
 
             image = ImageOps.exif_transpose(image)
 
-            # 6. Resize image while maintaining aspect ratio
+            #  Resize image while maintaining aspect ratio
 
             image.thumbnail(
                 (MAX_DIMENSION, MAX_DIMENSION),
                 Image.Resampling.LANCZOS
             )
 
-            # 7. Handle transparent backgrounds
+            #  Handle transparent backgrounds
 
             rgba_image = image.convert("RGBA")
 
@@ -83,7 +80,7 @@ def process_image(image_bytes: bytes) -> str:
                 mask=rgba_image.getchannel("A")
             )
 
-            # 8. Convert image into JPEG in memory
+            # Convert image into JPEG in memory
 
             buffer = BytesIO()
 
@@ -106,12 +103,12 @@ def process_image(image_bytes: bytes) -> str:
             "Invalid or unsupported image."
         ) from None
 
-    # 9. Convert JPEG bytes into Base64
+    #  Convert JPEG bytes into Base64
 
     encoded_image = base64.b64encode(
         jpeg_bytes
     ).decode("utf-8")
 
-    # 10. Return image data URL
+
 
     return f"data:image/jpeg;base64,{encoded_image}"

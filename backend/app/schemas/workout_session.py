@@ -11,9 +11,7 @@ from pydantic import (
 )
 
 
-# ==========================================
-# SUPPORTED EXERCISES
-# ==========================================
+
 
 ExerciseId = Literal[
     "biceps_curl",
@@ -25,9 +23,8 @@ ExerciseId = Literal[
 SourceMode = Literal["live", "upload"]
 
 
-# ==========================================
 # WORKOUT SESSION INPUT
-# ==========================================
+
 
 class WorkoutSessionInput(BaseModel):
 
@@ -60,9 +57,9 @@ class WorkoutSessionInput(BaseModel):
         return self
 
 
-# ==========================================
+
 # WORKOUT SESSION RESPONSE
-# ==========================================
+
 
 class WorkoutSessionResponse(WorkoutSessionInput):
 

@@ -23,9 +23,7 @@ from app.repositories.workout_achievements import (
 )
 
 
-# ==========================================
-# ROUTER CONFIGURATION
-# ==========================================
+
 
 router = APIRouter(
     prefix="/workout-achievements",
@@ -33,9 +31,9 @@ router = APIRouter(
 )
 
 
-# ==========================================
+
 # FETCH WORKOUT ACHIEVEMENTS
-# ==========================================
+
 
 @router.get(
     "",
@@ -57,9 +55,9 @@ async def fetch_workout_achievements(
 
 ):
 
-    # ==========================================
-    # 1. VERIFY ACCESS TOKEN EXISTS
-    # ==========================================
+
+    #  VERIFY ACCESS TOKEN EXISTS
+  
 
     if credentials is None:
 
@@ -69,16 +67,16 @@ async def fetch_workout_achievements(
         )
 
 
-    # ==========================================
-    # 2. EXTRACT ACCESS TOKEN
-    # ==========================================
+  
+    #  EXTRACT ACCESS TOKEN
+    
 
     access_token = credentials.credentials
 
 
-    # ==========================================
-    # 3. FETCH WORKOUT ACHIEVEMENTS
-    # ==========================================
+   
+    #  FETCH WORKOUT ACHIEVEMENTS
+    
 
     achievements = await get_workout_achievements(
         access_token=access_token,
@@ -86,8 +84,8 @@ async def fetch_workout_achievements(
     )
 
 
-    # ==========================================
-    # 4. RETURN RESPONSE
-    # ==========================================
+   
+    # RETURN RESPONSE
+    
 
     return achievements

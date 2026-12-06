@@ -29,9 +29,9 @@ class PersonalRecord(BaseModel):
     achieved_on: date
 
 
-# ==========================================
+
 # WORKOUT ACHIEVEMENTS RESPONSE
-# ==========================================
+
 
 class WorkoutAchievementsResponse(BaseModel):
 

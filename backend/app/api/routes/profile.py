@@ -26,9 +26,8 @@ router = APIRouter(
 )
 
 
-# ==========================================
 # GET CURRENT AUTHENTICATED USER PROFILE
-# ==========================================
+
 
 @router.get(
     "/me",

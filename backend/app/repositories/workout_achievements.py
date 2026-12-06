@@ -13,10 +13,6 @@ from app.schemas.workout_achievements import (
 )
 
 
-# ==========================================
-# FETCH WORKOUT ACHIEVEMENTS
-# ==========================================
-
 async def get_workout_achievements(
     access_token: str,
     timezone: str,
@@ -25,20 +21,14 @@ async def get_workout_achievements(
     settings = get_settings()
 
 
-    # ==========================================
-    # 1. SUPABASE RPC URL
-    # ==========================================
-
     url = (
         f"{settings.supabase_url.rstrip('/')}"
         "/rest/v1/rpc/get_workout_achievements"
     )
 
 
-    # ==========================================
-    # 2. AUTHENTICATION HEADERS
-    # ==========================================
-
+    #  AUTHENTICATION HEADERS
+   
     headers = {
         "apikey": settings.supabase_publishable_key,
 
@@ -48,25 +38,25 @@ async def get_workout_achievements(
     }
 
 
-    # ==========================================
-    # 3. RPC FUNCTION PARAMETERS
-    # ==========================================
+
+    #  RPC FUNCTION PARAMETERS
+   
 
     payload = {
         "p_timezone": timezone,
     }
 
 
-    # ==========================================
-    # 4. GET EXISTING HTTPX CLIENT
-    # ==========================================
+   
+    # GET EXISTING HTTPX CLIENT
+  
 
     client = get_http_client()
 
 
-    # ==========================================
-    # 5. SEND REQUEST TO SUPABASE
-    # ==========================================
+
+    #  SEND REQUEST TO SUPABASE
+
 
     try:
 
@@ -91,9 +81,9 @@ async def get_workout_achievements(
         )
 
 
-    # ==========================================
-    # 6. AUTHENTICATION ERROR
-    # ==========================================
+
+    # AUTHENTICATION ERROR
+
 
     if response.status_code == 401:
 
@@ -103,10 +93,6 @@ async def get_workout_achievements(
         )
 
 
-    # ==========================================
-    # 7. PERMISSION ERROR
-    # ==========================================
-
     if response.status_code == 403:
 
         raise HTTPException(
@@ -115,9 +101,8 @@ async def get_workout_achievements(
         )
 
 
-    # ==========================================
-    # 8. INVALID TIMEZONE
-    # ==========================================
+    #  INVALID TIMEZONE
+
 
     if response.status_code == 400:
 
@@ -140,9 +125,9 @@ async def get_workout_achievements(
             )
 
 
-    # ==========================================
-    # 9. RATE LIMIT ERROR
-    # ==========================================
+
+    # RATE LIMIT ERROR
+
 
     if response.status_code == 429:
 
@@ -152,9 +137,9 @@ async def get_workout_achievements(
         )
 
 
-    # ==========================================
-    # 10. OTHER SUPABASE ERRORS
-    # ==========================================
+
+    #  SUPABASE ERRORS
+  
 
     if not response.is_success:
 
@@ -164,9 +149,9 @@ async def get_workout_achievements(
         )
 
 
-    # ==========================================
-    # 11. VALIDATE RESPONSE
-    # ==========================================
+
+    # VALIDATE RESPONSE
+
 
     try:
 
@@ -183,9 +168,6 @@ async def get_workout_achievements(
             detail="Invalid workout achievements response.",
         )
 
-
-    # ==========================================
-    # 12. RETURN ACHIEVEMENTS
-    # ==========================================
+   
 
     return achievements

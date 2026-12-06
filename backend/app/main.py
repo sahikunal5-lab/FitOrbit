@@ -6,10 +6,8 @@ from pydantic import BaseModel
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.core.http_client import lifespan
 
-# ==========================================
-# ROUTER IMPORTS
-# ==========================================
 
 from app.api.routes.auth_test import (
     router as auth_test_router,
@@ -31,7 +29,6 @@ from app.api.routes.workout_analytics import (
     router as workout_analytics_router,
 )
 
-# NEW: Workout Achievements
 
 from app.api.routes.workout_achievements import (
     router as workout_achievements_router,
@@ -44,16 +41,11 @@ from app.api.routes.workout_generator import (
 from app.api.routes.nutrition_scanner import (
     router as nutrition_scanner_router,
 )
-# ==========================================
-# HTTP CLIENT
-# ==========================================
-
-from app.core.http_client import lifespan
 
 
-# ==========================================
-# APPLICATION SETTINGS
-# ==========================================
+
+
+
 
 class Settings(BaseSettings):
 
@@ -70,9 +62,7 @@ class Settings(BaseSettings):
 settings = Settings()
 
 
-# ==========================================
-# FASTAPI APPLICATION
-# ==========================================
+
 
 app = FastAPI(
     title="FitVerse API",
@@ -82,9 +72,7 @@ app = FastAPI(
 )
 
 
-# ==========================================
-# REGISTER ROUTERS
-# ==========================================
+
 
 app.include_router(
     fitness_profile_router,
@@ -112,7 +100,7 @@ app.include_router(
 )
 
 
-# NEW: Workout Achievements Router
+
 
 app.include_router(
     workout_achievements_router,
@@ -129,9 +117,6 @@ app.include_router(
     prefix="/api/v1",
 )
 
-# ==========================================
-# CORS CONFIGURATION
-# ==========================================
 
 app.add_middleware(
     CORSMiddleware,
@@ -148,9 +133,7 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-# ==========================================
-# HEALTH RESPONSE SCHEMA
-# ==========================================
+
 
 class HealthResponse(BaseModel):
 
@@ -159,9 +142,6 @@ class HealthResponse(BaseModel):
     app: str
 
 
-# ==========================================
-# HEALTH CHECK ENDPOINT
-# ==========================================
 
 @app.get(
     "/api/v1/health",

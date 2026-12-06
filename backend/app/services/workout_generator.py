@@ -15,9 +15,6 @@ from app.services.llm_service import (
 )
 
 
-# ==========================================
-# VALIDATE GENERATED WORKOUT PLAN
-# ==========================================
 
 def validate_generated_plan(
     plan: WorkoutGeneratorResponse,
@@ -94,18 +91,17 @@ def validate_generated_plan(
                 )
 
 
-# ==========================================
+
 # GENERATE PERSONALIZED WORKOUT PLAN
-# ==========================================
+
 
 async def generate_workout_plan(
     profile: dict,
     preferences: WorkoutGeneratorRequest,
 ) -> WorkoutGeneratorResponse:
 
-    # ======================================
-    # 1. BUILD PERSONALIZED PROMPT
-    # ======================================
+    # BUILD PERSONALIZED PROMPT
+
 
     try:
 
@@ -122,9 +118,9 @@ async def generate_workout_plan(
         ) from None
 
 
-    # ======================================
-    # 2. CALL LLM SERVICE
-    # ======================================
+
+    #  CALL LLM SERVICE
+   
 
     plan = await generate_structured_response(
 
@@ -138,9 +134,8 @@ async def generate_workout_plan(
     )
 
 
-    # ======================================
-    # 3. VALIDATE USER REQUIREMENTS
-    # ======================================
+    #  VALIDATE USER REQUIREMENTS
+    
 
     validate_generated_plan(
         plan=plan,
@@ -148,8 +143,8 @@ async def generate_workout_plan(
     )
 
 
-    # ======================================
-    # 4. RETURN GENERATED WORKOUT PLAN
-    # ======================================
+
+    #  RETURN GENERATED WORKOUT PLAN
+
 
     return plan

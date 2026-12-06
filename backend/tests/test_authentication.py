@@ -10,9 +10,9 @@ from app.main import app
 from app.core import security
 import jwt
 
-# ==========================================
+
 # TEST DATA
-# ==========================================
+
 
 TEST_USER = {
     "id": "e72c0c15-2e33-472d-81c3-cdb6f897bc5d",
@@ -35,9 +35,9 @@ VALID_HEADERS = {
 }
 
 
-# ==========================================
+
 # 1. FASTAPI TEST CLIENT
-# ==========================================
+
 
 @pytest.fixture
 def client():
@@ -45,10 +45,8 @@ def client():
     with TestClient(app) as test_client:
         yield test_client
 
-
-# ==========================================
 # 2. MOCK SUPABASE AUTH
-# ==========================================
+
 
 @pytest.fixture
 def fake_supabase(monkeypatch):
@@ -106,9 +104,9 @@ def fake_supabase(monkeypatch):
             )
 
 
-        # ==========================================
+     
         # MOCK SHARED HTTPX CLIENT REQUESTS
-        # ==========================================
+     
 
         original_send = httpx.AsyncClient.send
 
@@ -139,9 +137,9 @@ def fake_supabase(monkeypatch):
     return setup
 
 
-# ==========================================
+
 # TEST 1 — PUBLIC HEALTH ENDPOINT
-# ==========================================
+
 
 def test_health_endpoint(client):
 
@@ -151,9 +149,9 @@ def test_health_endpoint(client):
     assert response.json()["status"] == "ok"
 
 
-# ==========================================
+
 # TEST 2 — MISSING OR WRONG AUTH HEADER
-# ==========================================
+
 
 @pytest.mark.parametrize(
     "headers",
@@ -185,9 +183,9 @@ def test_missing_or_malformed_token(
     assert len(requests) == 0
 
 
-# ==========================================
+
 # TEST 3 — VALID TOKEN
-# ==========================================
+
 
 def test_valid_token(client, fake_supabase):
 
@@ -221,9 +219,9 @@ def test_valid_token(client, fake_supabase):
     )
 
 
-# ==========================================
+
 # TEST 4 — INVALID SUPABASE TOKEN
-# ==========================================
+
 
 @pytest.mark.parametrize(
     "upstream_status",
@@ -250,9 +248,8 @@ def test_invalid_token(
     assert response.status_code == 401
 
 
-# ==========================================
 # TEST 5 — EXPIRED TOKEN
-# ==========================================
+
 
 def test_expired_token(client, fake_supabase):
 
@@ -272,9 +269,9 @@ def test_expired_token(client, fake_supabase):
     assert response.status_code == 401
 
 
-# ==========================================
+
 # TEST 6 — SUPABASE RATE LIMIT
-# ==========================================
+
 
 def test_supabase_rate_limit(
     client,
@@ -296,9 +293,9 @@ def test_supabase_rate_limit(
     assert response.status_code == 503
 
 
-# ==========================================
+
 # TEST 7 — SUPABASE TIMEOUT
-# ==========================================
+
 
 def test_supabase_timeout(
     client,
@@ -320,9 +317,9 @@ def test_supabase_timeout(
     assert response.status_code == 504
 
 
-# ==========================================
+
 # TEST 8 — SUPABASE CONNECTION FAILURE
-# ==========================================
+
 
 def test_supabase_connection_failure(
     client,
@@ -344,9 +341,9 @@ def test_supabase_connection_failure(
     assert response.status_code == 503
 
 
-# ==========================================
+
 # TEST 9 — UNEXPECTED UPSTREAM RESPONSE
-# ==========================================
+
 
 def test_supabase_server_error(
     client,
@@ -368,9 +365,9 @@ def test_supabase_server_error(
     assert response.status_code == 502
 
 
-# ==========================================
+
 # TEST 10 — INVALID USER UUID
-# ==========================================
+
 
 def test_invalid_user_identity(
     client,
@@ -390,10 +387,8 @@ def test_invalid_user_identity(
     )
 
     assert response.status_code == 502
-
-
-# ==========================================
-# TEST 11 — MALFORMED SUPABASE JSON
+    
+#TEST 11 — MALFORMED SUPABASE JSON
 # ==========================================
 
 def test_malformed_supabase_response(

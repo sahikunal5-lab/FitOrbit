@@ -28,9 +28,7 @@ from app.services.workout_generator import (
 )
 
 
-# ==========================================
-# WORKOUT GENERATOR ROUTER
-# ==========================================
+
 
 router = APIRouter(
 
@@ -40,9 +38,9 @@ router = APIRouter(
 )
 
 
-# ==========================================
+
 # GENERATE PERSONALIZED WORKOUT PLAN
-# ==========================================
+
 
 @router.post(
     "/generate",
@@ -63,10 +61,7 @@ async def generate_workout(
     ),
 ):
 
-    # ======================================
-    # 1. CHECK ACCESS TOKEN
-    # ======================================
-
+    
     if credentials is None:
 
         raise HTTPException(
@@ -78,10 +73,9 @@ async def generate_workout(
     access_token = credentials.credentials
 
 
-    # ======================================
-    # 2. RETRIEVE SAVED FITNESS PROFILE
-    # ======================================
-
+  
+    # RETRIEVE SAVED FITNESS PROFILE
+  
     profile = await get_fitness_profile(
 
         user_id=current_user.id,
@@ -90,36 +84,25 @@ async def generate_workout(
     )
 
 
-    # ======================================
-    # 3. CONVERT PYDANTIC MODEL TO DICTIONARY
-    # ======================================
-
+   
+    # CONVERT PYDANTIC MODEL TO DICTIONARY
+    
     profile_data = profile.model_dump(
         mode="json"
     )
 
 
-    # ======================================
-    # 4. GENERATE WORKOUT PLAN
-    # ======================================
-
+    #  GENERATE WORKOUT PLAN
+  
     plan = await generate_workout_plan(
 
         profile=profile_data,
 
         preferences=preferences,
     )
-
-
-    # ======================================
-    # 5. DISABLE RESPONSE CACHING
-    # ======================================
+   
+    # DISABLE RESPONSE CACHING
 
     response.headers["Cache-Control"] = "no-store"
-
-
-    # ======================================
-    # 6. RETURN RESPONSE
-    # ======================================
 
     return plan
