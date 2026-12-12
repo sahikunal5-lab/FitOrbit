@@ -11,8 +11,6 @@ from app.core import security
 import jwt
 
 
-# TEST DATA
-
 
 TEST_USER = {
     "id": "e72c0c15-2e33-472d-81c3-cdb6f897bc5d",
@@ -389,7 +387,7 @@ def test_invalid_user_identity(
     assert response.status_code == 502
     
 #TEST 11 — MALFORMED SUPABASE JSON
-# ==========================================
+
 
 def test_malformed_supabase_response(
     client,

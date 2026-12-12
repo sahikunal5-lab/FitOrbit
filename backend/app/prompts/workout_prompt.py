@@ -123,9 +123,8 @@ OUTPUT RULES:
 """
 
 
-# ==========================================
-# BUILD PERSONALIZED USER PROMPT
-# ==========================================
+
+
 
 def build_workout_user_prompt(
     profile: dict,
@@ -133,8 +132,6 @@ def build_workout_user_prompt(
 ) -> str:
 
    
-    #  CHECK USER CONSENT
-  
 
     if not preferences.consent_to_ai_processing:
 
@@ -142,9 +139,6 @@ def build_workout_user_prompt(
             "AI processing consent is required."
         )
 
-
-    
-    #  VALIDATE PROFILE AVAILABILITY
    
 
     required_fields = [
@@ -166,19 +160,12 @@ def build_workout_user_prompt(
 
 
 
-    #  ADULT WORKOUT GENERATION
-
-
     if profile["age"] < 18:
 
         raise ValueError(
             "AI workout generation is currently "
             "available only for adults."
         )
-
-
-
-    #  PHYSICAL LIMITATION SAFETY CHECK
 
 
     if (
@@ -213,10 +200,6 @@ def build_workout_user_prompt(
     }
 
 
-  
-    #  PREPARE WORKOUT PREFERENCES
-
-
     workout_preferences = {
 
         "equipment": preferences.equipment,
@@ -232,14 +215,10 @@ def build_workout_user_prompt(
     }
 
 
-    # Add gender only when the user provides it.
-
     if preferences.gender != "prefer_not_to_say":
 
         workout_preferences["gender"] = preferences.gender
 
-
-    #  COMBINE BOTH DATA SOURCES
 
     user_data = {
 
@@ -250,18 +229,12 @@ def build_workout_user_prompt(
 
 
 
-    #  CONVERT DATA INTO JSON TEXT
-
-
     user_prompt = (
         "Generate a personalized weekly workout plan "
         "using the following information:\n\n"
         + json.dumps(user_data, ensure_ascii=False)
     )
 
-
-
-    # RETURN FINAL USER PROMPT
 
 
     return user_prompt

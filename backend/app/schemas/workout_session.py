@@ -23,7 +23,6 @@ ExerciseId = Literal[
 SourceMode = Literal["live", "upload"]
 
 
-# WORKOUT SESSION INPUT
 
 
 class WorkoutSessionInput(BaseModel):
@@ -58,7 +57,7 @@ class WorkoutSessionInput(BaseModel):
 
 
 
-# WORKOUT SESSION RESPONSE
+
 
 
 class WorkoutSessionResponse(WorkoutSessionInput):

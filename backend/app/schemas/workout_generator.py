@@ -9,8 +9,6 @@ from pydantic import (
 
 
 
-# ALLOWED INPUT OPTIONS
-
 
 Gender = Literal[
     "male",
@@ -48,7 +46,7 @@ MuscleGroup = Literal[
 
 
 
-# WORKOUT GENERATOR REQUEST
+
 
 
 class WorkoutGeneratorRequest(BaseModel):
@@ -104,8 +102,6 @@ class WorkoutGeneratorRequest(BaseModel):
         return self
 
 
-
-# INDIVIDUAL EXERCISE SCHEMA
 
 
 class WorkoutExercise(BaseModel):
@@ -169,8 +165,6 @@ class WorkoutExercise(BaseModel):
         return self
 
 
-
-# SINGLE WORKOUT DAY
 
 
 class WorkoutDay(BaseModel):
@@ -246,8 +240,6 @@ class WorkoutDay(BaseModel):
         return self
 
 
-
-# COMPLETE WORKOUT PLAN RESPONSE
 
 
 class WorkoutGeneratorResponse(BaseModel):

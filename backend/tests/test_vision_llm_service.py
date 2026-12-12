@@ -24,9 +24,6 @@ from app.services.llm_service import (
 )
 
 
-# ==========================================
-# TEST MULTIMODAL LLM SERVICE
-# ==========================================
 @pytest.mark.anyio
 async def test_vision_llm_service():
 

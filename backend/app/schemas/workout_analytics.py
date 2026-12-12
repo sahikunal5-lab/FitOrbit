@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 
 
-# SUPPORTED FILTER TYPES
+
 
 
 AnalyticsPeriod = Literal[
@@ -27,9 +27,7 @@ ExerciseId = Literal[
 ]
 
 
-# ==========================================
-# OVERALL WORKOUT STATISTICS
-# ==========================================
+
 
 class AnalyticsSummary(BaseModel):
 
@@ -47,9 +45,6 @@ class AnalyticsSummary(BaseModel):
     )
 
 
-# ==========================================
-# INDIVIDUAL EXERCISE STATISTICS
-# ==========================================
 
 class ExerciseStats(BaseModel):
 
@@ -71,9 +66,6 @@ class ExerciseStats(BaseModel):
     )
 
 
-# ==========================================
-# WORKOUT ACTIVITY CHART
-# ==========================================
 
 class ActivityStats(BaseModel):
 
@@ -86,9 +78,6 @@ class ActivityStats(BaseModel):
     total_duration_seconds: int = Field(ge=0)
 
 
-# ==========================================
-# COMPLETE ANALYTICS RESPONSE
-# ==========================================
 
 class WorkoutAnalyticsResponse(BaseModel):
 

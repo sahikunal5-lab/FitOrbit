@@ -9,17 +9,12 @@ settings = get_llm_settings()
 
 
 
-# PREPARE API URL
-
 
 url = (
     f"{settings.groq_base_url.rstrip('/')}"
     "/chat/completions"
 )
 
-
-
-# REQUEST HEADERS
 
 
 headers = {
@@ -31,8 +26,6 @@ headers = {
 }
 
 
-
-# REQUEST BODY
 
 
 payload = {
@@ -60,8 +53,6 @@ payload = {
 }
 
 
-
-# SEND API REQUEST
 
 
 try:

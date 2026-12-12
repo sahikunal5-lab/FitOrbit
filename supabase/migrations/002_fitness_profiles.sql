@@ -1,7 +1,7 @@
 
--- ==========================================
+
 -- FITVERSE FITNESS PROFILES
--- ==========================================
+
 
 CREATE TABLE public.fitness_profiles (
 
@@ -56,9 +56,9 @@ CREATE TABLE public.fitness_profiles (
 );
 
 
--- ==========================================
+
 -- ENABLE ROW LEVEL SECURITY
--- ==========================================
+
 
 ALTER TABLE public.fitness_profiles
 ENABLE ROW LEVEL SECURITY;
@@ -74,9 +74,9 @@ ON TABLE public.fitness_profiles
 TO authenticated;
 
 
--- ==========================================
+
 -- USER CAN READ ONLY OWN FITNESS PROFILE
--- ==========================================
+
 
 CREATE POLICY fitness_select_own
 ON public.fitness_profiles
@@ -87,9 +87,9 @@ USING (
 );
 
 
--- ==========================================
+
 -- USER CAN INSERT ONLY OWN PROFILE
--- ==========================================
+
 
 CREATE POLICY fitness_insert_own
 ON public.fitness_profiles
@@ -100,9 +100,9 @@ WITH CHECK (
 );
 
 
--- ==========================================
+
 -- USER CAN UPDATE ONLY OWN PROFILE
--- ==========================================
+
 
 CREATE POLICY fitness_update_own
 ON public.fitness_profiles
@@ -116,9 +116,9 @@ WITH CHECK (
 );
 
 
--- ==========================================
+
 -- AUTOMATIC UPDATED_AT TIMESTAMP
--- ==========================================
+
 
 CREATE FUNCTION public.update_fitness_profile_timestamp()
 RETURNS TRIGGER

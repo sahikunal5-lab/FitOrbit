@@ -9,7 +9,7 @@ from pydantic import (
 
 
 
-# COMMON FIELD TYPES
+
 
 FoodWeight = Annotated[
     int,
@@ -23,7 +23,6 @@ NutritionValue = Annotated[
 
 
 
-# NUTRITION SCANNER REQUEST
 
 
 class NutritionScannerRequest(BaseModel):
@@ -36,7 +35,7 @@ class NutritionScannerRequest(BaseModel):
 
 
 
-# LLM NUTRITION RESPONSE
+
 
 
 class NutritionEstimate(BaseModel):
@@ -66,7 +65,6 @@ class NutritionEstimate(BaseModel):
     )
 
 
-    # Validate food recognition and nutrition
 
     @model_validator(mode="after")
     def validate_nutrition(self):
@@ -79,7 +77,7 @@ class NutritionEstimate(BaseModel):
             self.fiber_grams
         ]
 
-        # Case 1: Valid food image
+       
 
         if self.is_food:
 
@@ -93,7 +91,7 @@ class NutritionEstimate(BaseModel):
                     "All nutrition values are required."
                 )
 
-        # Case 2: Non-food image
+      
 
         else:
 

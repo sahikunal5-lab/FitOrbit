@@ -10,10 +10,6 @@ from app.schemas.workout_generator import (
 )
 
 
-# ==========================================
-# EXAMPLE FITNESS PROFILE
-# ==========================================
-
 profile = {
 
     "user_id": "test-user",
@@ -32,9 +28,7 @@ profile = {
 }
 
 
-# ==========================================
-# EXAMPLE WORKOUT PREFERENCES
-# ==========================================
+
 
 preferences = WorkoutGeneratorRequest(
 
@@ -60,9 +54,7 @@ preferences = WorkoutGeneratorRequest(
 )
 
 
-# ==========================================
 # TEST PROMPT GENERATION
-# ==========================================
 
 if __name__ == "__main__":
 

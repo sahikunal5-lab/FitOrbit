@@ -8,37 +8,35 @@ from app.prompts.nutrition_prompt import (
 )
 
 
-# ==========================================
-# TEST NUTRITION PROMPT
-# ==========================================
+
 
 def test_nutrition_prompt():
 
-    # 1. Create validated request
+  
 
     request = NutritionScannerRequest(
         weight_grams=300
     )
 
-    # 2. Generate user prompt
+    
 
     user_prompt = build_nutrition_user_prompt(
         request
     )
 
-    # 3. Display system prompt
+    
 
     print("\nSYSTEM PROMPT:\n")
 
     print(NUTRITION_SYSTEM_PROMPT)
 
-    # 4. Display user prompt
+    
 
     print("\nUSER PROMPT:\n")
 
     print(user_prompt)
 
-    # 5. Verify prompt
+  
 
     assert "300 grams" in user_prompt
 
@@ -52,7 +50,7 @@ def test_nutrition_prompt():
 
     assert "fiber" in user_prompt
 
-    # 6. Verify dynamic weight
+    
 
     another_request = NutritionScannerRequest(
         weight_grams=150

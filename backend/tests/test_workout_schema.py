@@ -6,9 +6,6 @@ from app.schemas.workout_generator import (
 )
 
 
-# ==========================================
-# VALID REQUEST TEST
-# ==========================================
 
 data = {
     "gender": "male",
@@ -30,9 +27,7 @@ if __name__ == "__main__":
     print(request.model_dump_json(indent=4))
 
 
-    # ======================================
-    # INVALID DAYS TEST
-    # ======================================
+    
 
     try:
 
@@ -52,9 +47,7 @@ if __name__ == "__main__":
         print("Invalid days test: PASSED")
 
 
-    # ======================================
-    # INVALID EXERCISE TEST
-    # ======================================
+
 
     try:
 

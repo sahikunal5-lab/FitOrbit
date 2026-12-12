@@ -110,8 +110,6 @@ async def request_workout_database(
 
 
 
-# SAVE WORKOUT SESSION
-
 
 async def create_workout_session(
     user_id: UUID,
@@ -159,9 +157,6 @@ async def create_workout_session(
 
     return session
 
-
-
-# GET USER WORKOUT HISTORY
 
 
 async def get_workout_sessions(

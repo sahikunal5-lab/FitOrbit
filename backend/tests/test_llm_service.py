@@ -12,18 +12,14 @@ from app.services.llm_service import (
 )
 
 
-# ==========================================
-# ENABLE LOGGING
-# ==========================================
-
 logging.basicConfig(
     level=logging.INFO,
 )
 
 
-# ==========================================
+
 # TEST RESPONSE SCHEMA
-# ==========================================
+
 
 class SampleResponse(BaseModel):
 
@@ -38,9 +34,9 @@ class SampleResponse(BaseModel):
     category: str
 
 
-# ==========================================
+
 # TEST LLM SERVICE
-# ==========================================
+
 @pytest.mark.anyio
 async def test_llm_service():
 
@@ -80,9 +76,9 @@ async def test_llm_service():
         )
 
 
-# ==========================================
+
 # RUN TEST
-# ==========================================
+
 
 if __name__ == "__main__":
 

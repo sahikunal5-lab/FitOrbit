@@ -19,9 +19,7 @@ from app.services.llm_service import (
 )
 
 
-# ==========================================
-# TEST COMPLETE AI WORKOUT GENERATION
-# ==========================================
+
 @pytest.mark.anyio
 async def test_workout_generation():
 
@@ -109,10 +107,7 @@ async def test_workout_generation():
             result.model_dump_json(indent=4)
         )
 
-
-# ==========================================
 # RUN TEST
-# ==========================================
 
 if __name__ == "__main__":
 

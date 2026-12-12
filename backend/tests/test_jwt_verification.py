@@ -26,9 +26,6 @@ KEY_ID = "test-signing-key"
 API_PATH = "/api/v1/auth-check"
 
 
-# ==========================================
-# GENERATE TEST PUBLIC KEY
-# ==========================================
 
 def make_public_jwk(private_key, kid):
 
@@ -46,9 +43,9 @@ def make_public_jwk(private_key, kid):
 
     return public_key
 
-# ==========================================
+
 # TEST ENVIRONMENT
-# ==========================================
+
 
 @pytest.fixture
 def environment(monkeypatch):
@@ -138,9 +135,9 @@ def environment(monkeypatch):
         )
 
 
-# ==========================================
+
 # GENERATE TEST JWT
-# ==========================================
+
 
 def make_token(
     environment,
@@ -203,9 +200,9 @@ def test_valid_es256_token(environment):
     assert len(environment.state["requests"]) == 1
 
 
-# ==========================================
+
 # TEST 2 — JWKS CACHE REUSE
-# ==========================================
+
 
 def test_jwks_cache_reuse(environment):
 
@@ -222,9 +219,9 @@ def test_jwks_cache_reuse(environment):
     assert len(environment.state["requests"]) == 1
 
 
-# ==========================================
+
 # TEST 3 — INVALID SIGNATURE
-# ==========================================
+
 
 def test_invalid_signature(environment):
 
@@ -242,9 +239,8 @@ def test_invalid_signature(environment):
     assert response.status_code == 401
 
 
-# ==========================================
 # TEST 4 — MODIFIED SIGNATURE
-# ==========================================
+
 
 def test_tampered_token(environment):
 
@@ -270,9 +266,9 @@ def test_tampered_token(environment):
     assert response.status_code == 401
 
 
-# ==========================================
+
 # TEST 5 — INVALID JWT CLAIMS
-# ==========================================
+
 
 @pytest.mark.parametrize(
     "overrides",
@@ -298,9 +294,9 @@ def test_invalid_claims(environment, overrides):
     assert response.status_code == 401
 
 
-# ==========================================
+
 # TEST 6 — MISSING REQUIRED CLAIMS
-# ==========================================
+
 
 @pytest.mark.parametrize(
     "claim",
@@ -318,9 +314,9 @@ def test_missing_claims(environment, claim):
     assert response.status_code == 401
 
 
-# ==========================================
+
 # TEST 7 — UNKNOWN SIGNING KEY
-# ==========================================
+
 
 def test_unknown_signing_key(environment):
 
@@ -334,9 +330,8 @@ def test_unknown_signing_key(environment):
     assert response.status_code == 401
 
 
-# ==========================================
 # TEST 8 — UNSIGNED JWT
-# ==========================================
+
 
 def test_unsigned_token(environment):
 
@@ -353,9 +348,9 @@ def test_unsigned_token(environment):
     assert environment.state["requests"] == []
 
 
-# ==========================================
+
 # TEST 9 — EXPIRED JWKS CACHE
-# ==========================================
+
 
 def test_expired_cache_refresh(environment):
 
@@ -376,9 +371,9 @@ def test_expired_cache_refresh(environment):
     assert len(environment.state["requests"]) == 2
 
 
-# ==========================================
+
 # TEST 10 — SIGNING KEY ROTATION
-# ==========================================
+
 
 def test_key_rotation(environment):
 
@@ -423,9 +418,9 @@ def test_key_rotation(environment):
     assert len(environment.state["requests"]) == 2
 
 
-# ==========================================
+
 # TEST 11 — JWKS SERVICE ERRORS
-# ==========================================
+
 
 @pytest.mark.parametrize(
     ("failure", "expected_status"),

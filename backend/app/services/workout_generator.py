@@ -117,9 +117,6 @@ async def generate_workout_plan(
             detail=str(error),
         ) from None
 
-
-
-    #  CALL LLM SERVICE
    
 
     plan = await generate_structured_response(
@@ -134,7 +131,6 @@ async def generate_workout_plan(
     )
 
 
-    #  VALIDATE USER REQUIREMENTS
     
 
     validate_generated_plan(
@@ -142,9 +138,6 @@ async def generate_workout_plan(
         preferences=preferences,
     )
 
-
-
-    #  RETURN GENERATED WORKOUT PLAN
 
 
     return plan

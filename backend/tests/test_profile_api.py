@@ -11,10 +11,6 @@ from app.core import security
 from app.repositories import profile_repository
 
 
-# ==========================================
-# TEST DATA
-# ==========================================
-
 USER_A = "e72c0c15-2e33-472d-81c3-cdb6f897bc5d"
 USER_B = "3fa85f64-5717-4562-b3fc-2c963f66afa6"
 
@@ -40,11 +36,6 @@ PROFILE_A = {
     "updated_at": "2026-11-20T10:30:00Z",
 }
 
-
-# ==========================================
-# FASTAPI TEST CLIENT
-# ==========================================
-
 @pytest.fixture
 def client():
 
@@ -52,9 +43,9 @@ def client():
         yield test_client
 
 
-# ==========================================
+
 # MOCK SUPABASE AUTH AND DATABASE
-# ==========================================
+
 
 @pytest.fixture
 def fake_supabase(monkeypatch):
@@ -141,9 +132,9 @@ def fake_supabase(monkeypatch):
         )
 
 
-    # ==========================================
+   
     # MOCK SHARED HTTPX CLIENT REQUESTS
-    # ==========================================
+    
 
     original_send = httpx.AsyncClient.send
 
@@ -168,9 +159,9 @@ def fake_supabase(monkeypatch):
     return state
 
 
-# ==========================================
+
 # TEST 1 — VALID PROFILE
-# ==========================================
+
 
 def test_valid_profile(client, fake_supabase):
 
@@ -203,9 +194,9 @@ def test_valid_profile(client, fake_supabase):
     )
 
 
-# ==========================================
+
 # TEST 2 — MISSING TOKEN
-# ==========================================
+
 
 def test_missing_token(client, fake_supabase):
 
@@ -216,9 +207,9 @@ def test_missing_token(client, fake_supabase):
     assert fake_supabase["requests"] == []
 
 
-# ==========================================
+
 # TEST 3 — USER CANNOT ACCESS ANOTHER PROFILE
-# ==========================================
+
 
 def test_client_cannot_choose_another_user(
     client,
@@ -238,9 +229,9 @@ def test_client_cannot_choose_another_user(
     assert db_request.url.params["id"] == f"eq.{USER_A}"
 
 
-# ==========================================
+
 # TEST 4 — PROFILE NOT FOUND
-# ==========================================
+
 
 def test_missing_profile(client, fake_supabase):
 
@@ -254,9 +245,9 @@ def test_missing_profile(client, fake_supabase):
     assert response.status_code == 404
 
 
-# ==========================================
+
 # TEST 5 — DATABASE ERROR CODES
-# ==========================================
+
 
 @pytest.mark.parametrize(
     ("upstream_status", "expected_status"),
@@ -288,9 +279,9 @@ def test_database_error_codes(
     assert response.status_code == expected_status
 
 
-# ==========================================
+
 # TEST 6 — MALFORMED JSON
-# ==========================================
+
 
 def test_malformed_json(client, fake_supabase):
 
@@ -304,9 +295,9 @@ def test_malformed_json(client, fake_supabase):
     assert response.status_code == 502
 
 
-# ==========================================
+
 # TEST 7 — WRONG JSON FORMAT
-# ==========================================
+
 
 def test_wrong_json_shape(client, fake_supabase):
 
@@ -322,9 +313,9 @@ def test_wrong_json_shape(client, fake_supabase):
     assert response.status_code == 502
 
 
-# ==========================================
+
 # TEST 8 — WRONG USER IDENTITY
-# ==========================================
+
 
 def test_wrong_user_profile_rejected(
     client,
@@ -346,9 +337,9 @@ def test_wrong_user_profile_rejected(
     assert response.status_code == 502
 
 
-# ==========================================
+
 # TEST 9 — MISSING PROFILE FIELD
-# ==========================================
+
 
 def test_missing_profile_field(
     client,
@@ -371,9 +362,9 @@ def test_missing_profile_field(
     assert response.status_code == 502
 
 
-# ==========================================
+
 # TEST 10 — MULTIPLE DATABASE ROWS
-# ==========================================
+
 
 def test_multiple_rows_rejected(
     client,
@@ -393,9 +384,9 @@ def test_multiple_rows_rejected(
     assert response.status_code == 502
 
 
-# ==========================================
+
 # TEST 11 — DATABASE NETWORK ERRORS
-# ==========================================
+
 
 @pytest.mark.parametrize(
     ("failure", "expected_status"),

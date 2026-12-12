@@ -57,9 +57,6 @@ async def get_workout_analytics(
     }
 
 
-  
-    # POSTGRESQL FUNCTION PARAMETERS
-
     payload = {
 
         "p_period": period,
@@ -75,7 +72,6 @@ async def get_workout_analytics(
 
     client = get_http_client()
 
-    # SEND REQUEST TO SUPABASE
 
 
     try:

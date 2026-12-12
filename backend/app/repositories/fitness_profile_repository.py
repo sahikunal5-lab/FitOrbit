@@ -27,9 +27,6 @@ COLUMNS = (
 
 
 
-# SEND REQUEST TO SUPABASE
-
-
 async def request_fitness_database(
     method: str,
     access_token: str,
@@ -209,7 +206,7 @@ async def save_fitness_profile(
     data: FitnessProfileInput,
 ) -> FitnessProfileResponse:
 
-    # User ID comes from verified authentication
+    
     payload = {
         "user_id": str(user_id),
         **data.model_dump(mode="json"),

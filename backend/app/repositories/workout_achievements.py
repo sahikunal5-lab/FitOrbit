@@ -26,8 +26,6 @@ async def get_workout_achievements(
         "/rest/v1/rpc/get_workout_achievements"
     )
 
-
-    #  AUTHENTICATION HEADERS
    
     headers = {
         "apikey": settings.supabase_publishable_key,
@@ -37,26 +35,14 @@ async def get_workout_achievements(
         "Content-Type": "application/json",
     }
 
-
-
-    #  RPC FUNCTION PARAMETERS
    
 
     payload = {
         "p_timezone": timezone,
     }
-
-
-   
-    # GET EXISTING HTTPX CLIENT
   
 
     client = get_http_client()
-
-
-
-    #  SEND REQUEST TO SUPABASE
-
 
     try:
 
@@ -83,7 +69,6 @@ async def get_workout_achievements(
 
 
     # AUTHENTICATION ERROR
-
 
     if response.status_code == 401:
 

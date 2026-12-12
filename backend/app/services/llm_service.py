@@ -41,9 +41,7 @@ async def generate_structured_response(
     image_url: str | None = None,
 ) -> ResponseModel:
 
-    # 1. LOAD LLM SETTINGS
   
-
     try:
 
         settings = get_llm_settings()
@@ -56,19 +54,11 @@ async def generate_structured_response(
         ) from None
 
 
-
-
-
-
     url = (
         f"{settings.groq_base_url.rstrip('/')}"
         "/chat/completions"
     )
-
-
-
-    # PREPARE REQUEST HEADERS
-  
+ 
 
     headers = {
 
@@ -83,7 +73,6 @@ async def generate_structured_response(
 
 
     #  GENERATE JSON SCHEMA
-
 
     json_schema = response_model.model_json_schema()
 
@@ -130,9 +119,6 @@ async def generate_structured_response(
         ]
 
 
-
-    # PREPARE REQUEST BODY
-
     payload = {
 
         "model": model,
@@ -170,11 +156,6 @@ async def generate_structured_response(
             },
         },
     }
-
-
-
-    # GET SHARED HTTP CLIENT
-
 
     client = get_http_client()
 

@@ -1,8 +1,8 @@
 BEGIN;
 
--- ==========================================
+
 -- 1. CREATE WORKOUT SESSIONS TABLE
--- ==========================================
+
 
 CREATE TABLE public.workout_sessions (
 
@@ -48,9 +48,9 @@ CREATE TABLE public.workout_sessions (
 );
 
 
--- ==========================================
+
 -- 2. CREATE PERFORMANCE INDEXES
--- ==========================================
+
 
 CREATE INDEX idx_workout_sessions_user_date
 ON public.workout_sessions (
@@ -65,35 +65,34 @@ ON public.workout_sessions (
 );
 
 
--- ==========================================
+
 -- 3. ENABLE ROW LEVEL SECURITY
--- ==========================================
+
 
 ALTER TABLE public.workout_sessions
 ENABLE ROW LEVEL SECURITY;
 
 
--- ==========================================
 -- 4. REMOVE DEFAULT PERMISSIONS
--- ==========================================
+
 
 REVOKE ALL ON public.workout_sessions
 FROM PUBLIC, anon, authenticated;
 
 
--- ==========================================
+
 -- 5. GRANT REQUIRED PERMISSIONS
--- ==========================================
+
 
 GRANT SELECT, INSERT
 ON public.workout_sessions
 TO authenticated;
 
 
--- ==========================================
+
 -- 6. SELECT POLICY
 -- Users can only view their own workouts
--- ==========================================
+
 
 CREATE POLICY "Users can view own workouts"
 ON public.workout_sessions
@@ -104,10 +103,10 @@ USING (
 );
 
 
--- ==========================================
+
 -- 7. INSERT POLICY
 -- Users can only save their own workouts
--- ==========================================
+
 
 CREATE POLICY "Users can insert own workouts"
 ON public.workout_sessions

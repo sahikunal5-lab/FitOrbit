@@ -19,16 +19,11 @@ from app.schemas.nutrition_scanner import (
 from app.utils.image_processor import MAX_IMAGE_SIZE
 
 
-# ==========================================
-# API ENDPOINT
-# ==========================================
+
 
 API_URL = "/api/v1/nutrition-scanner/analyze"
 
 
-# ==========================================
-# MOCK AUTHENTICATED USER
-# ==========================================
 
 async def mock_current_user():
 
@@ -37,9 +32,7 @@ async def mock_current_user():
     )
 
 
-# ==========================================
-# CREATE TEST IMAGE
-# ==========================================
+
 
 def create_test_image() -> bytes:
 
@@ -59,9 +52,7 @@ def create_test_image() -> bytes:
     return buffer.getvalue()
 
 
-# ==========================================
-# MOCK VALID NUTRITION RESPONSE
-# ==========================================
+
 
 def create_mock_nutrition() -> NutritionEstimate:
 
@@ -85,9 +76,7 @@ def create_mock_nutrition() -> NutritionEstimate:
     )
 
 
-# ==========================================
-# SEND TEST REQUEST
-# ==========================================
+
 
 def send_request(
     client: TestClient,
@@ -113,9 +102,7 @@ def send_request(
     )
 
 
-# ==========================================
-# TEST NUTRITION SCANNER API
-# ==========================================
+
 
 def test_nutrition_scanner():
 
@@ -131,10 +118,7 @@ def test_nutrition_scanner():
 
         with TestClient(app) as client:
 
-            # ==================================
-            # TEST 1: MISSING AUTHENTICATION
-            # ==================================
-
+            
             response = send_request(
                 client,
                 image_bytes,
@@ -146,19 +130,17 @@ def test_nutrition_scanner():
             print("PASS: Missing authentication rejected.")
 
 
-            # ==================================
+            
             # OVERRIDE AUTHENTICATION FOR TESTS
-            # ==================================
-
+            
             app.dependency_overrides[
                 get_current_user
             ] = mock_current_user
 
 
-            # ==================================
+           
             # MOCK GROQ LLM SERVICE
-            # ==================================
-
+            
             with patch(
 
                 "app.services.nutrition_scanner."
@@ -171,9 +153,8 @@ def test_nutrition_scanner():
                 mock_llm.return_value = mock_estimate
 
 
-                # ==============================
+              
                 # TEST 2: VALID FOOD RESPONSE
-                # ==============================
 
                 response = send_request(
                     client,
@@ -205,9 +186,8 @@ def test_nutrition_scanner():
                 print("Nutrition:", result)
 
 
-                # ==============================
+               
                 # TEST 3: INVALID WEIGHTS
-                # ==============================
 
                 mock_llm.reset_mock()
 
@@ -229,9 +209,9 @@ def test_nutrition_scanner():
                 mock_llm.assert_not_awaited()
 
 
-                # ==============================
+                
                 # TEST 4: EMPTY IMAGE
-                # ==============================
+               
 
                 response = send_request(
                     client,
@@ -246,9 +226,9 @@ def test_nutrition_scanner():
                 print("PASS: Empty image rejected.")
 
 
-                # ==============================
+                
                 # TEST 5: INVALID IMAGE
-                # ==============================
+                
 
                 response = send_request(
                     client,
@@ -263,9 +243,9 @@ def test_nutrition_scanner():
                 print("PASS: Invalid image rejected.")
 
 
-                # ==============================
+           
                 # TEST 6: OVERSIZED IMAGE
-                # ==============================
+               
 
                 oversized_image = (
                     b"x" * (MAX_IMAGE_SIZE + 1)
@@ -284,9 +264,9 @@ def test_nutrition_scanner():
                 print("PASS: Oversized image rejected.")
 
 
-                # ==============================
+                
                 # TEST 7: NON-FOOD RESPONSE
-                # ==============================
+                
 
                 mock_llm.return_value = NutritionEstimate(
 
@@ -324,9 +304,9 @@ def test_nutrition_scanner():
                 print("PASS: Non-food response handled.")
 
 
-                # ==============================
+                
                 # TEST 8: INCONSISTENT NUTRITION
-                # ==============================
+                
 
                 mock_llm.return_value = NutritionEstimate(
 
@@ -360,9 +340,8 @@ def test_nutrition_scanner():
                 )
 
 
-                # ==============================
+               
                 # TEST 9: INVALID FIBER VALUES
-                # ==============================
 
                 mock_llm.return_value = NutritionEstimate(
 
@@ -394,9 +373,9 @@ def test_nutrition_scanner():
                 print("PASS: Invalid fiber values rejected.")
 
 
-                # ==============================
+               
                 # TEST 10: UNREALISTIC CALORIES
-                # ==============================
+             
 
                 mock_llm.return_value = NutritionEstimate(
 

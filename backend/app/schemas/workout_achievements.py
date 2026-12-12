@@ -4,9 +4,6 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-# ==========================================
-# SUPPORTED EXERCISES
-# ==========================================
 
 ExerciseId = Literal[
     "biceps_curl",
@@ -16,9 +13,7 @@ ExerciseId = Literal[
 ]
 
 
-# ==========================================
-# PERSONAL RECORD
-# ==========================================
+
 
 class PersonalRecord(BaseModel):
 
@@ -30,7 +25,7 @@ class PersonalRecord(BaseModel):
 
 
 
-# WORKOUT ACHIEVEMENTS RESPONSE
+
 
 
 class WorkoutAchievementsResponse(BaseModel):
