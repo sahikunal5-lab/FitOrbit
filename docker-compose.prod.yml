@@ -1,0 +1,52 @@
+
+services:
+
+  fitorbit-backend:
+    container_name: fitorbit-backend
+
+    image: kunalsahu200/fitorbit-backend:1.0
+
+    env_file:
+      - ./backend/.env
+
+    expose:
+      - "8000"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  fitorbit-frontend:
+    container_name: fitorbit-frontend
+
+    image: kunalsahu200/fitorbit-frontend:1.0
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      fitorbit-backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
